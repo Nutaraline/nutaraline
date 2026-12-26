@@ -6380,3 +6380,12 @@ html {
 }
 
 
+
+
+/* input API Key Tujuan Topup: ruang untuk tombol mata */
+.gw-topup-field .gw-topup-key-wrap input {
+  padding-right: 48px;
+}
+.gw-topup-key-wrap .eye-toggle {
+  right: 6px;
+}

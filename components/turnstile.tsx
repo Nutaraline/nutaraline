@@ -12,6 +12,10 @@ type TurnstileApi = {
       "error-callback"?: () => void;
       theme?: "light" | "dark" | "auto";
       size?: "normal" | "compact" | "flexible";
+      action?: string;
+      retry?: "auto" | "never";
+      "refresh-expired"?: "auto" | "manual" | "never";
+      "refresh-timeout"?: "auto" | "manual" | "never";
     },
   ) => string;
   reset: (id?: string) => void;
@@ -56,11 +60,14 @@ export function loadTurnstile(): Promise<void> {
 /** Widget Cloudflare Turnstile (explicit render). */
 export default function TurnstileWidget({
   siteKey,
+  action,
   onToken,
   onError,
   resetSignal = 0,
 }: {
   siteKey: string;
+  /** Harus sama dengan action yang diharapkan backend (balance/checkout/privacy). */
+  action?: string;
   onToken: (token: string) => void;
   onError?: () => void;
   resetSignal?: number;
@@ -84,6 +91,7 @@ export default function TurnstileWidget({
         if (idRef.current) return;
         idRef.current = window.turnstile.render(hostRef.current, {
           sitekey: siteKey,
+          ...(action ? { action } : {}),
           theme: "light",
           callback: (token) => cbRef.current(token),
           "expired-callback": () => cbRef.current(""),
@@ -108,7 +116,7 @@ export default function TurnstileWidget({
       }
       idRef.current = null;
     };
-  }, [siteKey]);
+  }, [siteKey, action]);
 
   useEffect(() => {
     if (!resetSignal || !idRef.current || !window.turnstile) return;

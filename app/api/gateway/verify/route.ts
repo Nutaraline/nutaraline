@@ -84,6 +84,7 @@ export async function POST(req: NextRequest) {
 
     if (!res.ok) {
       const up = await readUpstreamError(res);
+      console.error("[api:verify] upstream reject", up.status, up.code, up.message);
       const status =
         res.status === 400 || res.status === 401 || res.status === 403 || res.status === 429
           ? res.status

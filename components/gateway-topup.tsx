@@ -20,6 +20,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
   const [amount, setAmount] = useState("10000");
   const [referral, setReferral] = useState("");
   const [apiKey, setApiKey] = useState("");
+  const [showKey, setShowKey] = useState(false);
 
   const amountNum = Number(amount.replace(/\D/g, "") || "0");
   const keyInputValid = keyType === "baru" || API_KEY_WIDE_RE.test(apiKey.trim());
@@ -84,7 +85,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
             <div className="gw-topup-amount-wrap gw-topup-key-wrap">
               <input
                 id="gw-topup-key"
-                type="password"
+                type={showKey ? "text" : "password"}
                 autoComplete="off"
                 placeholder="sk-..."
                 value={apiKey}
@@ -96,6 +97,44 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
                 }
                 onChange={(e) => setApiKey(e.target.value)}
               />
+              <button
+                type="button"
+                className="eye-toggle"
+                onClick={() => setShowKey((v) => !v)}
+                aria-label={showKey ? "Sembunyikan API Key" : "Tampilkan API Key"}
+                title={showKey ? "Sembunyikan" : "Tampilkan"}
+              >
+                {showKey ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M3 3l18 18M10.6 10.6a2.5 2.5 0 0 0 3.4 3.4M9.9 5.2A10.6 10.6 0 0 1 12 5c5 0 8.7 3.4 10 7-.5 1.4-1.4 2.7-2.6 3.8M6.3 6.9C4.5 8 3.2 9.4 2 12c1.3 3.6 5 7 10 7 1.5 0 2.9-.3 4.1-.8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                      d="M2 12c1.3-3.6 5-7 10-7s8.7 3.4 10 7c-1.3 3.6-5 7-10 7S3.3 15.6 2 12Z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="2.6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                    />
+                  </svg>
+                )}
+              </button>
             </div>
             {apiKey !== "" && !API_KEY_WIDE_RE.test(apiKey.trim()) && (
               <span className="gw-topup-hint is-error">
@@ -260,6 +299,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
             {config?.turnstile.enabled && config.turnstile.site_key && (
               <TurnstileWidget
                 siteKey={config.turnstile.site_key}
+                action="checkout"
                 onToken={setCaptcha}
                 onError={() => state.setCaptchaError(true)}
                 resetSignal={resetSignal}

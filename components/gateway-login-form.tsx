@@ -190,6 +190,7 @@ export default function GatewayLoginForm() {
         <div className="login-captcha">
           <TurnstileWidget
             siteKey={config.turnstile.site_key}
+            action="balance"
             onToken={(token) => {
               setCaptchaToken(token);
               if (token) setCaptchaError(false);
