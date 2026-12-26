@@ -37,7 +37,7 @@ const TABS = [
     ),
   },
   {
-    label: "Topup",
+    label: "Isi Saldo",
     href: "/gateway/topup",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -52,7 +52,7 @@ const TABS = [
     ),
   },
   {
-    label: "Login",
+    label: "Masuk",
     href: "/gateway/login",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -61,6 +61,38 @@ const TABS = [
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    label: "Dokumentasi API",
+    href: "/gateway/dokumen",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M5 4h14v16H5V4Zm3 4h8M8 12h8M8 16h5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    ),
+  },
+  {
+    label: "Ketentuan Layanan",
+    href: "/gateway/tos",
+    icon: (
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path
+          d="M6 3h9l4 4v14H6V3Zm8 0v5h5M9 13h6M9 17h6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

@@ -35,11 +35,11 @@ const TRANSACTIONS = [
   { title: "Kompensasi · +Rp1.000.000 saldo prepaid", meta: "Kompensasi · 26 Nov 2026", pdf: false },
   { title: "Saldo Prabayar · Rp 10.000", meta: "Lunas · 02 Nov 2026", pdf: true },
   { title: "Kompensasi · +Rp3.489,688989 saldo prepaid", meta: "Kompensasi · 21 Okt 2026", pdf: false },
-  { title: "Kompensasi · +4 hari Unlimited", meta: "Kompensasi · 21 Okt 2026", pdf: false },
-  { title: "Unlimited 14 Hari · Rp 20.000", meta: "Lunas · 15 Okt 2026", pdf: true },
+  { title: "Kompensasi · +4 hari NutaraPass", meta: "Kompensasi · 21 Okt 2026", pdf: false },
+  { title: "NutaraPass 14 Hari · Rp 20.000", meta: "Lunas · 15 Okt 2026", pdf: true },
   { title: "Saldo Prabayar · Rp 20.000", meta: "Lunas · 12 Okt 2026", pdf: true },
   { title: "Saldo Prabayar · Rp 15.000", meta: "Lunas · 06 Okt 2026", pdf: true },
-  { title: "Unlimited 14 Hari · Rp 20.000", meta: "Lunas · 30 Sep 2026", pdf: true },
+  { title: "NutaraPass 14 Hari · Rp 20.000", meta: "Lunas · 30 Sep 2026", pdf: true },
 ];
 
 const REFERRALS = [
@@ -401,7 +401,7 @@ export default function GatewayAccountDashboard() {
 
               <div className="gw-acc-note-card">
                 <Ico d={I.clock} />
-                <span>Riwayat: Unlimited berakhir 2/11/2026, 07.53.47.</span>
+                <span>Riwayat: NutaraPass berakhir 2/11/2026, 07.53.47.</span>
               </div>
 
               <div className="gw-acc-privacy">
@@ -941,7 +941,7 @@ export default function GatewayAccountDashboard() {
                   {usageStatus === "nokey" && (
                     <>
                       Masuk dengan API key terlebih dahulu di{" "}
-                      <a href="/gateway/login">halaman Login</a> untuk melihat
+                      <a href="/gateway/login">halaman Masuk</a> untuk melihat
                       pemakaian akun Anda.
                     </>
                   )}

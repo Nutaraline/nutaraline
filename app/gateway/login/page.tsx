@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/gateway/login",
-  title: "Login — Gateway",
+  title: "Masuk — Gateway",
   description:
     "Masuk ke Gateway Nutaraline untuk mengelola model AI, kuota tim, dan pemakaian.",
 };
@@ -18,7 +18,7 @@ export default function Page() {
       path={seo.path}
       seoTitle={seo.title}
       description={seo.description}
-      crumbLabel="Login"
+      crumbLabel="Masuk"
       parentCrumb={{ label: "Gateway", href: "/gateway" }}
     >
       <section className="gw-tab-panel">

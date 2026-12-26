@@ -6,9 +6,9 @@ import { buildGatewayView, fetchGateway } from "@/lib/gateway";
 
 const seo = {
   path: "/gateway/topup",
-  title: "Topup — Gateway",
+  title: "Isi Saldo — Gateway",
   description:
-    "Topup saldo Nutaraline Gateway untuk memakai model AI tanpa khawatir kuota habis.",
+    "Isi saldo Nutaraline Gateway untuk memakai model AI tanpa khawatir kuota habis.",
 };
 
 export const metadata: Metadata = pageMetadata(seo);
@@ -23,7 +23,7 @@ export default async function Page() {
       path={seo.path}
       seoTitle={seo.title}
       description={seo.description}
-      crumbLabel="Topup"
+      crumbLabel="Isi Saldo"
       parentCrumb={{ label: "Gateway", href: "/gateway" }}
     >
       <section className="gw-tab-panel gw-topup-panel">

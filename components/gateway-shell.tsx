@@ -4,6 +4,7 @@ import JsonLd from "@/components/json-ld";
 import GatewayTabs from "@/components/gateway-tabs";
 import { StickyBar } from "@/components/chrome";
 import { FooterBlock } from "@/components/blocks";
+import TelegramFab from "@/components/telegram-fab";
 
 const LEAD =
   "Satu pintu untuk semua model AI: kendali biaya, kuota tim, dan ganti model tanpa ubah aplikasi.";
@@ -40,6 +41,7 @@ export default function GatewayShell({
         {children}
       </main>
       <FooterBlock />
+      <TelegramFab />
       <JsonLd path={path} title={seoTitle} description={description} />
     </>
   );

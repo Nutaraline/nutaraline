@@ -368,16 +368,16 @@ export default function GatewayModelCatalog({
                 </td>
                 <td className="num gw-mc-usage gw-mc-usage-stack">
                   <span>
-                    <MiniIcon kind="users" />
                     <b>{fmt(m.users)}</b> Pengguna
+                    <MiniIcon kind="users" />
                   </span>
                   <span>
-                    <MiniIcon kind="pulse" />
                     <b>{fmt(m.requests)}</b> Request
+                    <MiniIcon kind="pulse" />
                   </span>
                   <span>
-                    <MiniIcon kind="tokens" />
                     <b>{fmt(m.tokens)}</b> Token
+                    <MiniIcon kind="tokens" />
                   </span>
                 </td>
               </tr>

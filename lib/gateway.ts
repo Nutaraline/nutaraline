@@ -105,6 +105,11 @@ export type Dash = {
     name?: string;
     logo?: string;
     billing_policy?: string;
+    type?: string;
+    pricing_unit?: string;
+    price_idr_min?: number;
+    price_idr_max?: number;
+    availability?: string;
     unlimited_policy?: { covered?: boolean };
     capabilities?: {
       contextWindow?: number;
@@ -166,6 +171,11 @@ export type CatalogModel = {
   users: number;
   requests: number;
   tokens: number;
+  mediaType?: string;
+  pricingUnit?: string;
+  priceMin?: number;
+  priceMax?: number;
+  availability?: string;
 };
 
 export type ArchivedDay = {
@@ -375,6 +385,11 @@ export function buildGatewayView({ dash, live }: GatewayData) {
         users: c.popularity?.users ?? 0,
         requests: c.popularity?.requests ?? 0,
         tokens: c.popularity?.tokens ?? 0,
+        mediaType: c.type,
+        pricingUnit: c.pricing_unit,
+        priceMin: c.price_idr_min,
+        priceMax: c.price_idr_max,
+        availability: c.availability,
       };
     }),
     perf: {

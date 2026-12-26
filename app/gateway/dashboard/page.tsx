@@ -3,6 +3,7 @@ import GatewayAccountDashboard from "@/components/gateway-account-dashboard";
 import JsonLd from "@/components/json-ld";
 import { StickyBar } from "@/components/chrome";
 import { FooterBlock } from "@/components/blocks";
+import TelegramFab from "@/components/telegram-fab";
 import { pageMetadata } from "@/lib/seo";
 
 const seo = {
@@ -22,6 +23,7 @@ export default function Page() {
         <GatewayAccountDashboard />
       </main>
       <FooterBlock />
+      <TelegramFab />
       <JsonLd path={seo.path} title={seo.title} description={seo.description} />
     </>
   );

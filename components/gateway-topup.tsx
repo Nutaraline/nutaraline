@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import ModelLogo from "@/components/model-logo";
 import type { CatalogModel } from "@/lib/gateway";
 
@@ -54,7 +53,6 @@ const MAX_AMOUNT = 1000000;
 
 /** Tab Topup Gateway: pilih key, paket, nominal saldo, referral, lalu lanjut ke QRIS. */
 export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[] }) {
-  const router = useRouter();
   const [keyType, setKeyType] = useState<KeyType>("baru");
   const [pkg, setPkg] = useState<PackageId>("saldo");
   const [amount, setAmount] = useState("10000");
@@ -100,13 +98,6 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
           <span>
             Key baru tidak memindahkan saldo atau paket lama.
           </span>
-          <button
-            type="button"
-            className="gw-topup-help"
-            onClick={() => router.push("/kontak")}
-          >
-            Bantuan
-          </button>
         </div>
 
         <h3 className="gw-topup-h">
@@ -204,7 +195,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
                   <h4>Kuota Bonus Model</h4>
                   <p className="gw-benefit-desc">
                     Bonus token per API key. Setelah bonus habis, saldo memakai
-                    tarif khusus Unlimited (diskon dari Prapaid).
+                    tarif khusus NutaraPass (diskon dari Prapaid).
                   </p>
                   <ul className="gw-benefit-list">
                     {BONUS_MODELS.map((m) => (
