@@ -2693,3 +2693,10 @@
 .tt-misi > li p {
   line-height: 1.5;
 }
+
+
+
+/* Beranda: gap antar kartu layanan di section Tentang diperkecil (x & y) */
+#about .about-grid {
+  gap: 12px;
+}
