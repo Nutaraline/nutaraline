@@ -6,7 +6,7 @@ import { fetchGateway } from "@/lib/gateway";
 
 const seo = {
   path: "/gateway",
-  title: "Gateway — Satu Pintu untuk Semua Model AI",
+  title: "Gateway",
   description:
     "AI Gateway Nutaraline: kendali biaya, kuota tim, catatan pemakaian, dan ganti model tanpa mengubah aplikasi Anda.",
 };

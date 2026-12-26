@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/faq",
-  title: "FAQ — Pertanyaan yang sering masuk",
+  title: "FAQ",
   description:
     "FAQ Nutaraline: lama pengerjaan, cara menghitung biaya, melanjutkan sistem bermasalah, kepemilikan kode dan data, garansi, perubahan lingkup, dan data untuk AI.",
 };

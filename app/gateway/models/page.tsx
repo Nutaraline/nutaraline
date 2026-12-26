@@ -12,7 +12,7 @@ import {
 
 const seo = {
   path: "/gateway/models",
-  title: "Model — Gateway",
+  title: "Model - Gateway",
   description:
     "Daftar model AI Nutaraline: harga input/output per juta token, pemakaian 24 jam, serta Dedicated LoRA Pool dan NutaraPass Pool.",
 };

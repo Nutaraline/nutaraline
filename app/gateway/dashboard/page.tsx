@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/gateway/dashboard",
-  title: "Saldo & Pemakaian — Gateway",
+  title: "Dashboard - Gateway",
   description:
     "Dashboard Gateway Nutaraline: saldo, paket, kuota harian, bonus LoRA, pemakaian per model, riwayat transaksi, dan referral.",
 };

@@ -68,7 +68,7 @@ function buildGroups(data: ApiCorpus | null): { groups: ViewGroup[]; updated: nu
     if (state === "unavailable") percent = 0;
     else if (state === "available" && typeof availability.percent === "number")
       percent = Math.max(0, Math.min(100, availability.percent));
-    else if (g.name === "Stable Pool") percent = 100;
+    else if (g.id === "pool-cline") percent = 100;
 
     return {
       id: g.id,
@@ -88,7 +88,7 @@ function buildGroups(data: ApiCorpus | null): { groups: ViewGroup[]; updated: nu
     };
   });
 
-  /* Gabungkan Stable Pool + Flex Pool menjadi NutaraPass Pool (pemakaian ikut Flex). */
+  /* Gabungkan seluruh pool pendukung menjadi NutaraPass Pool. */
   const dedicated = groups.find((g) => g.id === "pool-river") ?? groups[0];
   const others = groups.filter((g) => g !== dedicated);
   if (dedicated && others.length) {
@@ -251,7 +251,7 @@ function PoolSkeleton() {
   );
 }
 
-/** Tab Model: pool model (Dedicated LoRA / Stable / Flex) dari API model-pools. */
+/** Tab Model: pool model (Dedicated LoRA Pool / NutaraPass Pool) dari API model-pools. */
 export default function GatewayModelPools() {
   const [data, setData] = useState<ApiCorpus | null>(null);
   const [failed, setFailed] = useState(false);

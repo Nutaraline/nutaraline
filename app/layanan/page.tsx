@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/layanan",
-  title: "Layanan — Custom Software, AI & Automation, Audit",
+  title: "Layanan",
   description:
     "Layanan Nutaraline: custom software (website & aplikasi mobile), custom AI & automation, AI gateway, audit & keamanan, konsultasi IT, serta maintenance & operasional.",
 };

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { DOC_SLUGS } from "@/lib/docs-slugs";
 import type { CatalogModel } from "@/lib/gateway";
 import DocsModels from "@/components/gateway-docs-models";
 import DocsMediaModels from "@/components/gateway-docs-media-models";
@@ -68,16 +70,21 @@ export default function GatewayDocs({
   sections,
   models = [],
   mediaModels = [],
+  activeId: activeIdProp,
+  basePath = "/gateway/dokumen",
 }: {
   hero: string;
   sections: DocsSection[];
   models?: CatalogModel[];
   mediaModels?: CatalogModel[];
+  activeId?: string;
+  basePath?: string;
 }) {
+  const router = useRouter();
   const rootRef = useRef<HTMLDivElement | null>(null);
   const layoutRef = useRef<HTMLDivElement | null>(null);
   const skipScroll = useRef(true);
-  const [activeId, setActiveId] = useState(sections[0]?.id ?? "");
+  const activeId = activeIdProp ?? sections[0]?.id ?? "";
 
   useEffect(() => {
     const root = rootRef.current;
@@ -87,12 +94,8 @@ export default function GatewayDocs({
       if (goto && root.contains(goto)) {
         const id = goto.dataset.goto;
         if (id) {
-          setActiveId(id);
-          const el = layoutRef.current;
-          if (el) {
-            const top = el.getBoundingClientRect().top + window.scrollY - 112;
-            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-          }
+          const slug = DOC_SLUGS[id];
+          if (slug) router.push(`${basePath}/${slug}`);
         }
         return;
       }
@@ -118,10 +121,17 @@ export default function GatewayDocs({
     };
     root.addEventListener("click", onClick);
     return () => root.removeEventListener("click", onClick);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
 
   useEffect(() => {
+    if (activeId === "quickstart") {
+      const first = skipScroll.current;
+      skipScroll.current = false;
+      window.scrollTo({ top: 0, behavior: first ? "auto" : "smooth" });
+      return;
+    }
     if (skipScroll.current) {
       skipScroll.current = false;
       return;
@@ -142,7 +152,10 @@ export default function GatewayDocs({
               <button
                 type="button"
                 key={s.id}
-                onClick={() => setActiveId(s.id)}
+                onClick={() => {
+                  const slug = DOC_SLUGS[s.id];
+                  if (slug) router.push(`${basePath}/${slug}`);
+                }}
                 aria-current={activeId === s.id ? "true" : undefined}
                 className={activeId === s.id ? "is-active" : undefined}
               >
@@ -203,7 +216,13 @@ export default function GatewayDocs({
                 </section>
                 <nav className="gw-docs-nav" aria-label="Navigasi dokumentasi">
                   {prev ? (
-                    <button type="button" onClick={() => setActiveId(prev.id)}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const slug = DOC_SLUGS[prev.id];
+                        if (slug) router.push(`${basePath}/${slug}`);
+                      }}
+                    >
                       <svg
                         className="gw-docs-arrow"
                         viewBox="0 0 24 24"
@@ -231,7 +250,10 @@ export default function GatewayDocs({
                     <button
                       type="button"
                       className="is-next"
-                      onClick={() => setActiveId(next.id)}
+                      onClick={() => {
+                        const slug = DOC_SLUGS[next.id];
+                        if (slug) router.push(`${basePath}/${slug}`);
+                      }}
                     >
                       <span className="gw-docs-nav-text">
                         <span>Berikutnya</span>

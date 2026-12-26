@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/gateway/login",
-  title: "Masuk — Gateway",
+  title: "Masuk - Gateway",
   description:
     "Masuk ke Gateway Nutaraline untuk mengelola model AI, kuota tim, dan pemakaian.",
 };

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return { title: "Artikel tidak ditemukan" };
   return pageMetadata({
     path: `/artikel/${post.slug}`,
-    title: post.title,
+    title: `${post.title} - Artikel`,
     description: post.excerpt,
   });
 }

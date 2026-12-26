@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/tentang",
-  title: "Tentang Nutaraline — Konsultan IT Indonesia",
+  title: "Tentang",
   description:
     "Nutaraline — PT. Nugraha Indotama Nusantara — adalah konsultan IT di Yogyakarta yang membangun sistem bisnis, aplikasi AI, dan menjaga operasional digital tetap sehat.",
 };

@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/karya",
-  title: "Karya & Portofolio — Hasil yang sudah terbukti",
+  title: "Karya",
   description:
     "Portofolio Nutaraline: kasir multi-cabang, portal layanan warga, dashboard armada, dan absensi lapangan — lengkap dengan hasil terukurnya.",
 };

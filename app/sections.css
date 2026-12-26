@@ -15667,3 +15667,36 @@ summary {
   text-decoration: none;
   white-space: nowrap;
 }
+
+
+/* TOC halaman Ketentuan Layanan memakai link anchor */
+.gw-tos .gw-docs-toc a.gw-tos-toc-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-left: 2px solid transparent;
+  font: 500 13px / 1.4 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.gw-tos .gw-docs-toc a.gw-tos-toc-link:hover {
+  background: #f4f8ff;
+  color: #0a0a0a;
+}
+.gw-tos .gw-docs-toc a.gw-tos-toc-link svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-tos .gw-docs-sec {
+  scroll-margin-top: 128px;
+}
+
+
+/* tombol resource TOS: pastikan cursor pointer */
+.gw-docs .docs-resource-btn {
+  cursor: pointer;
+}

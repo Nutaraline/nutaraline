@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/artikel",
-  title: "Artikel — Bacaan untuk keputusan teknologi",
+  title: "Artikel",
   description:
     "Artikel Nutaraline tentang estimasi proyek, biaya sistem custom versus langganan, risiko kebocoran data, dan biaya tersembunyi sistem yang ditambal.",
 };

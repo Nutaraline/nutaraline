@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seo = {
   path: "/kontak",
-  title: "Kontak — Konsultasi IT di Yogyakarta",
+  title: "Kontak",
   description:
     "Hubungi Nutaraline: cs@nutaraline.com atau WhatsApp +62 857 7733 5643. Basis di Yogyakarta, Indonesia.",
 };

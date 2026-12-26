@@ -6,7 +6,7 @@ import { buildGatewayView, fetchGateway } from "@/lib/gateway";
 
 const seo = {
   path: "/gateway/topup",
-  title: "Isi Saldo — Gateway",
+  title: "Isi Saldo - Gateway",
   description:
     "Isi saldo Nutaraline Gateway untuk memakai model AI tanpa khawatir kuota habis.",
 };

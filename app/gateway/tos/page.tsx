@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import GatewayShell from "@/components/gateway-shell";
 import { pageMetadata } from "@/lib/seo";
-import { TOS_HTML } from "@/lib/tos-content";
+import { TOS_HERO, TOS_SECTIONS } from "@/lib/tos-content";
+import GatewayTos from "@/components/gateway-tos";
 
 const seo = {
   path: "/gateway/tos",
-  title: "Ketentuan Layanan — Gateway",
+  title: "Ketentuan Layanan - Gateway",
   description:
     "Syarat Layanan Nutaraline: ketentuan penggunaan API, NutaraPass, tarif, saldo, pembayaran, keamanan, dan perubahan layanan.",
 };
@@ -23,10 +24,7 @@ export default function Page() {
     >
       <section className="gw-tab-panel gw-docs-panel">
         <div className="gw-wrap">
-          <div
-            className="gw-docs gw-tos"
-            dangerouslySetInnerHTML={{ __html: TOS_HTML }}
-          />
+          <GatewayTos hero={TOS_HERO} sections={TOS_SECTIONS} />
         </div>
       </section>
     </GatewayShell>

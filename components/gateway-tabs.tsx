@@ -109,7 +109,9 @@ export default function GatewayTabs() {
     <div className="gw-tabs">
       <nav className="gw-tabs-inner" aria-label="Menu gateway">
         {TABS.map((t) => {
-          const active = pathname === t.href;
+          const active =
+            pathname === t.href ||
+            (t.href !== "/gateway" && pathname.startsWith(`${t.href}/`));
           return (
             <Link
               key={t.href}
