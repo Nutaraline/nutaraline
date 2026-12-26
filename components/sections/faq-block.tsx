@@ -29,9 +29,9 @@ export function FaqBlock({ full = false }: { full?: boolean }) {
           <div className="faq-split">
             <Reveal className="faq-left">
               <h2 id="faq-title" className="faq-split-title">
-                You got questions?
+                Ada pertanyaan?
                 <br />
-                We got answers.
+                Kami punya jawabannya.
               </h2>
             </Reveal>
 

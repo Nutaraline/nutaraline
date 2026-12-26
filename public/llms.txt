@@ -26,7 +26,6 @@ klien sepenuhnya. Garansi 30 hari setelah sistem berjalan.
 - [Karya](https://nutaraline.co.id/karya): studi kasus dengan hasil terukur.
 - [Artikel](https://nutaraline.co.id/artikel): catatan praktik, arsitektur, keamanan.
 - [FAQ](https://nutaraline.co.id/faq): durasi proyek, biaya, serah terima, lokasi kerja.
-- [Kontak](https://nutaraline.co.id/kontak): formulir brief dan kanal langsung.
 
 ## Gateway AI
 - [Monitoring](https://nutaraline.co.id/gateway): aktivitas dan performa model secara realtime.

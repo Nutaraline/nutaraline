@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/karya", priority: 0.8, freq: "monthly" },
     { path: "/artikel", priority: 0.7, freq: "weekly" },
     { path: "/faq", priority: 0.6, freq: "monthly" },
-    { path: "/kontak", priority: 0.9, freq: "monthly" },
   ];
 
   const pageEntries: MetadataRoute.Sitemap = routes.map((r) => ({

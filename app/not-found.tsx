@@ -10,7 +10,7 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      <StickyBar showCta={false} />
+      <StickyBar />
       <main id="main-content" className="min-h-[60vh]">
         <div className="wrap" style={{ paddingBlock: "clamp(64px, 12vw, 140px)" }}>
           <p className="tt-eyebrow">404</p>
@@ -33,7 +33,7 @@ export default function NotFound() {
             <Link className="send" href="/">
               Kembali ke Beranda
             </Link>
-            <Link className="clear-btn" href="/kontak">
+            <Link className="clear-btn" href="/#contacts">
               Hubungi Kami
             </Link>
           </p>

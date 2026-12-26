@@ -75,7 +75,6 @@ const requiredRoutes = [
   "app/karya/page.tsx",
   "app/artikel/page.tsx",
   "app/faq/page.tsx",
-  "app/kontak/page.tsx",
   "app/gateway/page.tsx",
   "app/gateway/models/page.tsx",
   "app/gateway/topup/page.tsx",

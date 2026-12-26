@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { ACCOUNT_ICONS as I } from "./types";
 
@@ -16,7 +17,7 @@ export default function ReferralTab() {
         </h2>
         <p className="gw-acc-note">
           Data referral belum disediakan oleh API Gateway. Hubungi{" "}
-          <a href="/kontak">tim kami</a> bila Anda membutuhkan informasi komisi
+          <Link href="/#contacts">tim kami</Link> bila Anda membutuhkan informasi komisi
           atau link referral.
         </p>
       </section>

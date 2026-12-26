@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMetadata(seo);
 export default function Page() {
   return (
     <>
-      <StickyBar showCta={false} />
+      <StickyBar />
       <main id="main-content" className="gw-acc-page">
         <GatewayAccountDashboard />
       </main>

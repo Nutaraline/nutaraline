@@ -57,7 +57,7 @@ export function AboutBlock({ full = false }: { full?: boolean }) {
             <div className="about-grid">
               <Reveal className="about-cell about-intro">
                 <h2 id="about-title">
-                  Everything you need to Grow Your Business
+                  Semua Yang Anda Butuhkan Untuk Mengembangkan Bisnis
                 </h2>
                 <p className="about-text">{ABOUT_TEXT}</p>
               </Reveal>

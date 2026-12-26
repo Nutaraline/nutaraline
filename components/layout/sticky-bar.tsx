@@ -9,17 +9,7 @@ import { NAV } from "@/lib/site";
  * Bar navigasi: selalu ada sejak layar pertama (latar transparan menimpa hero),
  * lalu mengeras — terang, blur, garis bawah — begitu halaman mulai di-scroll.
  */
-export function StickyBar({
-  darkTop = false,
-  showCta = true,
-  ctaHref = "/kontak",
-  ctaLabel = "Konsultasi Sekarang",
-}: {
-  darkTop?: boolean;
-  showCta?: boolean;
-  ctaHref?: string;
-  ctaLabel?: string;
-} = {}) {
+export function StickyBar({ darkTop = false }: { darkTop?: boolean } = {}) {
   const [on, setOn] = useState(false);
   /* menu mobile diikat ke pathname: rute berubah -> menu otomatis tertutup
      tanpa setState sinkron di dalam effect */
@@ -96,15 +86,6 @@ export function StickyBar({
             </Link>
           );
         })}
-        {showCta && (
-          <Link
-            className="nav-cta"
-            href={ctaHref}
-            onClick={() => setOpenPath(null)}
-          >
-            {ctaLabel}
-          </Link>
-        )}
       </nav>
       <div className="bar-right">
         <button
@@ -119,11 +100,6 @@ export function StickyBar({
           <span aria-hidden="true" />
           <span aria-hidden="true" />
         </button>
-        {showCta && (
-          <Link className="cta" href={ctaHref}>
-            {ctaLabel}
-          </Link>
-        )}
       </div>
     </div>
   );

@@ -27,7 +27,7 @@ export default function GatewayShell({
 }) {
   return (
     <>
-      <StickyBar showCta={false} />
+      <StickyBar />
       <main id="main-content">
         <PageHero
           eyebrow=""

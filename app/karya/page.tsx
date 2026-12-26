@@ -48,7 +48,7 @@ export default function Page() {
                     alur kerja dan angka yang bisa diperbaiki lebih dulu.
                   </p>
                 </div>
-                <Link className="karya-cta-btn" href="/kontak">
+                <Link className="karya-cta-btn" href="/#contacts">
                   Konsultasi Sekarang
                   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                     <path

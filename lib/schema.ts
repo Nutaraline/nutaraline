@@ -125,7 +125,7 @@ export function buildJsonLd({
       "@type": "ImageObject",
       url: abs("/og.jpg"),
     },
-    significantLink: [abs("/layanan"), abs("/karya"), abs("/faq"), abs("/kontak")],
+    significantLink: [abs("/layanan"), abs("/karya"), abs("/faq"), abs("/")],
   };
 
   const graph: Record<string, unknown>[] = [organization, website, webpage];

@@ -10,7 +10,7 @@ import {
 } from "@/components/blocks";
 
 /* Beranda = ringkasan. Setiap blok hanya menampilkan sebagian isi, dengan tautan
-   ke route lengkapnya (/tentang, /layanan, /karya, /artikel, /faq, /kontak). */
+   ke route lengkapnya (/tentang, /layanan, /karya, /artikel, /faq, /#contacts). */
 export default function Home() {
   return (
     <>

@@ -109,7 +109,7 @@ export default function ArtikelBrowser() {
             perbaikan yang paling cepat menghasilkan.
           </p>
         </div>
-        <Link className="art-cta-btn" href="/kontak">
+        <Link className="art-cta-btn" href="/#contacts">
           Konsultasi Sekarang
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path
