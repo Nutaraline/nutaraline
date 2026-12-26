@@ -95,11 +95,10 @@ export default function Page() {
                                 : "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
                         }
                       />
-                      <b>
-                        {s.v}
-                        {s.suf && <small>{s.suf}</small>}
-                      </b>
-                      <span>{s.label}</span>
+                      <div className="tt-stat-row">
+                        <b>{s.v}</b>
+                        <span>{s.suf ? `${s.suf.charAt(0).toUpperCase()}${s.suf.slice(1)} ${s.label.toLowerCase()}` : s.label}</span>
+                      </div>
                     </div>
                   ))}
                 </div>

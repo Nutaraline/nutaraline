@@ -2555,3 +2555,141 @@
 .tt-contact .sect {
   padding-top: 12px;
 }
+
+
+
+/* Kartu statistik /tentang: label di kanan angka, sejajar */
+.tt-stat-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.tt-stat-row b {
+  flex: none;
+}
+.tt-stat-row span {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+
+
+/* Kartu statistik /tentang: rapatkan angka dan label, samakan bobot reguler */
+.tt-stat-row {
+  gap: 2px 6px;
+}
+.tt-stat b small,
+.tt-stat-row span {
+  font-weight: 400;
+}
+
+
+
+/* Satuan (jam) menempel ke label: "24 jam Support" / "Jam Support" tersambung */
+.tt-stat-row {
+  gap: 2px 3px;
+}
+.tt-stat b small {
+  margin-left: 0;
+}
+
+
+
+/* Kartu statistik /tentang: satuan ikut label (24 jam Support), seragam dengan label lain */
+.tt-stat-row {
+  align-items: baseline;
+  gap: 2px 6px;
+}
+.tt-stat-row span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+
+
+/* Kartu statistik /tentang: angka 46px */
+.tt-stat-row b {
+  font-size: 46px;
+  line-height: 1;
+}
+
+
+
+/* Kartu statistik /tentang: ikon dibungkus badge (samakan dengan badge ikon lain) */
+.tt-stat svg {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background: #f4f8ff;
+  border: 1px solid #cfe0ff;
+  color: #0057ff;
+}
+
+
+
+/* Kartu statistik /tentang: badge ikon lebih kecil */
+.tt-stat svg {
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+}
+
+
+
+/* Kartu statistik /tentang: badge ikon 24px */
+.tt-stat svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+}
+
+
+
+/* Misi di /tentang: grid 2 kolom, 1 kolom di mobile */
+.tt-misi {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .tt-misi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+
+/* Misi di /tentang: isi kartu rata atas */
+.tt-misi li {
+  align-items: flex-start;
+}
+.tt-misi-no {
+  align-self: flex-start;
+}
+
+
+
+/* Misi di /tentang: ikon nomor dan teks rata atas (paksa, semua breakpoint) */
+.tt-misi > li {
+  align-items: flex-start;
+}
+.tt-misi > li .tt-misi-no {
+  align-self: flex-start;
+  margin-top: 0;
+}
+.tt-misi > li p {
+  align-self: flex-start;
+  margin-top: 0;
+}
+
+
+
+/* Misi di /tentang: badge nomor sejajar dengan baris pertama teks (rata atas visual) */
+.tt-misi > li .tt-misi-no {
+  margin-top: 4px;
+}
+.tt-misi > li p {
+  line-height: 1.5;
+}
