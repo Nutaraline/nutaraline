@@ -26,7 +26,7 @@ function relTime(ts: number, now: number) {
 const REFRESH = "M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5";
 const PULSE = "M3 12h4l3-8 4 16 3-8h4";
 
-/** Tabel Request terbaru (7 kolom; kolom sekunder disembunyikan di mobile). */
+/** Tabel Request Terbaru (7 kolom; kolom sekunder disembunyikan di mobile). */
 export default function RecentRequests({
   recent,
   nowSec,
@@ -50,7 +50,7 @@ export default function RecentRequests({
           strokeLinejoin="round"
         />
       </svg>
-      Request terbaru
+      Request Terbaru
     </h3>
     <span className="gw-recent-count">
       {recent.length} terakhir
@@ -60,7 +60,7 @@ export default function RecentRequests({
     className="gw-recent-scroll"
     tabIndex={0}
     role="region"
-    aria-label="Request terbaru"
+    aria-label="Request Terbaru"
   >
     <table className="gw-recent-table">
       <colgroup>

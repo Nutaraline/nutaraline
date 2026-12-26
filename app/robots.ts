@@ -13,8 +13,11 @@ export default function robots(): MetadataRoute.Robots {
     "GPTBot",
     "OAI-SearchBot",
     "ChatGPT-User",
+    "ChatGPT-Agent",
     // Anthropic
     "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
     "Claude-Web",
     "anthropic-ai",
     // Perplexity

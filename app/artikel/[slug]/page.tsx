@@ -29,6 +29,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     path: `/artikel/${post.slug}`,
     title: `${post.title} - Artikel`,
     description: post.excerpt,
+    article: {
+      publishedTime: post.iso,
+      modifiedTime: post.iso,
+      section: post.cat,
+      tags: ["Nutaraline", post.cat],
+    },
   });
 }
 
@@ -111,6 +117,15 @@ export default async function Page({ params }: Params) {
         path={`/artikel/${post.slug}`}
         title={post.title}
         description={post.excerpt}
+        article={{
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          date: post.date,
+          iso: post.iso,
+          cat: post.cat,
+          body: post.body,
+        }}
       />
     </>
   );

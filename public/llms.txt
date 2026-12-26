@@ -1,15 +1,34 @@
 # Nutaraline
+
 > Mitra teknologi untuk bisnis dan institusi di Indonesia. Nutaraline membangun sistem
 > yang menaikkan penjualan, memangkas biaya operasional, dan mempercepat layanan: web app
 > custom, aplikasi mobile, dashboard multi-cabang, otomasi AI, hingga audit keamanan.
 > Basis di Yogyakarta, Indonesia; kerja remote ke seluruh Indonesia.
 
-Pemetaan proses bisnis -> rencana bertahap -> pengerjaan dengan demo tiap dua minggu ->
-uji coba dan pelatihan. Rata-rata 6-12 minggu untuk sistem bisnis dengan lingkup jelas.
-Biaya ditentukan jumlah alur kerja, integrasi, dan tingkat keamanan; rentang angka
-diberikan setelah sesi pemetaan 30 menit. Kode, data, dan akses server menjadi milik
-klien sepenuhnya. Garansi 30 hari setelah sistem berjalan.
+## Fakta perusahaan
+- Nama: Nutaraline (PT. Nugraha Indotama Nusantara)
+- Jenis: konsultan IT & software house
+- Basis: Yogyakarta, DI Yogyakarta, Indonesia (melayani remote seluruh Indonesia)
+- Berdiri sejak: 2024
+- Email: cs@nutaraline.co.id
+- WhatsApp: +62 857 7733 5643
+- Situs: https://nutaraline.co.id
+- Bahasa: Indonesia (utama), Inggris
 
+## Cara kerja & ketentuan
+- Tahapan: pemetaan proses bisnis -> rencana bertahap -> pengerjaan dengan demo tiap dua
+  minggu -> uji coba dan pelatihan.
+- Rata-rata 6-12 minggu untuk sistem bisnis dengan lingkup jelas; sistem bisa dicoba
+  mulai minggu ketiga.
+- Biaya ditentukan jumlah alur kerja, integrasi, dan tingkat keamanan; rentang angka
+  diberikan setelah sesi pemetaan 30 menit.
+- Kode, repositori, dokumentasi, data, dan akses server menjadi milik klien sepenuhnya,
+  tanpa biaya per pengguna.
+- Garansi 30 hari setelah sistem berjalan; tersedia pendampingan bulanan opsional.
+- Perubahan lingkup dicatat, diperkirakan dampak biaya/jadwalnya, lalu disetujui klien.
+- Data klien tidak dipakai untuk melatih model AI milik Nutaraline.
+
+## Layanan
 1. Custom Software - website, aplikasi mobile, dan dashboard yang mengikuti alur kerja
    klien: website, mobile app, dashboard, multi-cabang.
 2. Custom AI & Automation - mengotomasi pekerjaan berulang: otomasi, dokumen, chatbot,
@@ -18,6 +37,32 @@ klien sepenuhnya. Garansi 30 hari setelah sistem berjalan.
 4. Audit & Keamanan - menutup celah akses, data pribadi, kesiapan audit, risiko.
 5. Konsultasi IT - peta jalan digital: prioritas, anggaran, rencana.
 6. Maintenance & Operasional - uptime, backup, biaya, pendampingan berkala.
+
+## Karya & hasil
+- Kasir Multi-Cabang (Retail, 14 cabang, 2025): omzet tercatat 3x lebih banyak,
+  selisih stok -78%, tutup buku 3 hari -> 2 jam.
+- Portal Layanan Warga (Publik, 12 jenis surat, 2025): waktu layanan 6 hari -> 40 menit,
+  antrean turun 64%, keluhan tidak terjawab -90%.
+- Dashboard Armada (Logistik, 2024): biaya BBM -11%, ketepatan kirim +23%,
+  telepon ke sopir -70%.
+- Absensi Tim Lapangan (Jasa, 200 karyawan, 2024): rekap 4 jam -> 2 menit,
+  titip absen 0, gaji tidak pernah telat bayar.
+
+## Artikel
+- Kenapa estimasi proyek software selalu meleset - dan siapa yang menanggungnya (2026-02-12)
+- Sistem custom atau langganan aplikasi: mana yang lebih murah dalam 3 tahun? (2026-01-28)
+- Kebocoran data yang paling mahal biasanya bukan soal hacker (2026-01-09)
+- Biaya tersembunyi dari sistem yang terus ditambal (2025-12-18)
+
+## FAQ ringkas
+- Lama pengerjaan: rata-rata 6-12 minggu (pemetaan 1-2 minggu, pengerjaan 4-8 minggu,
+  uji coba & pelatihan 1-2 minggu).
+- Biaya: dihitung dari jumlah alur kerja, integrasi, dan tingkat keamanan; harga tetap
+  untuk lingkup jelas atau bulanan untuk pengembangan berkelanjutan.
+- Sistem lama bermasalah: bisa dilanjutkan setelah pemeriksaan 3-5 hari dan laporan
+  tertulis (lanjutkan, rapikan sebagian, atau ganti).
+- Kepemilikan: seluruh kode, dokumentasi, akses server, dan data milik klien.
+- Garansi: 30 hari untuk kerusakan akibat pekerjaan Nutaraline.
 
 ## Halaman utama
 - [Beranda](https://nutaraline.co.id/): layanan, karya, artikel, dan formulir brief.
@@ -34,5 +79,6 @@ klien sepenuhnya. Garansi 30 hari setelah sistem berjalan.
 - [Masuk](https://nutaraline.co.id/gateway/masuk): akses dashboard akun dengan API key.
 - [Dokumentasi API](https://nutaraline.co.id/gateway/dokumen/01): panduan API OpenAI-compatible.
 - [Ketentuan Layanan](https://nutaraline.co.id/gateway/tos): syarat dan ketentuan layanan.
+- [Konten lengkap untuk AI](https://nutaraline.co.id/llms-full.txt): layanan, karya, artikel, dan FAQ lengkap.
 
 Kontak: cs@nutaraline.co.id | WhatsApp +62 857 7733 5643 | https://nutaraline.co.id

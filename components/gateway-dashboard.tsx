@@ -515,7 +515,11 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
               </span>
               <div>
                 <b>{selected.name}</b>
-                <span>{selected.archived ? "Arsip" : "Aktif"}</span>
+                <em
+                  className={`gw-model-status${selected.archived ? " is-archived" : " is-active"}`}
+                >
+                  {selected.archived ? "Arsip" : "Aktif"}
+                </em>
               </div>
             </div>
             <dl className="gw-model-stats">
@@ -559,7 +563,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                         <ModelLogo id={m.id} logo={m.logo} />
                       </span>
                       <span className="gw-model-name-text">
-                        {m.name}
+                        <span className="gw-model-name-label">{m.name}</span>
                         {m.archived && <em>Arsip</em>}
                       </span>
                     </span>
@@ -571,7 +575,19 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                       />
                     </span>
                     <span className="gw-model-val">
-                      <Counter value={m.tokens} />
+                      <span className="gw-model-val-num">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path
+                            d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.7"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <Counter value={m.tokens} />
+                      </span>
                       <small>
                         {((m.tokens / totalTokens) * 100).toLocaleString(
                           "id-ID",
@@ -653,7 +669,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                           <ModelLogo id={m.id} logo={m.logo} />
                         </span>
                         <span className="gw-pie-name-text">
-                          {m.name}
+                          <span className="gw-pie-name-label">{m.name}</span>
                           {m.archived && <em>Arsip</em>}
                         </span>
                       </span>
@@ -704,11 +720,11 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                   strokeLinecap="round"
                 />
               </svg>
-              Pengguna teratas
+              Pengguna Teratas
             </h3>
             <span className="gw-recent-count">Semua waktu</span>
           </div>
-          <div className="gw-board-scroll" tabIndex={0} role="region" aria-label="Pengguna teratas">
+          <div className="gw-board-scroll" tabIndex={0} role="region" aria-label="Pengguna Teratas">
             <table className="gw-board-table">
               <colgroup>
                 <col style={{ width: "64px" }} />
@@ -720,10 +736,58 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
               <thead>
                 <tr>
                   <th scope="col" className="num">#</th>
-                  <th scope="col">Pengguna</th>
-                  <th scope="col">Favorit</th>
-                  <th scope="col" className="num">Token</th>
-                  <th scope="col" className="num">Request</th>
+                  <th scope="col">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path
+                        d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 8a8 8 0 0 1 16 0"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Pengguna
+                  </th>
+                  <th scope="col">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path
+                        d="m12 3 2.7 5.8 6.3.8-4.6 4.4 1.2 6.2L12 17.2 6.4 20.2l1.2-6.2L3 9.6l6.3-.8L12 3Z"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Favorit
+                  </th>
+                  <th scope="col" className="num">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path
+                        d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Token
+                  </th>
+                  <th scope="col" className="num">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path
+                        d="M3 12h4l3-8 4 16 3-8h4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    Request
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -854,7 +918,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                     strokeLinejoin="round"
                   />
                 </svg>
-                Performa model
+                Performa Model
               </h3>
               <span className="gw-recent-count">24 Jam</span>
             </div>
@@ -1106,9 +1170,45 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                   <table className="gw-perf-detail-table">
                     <thead>
                       <tr>
-                        <th scope="col">Tanggal · Jam</th>
-                        <th scope="col" className="num">Request</th>
-                        <th scope="col" className="num">Token</th>
+                        <th scope="col">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path
+                              d="M4 5h16v16H4V5Zm0 5h16M8 3v4m8-4v4"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          Tanggal · Jam
+                        </th>
+                        <th scope="col" className="num">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path
+                              d="M3 12h4l3-8 4 16 3-8h4"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          Request
+                        </th>
+                        <th scope="col" className="num">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path
+                              d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.7"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          Token
+                        </th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1129,7 +1229,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
               </details>
 
               <div className="gw-perf-notes">
-                <p>Ukuran dihitung dari token input. Besar: lebih dari 200000 token.</p>
+                <p>Ukuran dihitung dari token input. Besar: lebih dari 200.000 token.</p>
                 <p>
                   Durasi dari awal sampai respons selesai, bukan waktu mulai
                   mengetik.

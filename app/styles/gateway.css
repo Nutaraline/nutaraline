@@ -6575,3 +6575,1128 @@ html {
   flex: none;
   color: #0057ff;
 }
+
+
+
+/* Mobile: baris model paling banyak memproses token dirapikan */
+@media (max-width: 760px) {
+  .gw-model-list > .gw-model-li {
+    border-bottom: 1px solid var(--line);
+  }
+  .gw-model-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px 10px;
+    padding: 14px 10px;
+  }
+  .gw-model-rank {
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    font-size: 12px;
+  }
+  .gw-model-name {
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .gw-model-name .gw-model-ico {
+    width: 28px;
+    height: 28px;
+    margin-top: -3px;
+  }
+  .gw-model-name .gw-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-model-name-text {
+    flex-wrap: wrap;
+    gap: 4px 6px;
+    min-width: 0;
+  }
+  .gw-model-name em {
+    height: 16px;
+    padding: 0 5px;
+    font-size: 8px;
+  }
+  .gw-model-val {
+    align-self: start;
+    gap: 3px;
+    font-size: 13px;
+  }
+  .gw-model-val small {
+    font-size: 11px;
+  }
+  .gw-model-bar {
+    grid-column: 1 / -1;
+    order: 3;
+    height: 7px;
+    margin-top: 2px;
+  }
+}
+
+
+
+/* Mobile: legend pie Model paling banyak memproses token dibuat ringkas & rapi */
+@media (max-width: 760px) {
+  .gw-pie-legend li + li {
+    border-top: 1px solid var(--line);
+  }
+  .gw-pie-item {
+    grid-template-columns: 8px minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 4px 8px;
+    padding: 9px 4px;
+    font-size: 12px;
+  }
+  .gw-pie-item > i {
+    width: 8px;
+    height: 8px;
+    margin-top: 7px;
+  }
+  .gw-pie-name {
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+  }
+  .gw-pie-model-ico {
+    width: 22px;
+    height: 22px;
+    margin-top: -2px;
+  }
+  .gw-pie-model-ico svg {
+    width: 13px;
+    height: 13px;
+  }
+  .gw-pie-name-text {
+    flex-wrap: wrap;
+    gap: 2px 5px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .gw-pie-item span em {
+    height: 15px;
+    padding: 0 4px;
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+  .gw-pie-item > em {
+    align-self: start;
+    margin-top: 1px;
+    font-size: 11px;
+  }
+  .gw-pie-item > b {
+    grid-column: 2 / -1;
+    align-self: start;
+    margin-top: -1px;
+    padding-left: 29px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .gw-pie-tokens svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
+
+/* Ikon model terpilih (header fitur Top 5): biru dan lebih besar */
+.gw-model-id .gw-model-ico {
+  width: 46px;
+  height: 46px;
+  border-color: #cfe0ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+.gw-model-id .gw-model-ico svg {
+  width: 26px;
+  height: 26px;
+}
+
+
+
+/* Status "Arsip"/"Aktif" di header fitur Top 5: bentuk badge */
+.gw-model-id .gw-model-status {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  margin-top: 4px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: 700 9px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.gw-model-id .gw-model-status.is-active {
+  border-color: #bcd3ff;
+  background: #f1f6ff;
+  color: #0057ff;
+}
+
+
+
+/* Ikon judul "Request terbaru" & "Pengguna teratas": biru */
+.gw-recent-title svg {
+  color: #0057ff;
+}
+
+
+
+/* Ikon judul "Performa model": biru */
+.gw-perf-head .gw-recent-title svg {
+  color: #0057ff;
+}
+
+
+
+/* Chart Performa model: tinggi 1.5x */
+.gw-perf-bars {
+  height: 144px;
+}
+@media (max-width: 760px) {
+  .gw-perf-bars {
+    height: 108px;
+  }
+}
+
+
+
+/* Chart Performa model: tinggi 1.5x lagi dari 144px */
+.gw-perf-bars {
+  height: 216px;
+}
+@media (max-width: 760px) {
+  .gw-perf-bars {
+    height: 162px;
+  }
+}
+
+
+
+/* Ikon kolom tabel Rincian per jam: biru */
+.gw-perf-detail-table th svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: #0057ff;
+}
+
+
+
+/* Mobile: baris Top 5 model — badge angka & ikon sama ukuran, jarak seragam,
+   nama tanpa wrap, badge Arsip di bawah nama, token & persentase di bawahnya */
+@media (max-width: 760px) {
+  .gw-model-row {
+    grid-template-columns: 28px 28px minmax(0, 1fr);
+    grid-template-areas:
+      "rank ico name"
+      ". . val"
+      "bar bar bar";
+    align-items: start;
+    gap: 6px 8px;
+    padding: 14px 10px;
+  }
+  .gw-model-rank {
+    grid-area: rank;
+    width: 28px;
+    height: 28px;
+    margin-top: 0;
+    font-size: 12px;
+  }
+  .gw-model-name {
+    display: contents;
+  }
+  .gw-model-name .gw-model-ico {
+    grid-area: ico;
+    width: 28px;
+    height: 28px;
+    margin-top: 0;
+  }
+  .gw-model-name .gw-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-model-name-text {
+    grid-area: name;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    padding-top: 5px;
+  }
+  .gw-model-name-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .gw-model-name em {
+    height: 16px;
+    padding: 0 5px;
+    font-size: 8px;
+  }
+  .gw-model-val {
+    grid-area: val;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    font-size: 13px;
+  }
+  .gw-model-val small {
+    font-size: 11px;
+  }
+  .gw-model-bar {
+    grid-area: bar;
+    order: 0;
+    height: 7px;
+    margin-top: 2px;
+  }
+}
+
+
+
+/* Mobile: polish per-pixel baris Top 5 model */
+@media (max-width: 760px) {
+  .gw-model-row {
+    grid-template-columns: 28px 28px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 3px;
+    padding: 14px 12px 16px;
+    align-items: start;
+  }
+  .gw-model-rank,
+  .gw-model-name .gw-model-ico {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    box-sizing: border-box;
+  }
+  .gw-model-rank {
+    font-size: 12px;
+    line-height: 1;
+  }
+  .gw-model-name .gw-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-model-name-text {
+    padding-top: 4px;
+    gap: 4px;
+  }
+  .gw-model-name-label {
+    font-size: 13px;
+    line-height: 19px;
+    letter-spacing: -0.005em;
+  }
+  .gw-model-name em {
+    height: 17px;
+    padding: 0 5px;
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    margin: 0;
+  }
+  .gw-model-val {
+    margin: 0;
+    padding-top: 1px;
+    gap: 1px;
+    align-items: flex-start;
+    text-align: left;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-model-val small {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+  .gw-model-bar {
+    height: 7px;
+    margin-top: 3px;
+  }
+}
+
+
+
+/* Mobile: ritme jarak baris Top 5 model dibuat jelas & seragam (skala 8px) */
+@media (max-width: 760px) {
+  .gw-model-row {
+    column-gap: 8px;
+    row-gap: 6px;
+    padding: 16px 12px;
+  }
+  .gw-model-name-text {
+    padding-top: 4px;
+    gap: 6px;
+  }
+  .gw-model-name-label {
+    line-height: 20px;
+  }
+  .gw-model-name em {
+    height: 17px;
+  }
+  .gw-model-val {
+    padding-top: 0;
+    gap: 2px;
+    line-height: 18px;
+  }
+  .gw-model-val small {
+    line-height: 14px;
+  }
+  .gw-model-bar {
+    height: 8px;
+    margin-top: 2px;
+  }
+}
+
+
+
+/* Mobile: semua jarak baris Top 5 model disamakan ke skala 4/8/12px */
+@media (max-width: 760px) {
+  .gw-model-row {
+    column-gap: 8px;
+    row-gap: 8px;
+    padding: 12px;
+  }
+  .gw-model-name-text {
+    padding-top: 4px;
+    gap: 4px;
+  }
+  .gw-model-name-label {
+    line-height: 20px;
+  }
+  .gw-model-name em {
+    height: 18px;
+    padding: 0 5px;
+  }
+  .gw-model-val {
+    margin-top: 0;
+    padding-top: 0;
+    gap: 4px;
+    line-height: 18px;
+  }
+  .gw-model-val small {
+    line-height: 14px;
+  }
+  .gw-model-row:not(:has(.gw-model-name em)) .gw-model-val {
+    margin-top: -4px;
+  }
+  .gw-model-bar {
+    height: 8px;
+    margin-top: 0;
+  }
+}
+
+
+
+/* Mobile Top 5 model: token & persentase lebih besar */
+@media (max-width: 760px) {
+  .gw-model-val {
+    font-size: 15px;
+    line-height: 20px;
+    gap: 3px;
+  }
+  .gw-model-val small {
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+
+
+/* Mobile Top 5 model: badge Arsip di kanan nama model */
+@media (max-width: 760px) {
+  .gw-model-name-text {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding-top: 4px;
+    min-width: 0;
+  }
+  .gw-model-name-label {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .gw-model-name em {
+    flex: none;
+  }
+  .gw-model-row .gw-model-val {
+    margin-top: -4px !important;
+  }
+}
+
+
+
+/* Mobile Top 5 model: jarak nama -> token = jarak token -> persentase (4px) */
+@media (max-width: 760px) {
+  .gw-model-row .gw-model-val {
+    margin-top: -8px !important;
+    gap: 4px;
+  }
+}
+
+
+
+/* Mobile Top 5 model: nama model sedikit lebih besar, jarak tetap 4px */
+@media (max-width: 760px) {
+  .gw-model-name-label {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .gw-model-row .gw-model-val {
+    margin-top: -7px !important;
+  }
+}
+
+
+
+/* Pie chart: teks Total Top 5 & angka di tengah lubang lebih besar */
+.gw-pie-hole span {
+  font-size: 11px;
+  line-height: 1.25;
+}
+.gw-pie-hole b {
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.2;
+}
+
+
+
+/* Mobile: legend pie chart dirapikan mengikuti design system
+   (swatch + ikon 28px sejajar, nama satu baris + badge di kanan,
+    token di bawah nama, persentase di kanan atas) */
+@media (max-width: 760px) {
+  .gw-pie-legend li + li {
+    border-top: 1px solid var(--line);
+  }
+  .gw-pie-item {
+    grid-template-columns: 10px 28px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "swatch ico name pct"
+      "swatch ico tokens tokens";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 12px;
+    border-radius: 0;
+    font: 600 13px / 1.35 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    color: #0a0a0a;
+    text-align: left;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .gw-pie-item.is-active {
+    background: #f1f6ff;
+    box-shadow: inset 3px 0 0 #0057ff;
+  }
+  .gw-pie-item > i {
+    grid-area: swatch;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+  }
+  .gw-pie-name {
+    display: contents;
+  }
+  .gw-pie-model-ico {
+    grid-area: ico;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #0057ff;
+  }
+  .gw-pie-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-pie-name-text {
+    grid-area: name;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+  }
+  .gw-pie-name-text > * {
+    flex: none;
+  }
+  .gw-pie-name-label {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: #0a0a0a;
+  }
+  .gw-pie-item span em {
+    height: 17px;
+    padding: 0 5px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .gw-pie-item > em {
+    grid-area: pct;
+    align-self: center;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-pie-item > b {
+    grid-area: tokens;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    gap: 5px;
+    font-family: GeistSans, "GeistSans Fallback";
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .gw-pie-tokens svg {
+    width: 13px;
+    height: 13px;
+    color: #0057ff;
+  }
+}
+
+
+
+/* Mobile: legend pie — layout final tanpa display:contents
+   (wrapper nama span kolom ikon+nama, ikon 28px sejajar nama, token di bawah nama) */
+@media (max-width: 760px) {
+  .gw-pie-item {
+    grid-template-columns: 10px 28px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "swatch ico name pct"
+      ". ico tokens tokens";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 12px;
+  }
+  .gw-pie-item > i {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: center;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+  }
+  .gw-pie-name {
+    display: flex !important;
+    grid-area: 1 / 2 / 2 / 4;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gw-pie-model-ico {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #0057ff;
+  }
+  .gw-pie-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-pie-name-text {
+    display: flex !important;
+    flex: 1 1 auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    min-width: 0;
+    padding: 0;
+  }
+  .gw-pie-name-label {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 600;
+  }
+  .gw-pie-name-text > em {
+    flex: none;
+  }
+  .gw-pie-item > em {
+    grid-area: 1 / 4 / 2 / 5;
+    align-self: center;
+    margin: 0;
+    font-size: 12px;
+    line-height: 19px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .gw-pie-item > b {
+    grid-area: 2 / 3 / 3 / 5;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    font-family: GeistSans, "GeistSans Fallback";
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+}
+
+
+
+/* Mobile: legend pie final —
+   swatch tepat di kiri ikon model, badge Arsip seperti tab Block,
+   persentase di bawah token */
+@media (max-width: 760px) {
+  .gw-pie-item {
+    grid-template-columns: 10px 28px minmax(0, 1fr);
+    grid-template-areas:
+      "swatch ico name"
+      ". ico tokens"
+      ". . pct";
+    align-items: start;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 12px;
+  }
+  .gw-pie-item > i {
+    grid-area: 1 / 1 / 2 / 2;
+    align-self: center;
+    width: 10px;
+    height: 10px;
+    margin: 0;
+  }
+  .gw-pie-name {
+    grid-area: 1 / 2 / 2 / 4;
+    align-items: center;
+    gap: 8px;
+  }
+  .gw-pie-model-ico {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+  }
+  .gw-pie-model-ico svg {
+    width: 16px;
+    height: 16px;
+  }
+  .gw-pie-name-text {
+    align-items: center;
+    gap: 6px;
+  }
+  .gw-pie-name-label {
+    font-size: 13px;
+    line-height: 19px;
+  }
+  .gw-pie-item span em {
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 6px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    font-style: normal;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    flex: none;
+  }
+  .gw-pie-item.is-active span em {
+    border-color: #bcd3ff;
+    color: #0057ff;
+  }
+  .gw-pie-item > b {
+    grid-area: 2 / 3 / 3 / 4;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    font-family: GeistSans, "GeistSans Fallback";
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .gw-pie-item > em {
+    grid-area: 3 / 3 / 4 / 4;
+    justify-self: start;
+    align-self: start;
+    margin: 0;
+    padding: 0;
+    font-style: normal;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+}
+
+
+
+/* Mobile legend pie: nama model, token, dan persentase diperbesar */
+@media (max-width: 760px) {
+  .gw-pie-name-label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .gw-pie-item > b {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .gw-pie-item > em {
+    font-size: 13px;
+    line-height: 17px;
+  }
+}
+
+
+
+/* Mobile legend pie: tipografi persis seperti referensi */
+@media (max-width: 760px) {
+  .gw-pie-name-label {
+    font-size: 15px;
+    line-height: 21px;
+    font-weight: 600;
+    color: #0a0a0a;
+  }
+  .gw-pie-item span em {
+    height: 20px;
+    padding: 0 8px;
+    border-color: #bcd3ff;
+    background: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0057ff;
+  }
+  .gw-pie-item > b {
+    margin-top: 2px;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #0a0a0a;
+  }
+  .gw-pie-item > em {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 500;
+    color: var(--ink-3);
+  }
+}
+
+
+
+/* Mobile legend pie: spesifikasi tipografi final */
+@media (max-width: 760px) {
+  .gw-pie-name-label {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 21px;
+    letter-spacing: -0.07px;
+    color: #0a0a0a;
+  }
+  .gw-pie-item > b {
+    font-family: GeistSans, "GeistSans Fallback";
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -0.15px;
+    color: #0a0a0a;
+  }
+  .gw-pie-item > em {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: -0.15px;
+    color: #0b1220ad;
+  }
+}
+
+
+
+/* Mobile legend pie: jarak nama -> token = jarak token -> persentase (4px) */
+@media (max-width: 760px) {
+  .gw-pie-item > b {
+    margin-top: -4px;
+  }
+}
+
+
+
+/* Mobile legend pie: tipografi badge ARSIP */
+@media (max-width: 760px) {
+  .gw-pie-item span em {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 8px;
+    letter-spacing: 0.48px;
+    color: #0057ff;
+  }
+}
+
+
+
+/* Badge ARSIP pada daftar Top 5 (tab Block): tipografi & warna sama */
+.gw-model-name em {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 8px;
+  letter-spacing: 0.48px;
+  color: #0057ff;
+}
+
+
+
+/* Badge ARSIP di legend pie (desktop & mobile): spesifikasi tipografi final */
+.gw-pie-item span em {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 8px;
+  letter-spacing: 0.48px;
+  color: #0057ff;
+}
+
+
+
+/* Ikon token pada nilai token proses daftar Top 5 model */
+.gw-model-val-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.gw-model-val-num svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+@media (max-width: 760px) {
+  .gw-model-val-num {
+    gap: 5px;
+  }
+  .gw-model-val-num svg {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+
+
+/* Badge ARSIP: gaya sesuai design system (border biru muda, teks biru) */
+.gw-model-name em,
+.gw-pie-item span em {
+  border: 1px solid #b9d2ff;
+  background: #fff;
+  color: #0057ff;
+}
+
+
+
+/* Status badge header fitur Top 5: elemen em, tanpa italic */
+.gw-model-id .gw-model-status {
+  font-style: normal;
+}
+
+
+
+/* Tablet (≤900px): pie chart & legend menumpuk vertikal agar legend tidak sempit */
+@media (max-width: 900px) {
+  .gw-pie-wrap {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 18px;
+  }
+  .gw-pie {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+
+
+/* Badge ARSIP legend pie — final mengikuti design system (semua ukuran layar) */
+.gw-models .gw-pie-item span em {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid #b9d2ff;
+  border-radius: 0;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 8px;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #0057ff;
+  white-space: nowrap;
+  flex: none;
+}
+.gw-models .gw-pie-item.is-active span em {
+  border-color: #b9d2ff;
+  background: #fff;
+  color: #0057ff;
+}
+
+
+
+/* ≤1100px: pie chart & legend menumpuk vertikal agar legend selalu cukup lebar */
+@media (max-width: 1100px) {
+  .gw-pie-wrap {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-top: 18px;
+  }
+  .gw-pie {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
+
+
+
+/* Badge status (Arsip/Aktif) di header fitur Top 5 — gaya design system */
+.gw-model-id .gw-model-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  margin-top: 5px;
+  padding: 0 7px;
+  border: 1px solid #b9d2ff;
+  border-radius: 0;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 8px;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #0057ff;
+  white-space: nowrap;
+}
+.gw-model-id .gw-model-status.is-active,
+.gw-model-id .gw-model-status.is-archived {
+  border-color: #b9d2ff;
+  background: #fff;
+  color: #0057ff;
+}
+
+
+
+/* Pie chart hole: angka token dan persentase lebih besar */
+.gw-pie-hole b {
+  font-size: clamp(15px, 1.3vw, 19px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.gw-pie-hole i {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+
+
+/* Pie chart hole: persentase lebih besar lagi */
+.gw-pie-hole i {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+
+/* Pie chart hole: persentase 16px */
+.gw-pie-hole i {
+  font-size: 16px;
+}
+
+
+
+/* Badge ARSIP di tabel Pengguna Teratas: gaya design system */
+.gw-board-fav-name .gw-badge,
+.gw-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border: 1px solid #b9d2ff;
+  border-radius: 0;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 8px;
+  letter-spacing: 0.48px;
+  text-transform: uppercase;
+  color: #0057ff;
+  white-space: nowrap;
+  flex: none;
+}
+
+
+
+/* Ikon kolom tabel Pengguna Teratas: biru */
+.gw-board-table th svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: #0057ff;
+}

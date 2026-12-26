@@ -2700,3 +2700,54 @@
 #about .about-grid {
   gap: 12px;
 }
+
+
+
+/* Mobile: tabel Request terbaru & Pengguna teratas bisa digeser horizontal
+   (semua kolom tetap tampil; wrapper scroll horizontal) */
+@media (max-width: 760px) {
+  .gw-recent-scroll,
+  .gw-board-scroll {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+  .gw-recent-table {
+    min-width: 970px !important;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .gw-recent-table col:nth-child(1) { width: 90px !important; }
+  .gw-recent-table col:nth-child(2) { width: 340px !important; }
+  .gw-recent-table col:nth-child(3) { width: 110px !important; }
+  .gw-recent-table col:nth-child(4) { width: 110px !important; }
+  .gw-recent-table col:nth-child(5) { width: 100px !important; }
+  .gw-recent-table col:nth-child(6) { width: 120px !important; }
+  .gw-recent-table col:nth-child(7) { width: 90px !important; }
+  .gw-recent-table th:nth-child(4),
+  .gw-recent-table td:nth-child(4),
+  .gw-recent-table th:nth-child(5),
+  .gw-recent-table td:nth-child(5),
+  .gw-recent-table th:nth-child(6),
+  .gw-recent-table td:nth-child(6) {
+    display: table-cell !important;
+  }
+  .gw-board-table {
+    min-width: 760px !important;
+    width: 100%;
+    table-layout: fixed;
+  }
+  .gw-board-table col:nth-child(1) { width: 64px !important; }
+  .gw-board-table col:nth-child(2) { width: 170px !important; }
+  .gw-board-table col:nth-child(3) { width: auto !important; }
+  .gw-board-table col:nth-child(4) { width: 160px !important; }
+  .gw-board-table col:nth-child(5) { width: 110px !important; }
+  .gw-board-table th:nth-child(5),
+  .gw-board-table td:nth-child(5) {
+    display: table-cell !important;
+  }
+}

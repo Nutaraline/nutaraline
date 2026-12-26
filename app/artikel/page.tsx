@@ -34,7 +34,7 @@ export default function Page() {
       </main>
       <FooterBlock />
       <WhatsAppFab />
-      <JsonLd path={seo.path} title={seo.title} description={seo.description} />
+      <JsonLd path={seo.path} title={seo.title} description={seo.description} includePosts />
     </>
   );
 }
