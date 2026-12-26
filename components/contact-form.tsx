@@ -166,7 +166,7 @@ export default function ContactForm() {
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="row2">
         <label className="field">
-          <span>Nama</span>
+          <span>Nama <em className="req" aria-hidden="true">*</em></span>
           <input
             name="nama"
             required
@@ -186,7 +186,7 @@ export default function ContactForm() {
         </label>
 
         <label className="field">
-          <span>Email</span>
+          <span>Email <em className="req" aria-hidden="true">*</em></span>
           <input
             name="email"
             type="email"
@@ -208,7 +208,7 @@ export default function ContactForm() {
 
       <div className="row2">
         <label className="field">
-          <span>Telepon / WhatsApp</span>
+          <span>Telepon / WhatsApp <em className="req" aria-hidden="true">*</em></span>
           <input
             name="telepon"
             inputMode="numeric"
@@ -259,7 +259,7 @@ export default function ContactForm() {
       </label>
 
       <label className="field field--full">
-        <span>Kebutuhan</span>
+        <span>Kebutuhan <em className="req" aria-hidden="true">*</em></span>
         <textarea
           name="pesan"
           required
@@ -281,8 +281,8 @@ export default function ContactForm() {
       </label>
 
       <button className="send" type="submit" disabled={notice === "sending"}>
-        {notice === "sending" ? "Mengirim…" : "Konsultasi Sekarang"}{" "}
-        <span aria-hidden="true">→</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {notice === "sending" ? "Mengirim…" : "Konsultasi Sekarang"}
       </button>
       <p
         className={`send-ok${notice === "error" ? " is-error" : ""}`}

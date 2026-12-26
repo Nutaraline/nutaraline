@@ -1822,3 +1822,736 @@
   border-color: #0057ff;
   color: #fff;
 }
+
+
+/* Tujuan di /tentang: layout seperti section Tentang beranda (intro kiri + kartu ilustrasi) */
+.tt-goal-grid {
+  margin-top: 52px;
+  margin-bottom: 0;
+  padding-top: 4px;
+}
+.tt-goal-intro {
+  grid-row: span 3;
+}
+.tt-goal-intro h2 {
+  margin: 0;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  color: #0a0a0a;
+}
+.tt-goal-grid > .rv {
+  display: flex;
+  min-width: 0;
+}
+.tt-goal-grid .tt-tujuan-card {
+  flex: 1;
+  height: 100%;
+}
+.tt-goal-grid .tt-tujuan-card h3 {
+  margin: 0;
+}
+@media (max-width: 1080px) {
+  .tt-goal-intro {
+    grid-row: auto;
+  }
+  .tt-goal-grid {
+    margin-top: 36px;
+  }
+}
+@media (max-width: 760px) {
+  .tt-goal-intro h2 {
+    font-size: clamp(32px, 8.6vw, 48px);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+}
+
+
+/* Nilai yang kami pegang: layout seperti Tujuan, teks di kanan */
+.tt-principles-grid {
+  margin-top: 52px;
+  margin-bottom: 0;
+  padding-top: 4px;
+}
+.tt-principles-grid > .tt-principles-intro {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+.tt-principles-grid > .rv {
+  display: flex;
+  min-width: 0;
+  grid-column: span 1;
+}
+.tt-principles-grid .tt-principle {
+  flex: 1;
+  height: 100%;
+}
+.tt-principles-grid .tt-principle h3 {
+  margin: 0;
+}
+@media (max-width: 1080px) {
+  .tt-principles-grid {
+    margin-top: 36px;
+  }
+  .tt-principles-grid > .tt-principles-intro {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+
+/* gap kartu Tujuan disamakan dengan kartu Nilai (token gap design system) */
+.tt-goal-grid,
+.tt-principles-grid {
+  gap: var(--gap);
+}
+
+
+/* Nilai yang kami pegang: grid 2 kolom (kartu kiri, teks kanan) */
+.tt-principles-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tt-principles-grid > .rv {
+  grid-column: 1;
+}
+.tt-principles-grid > .tt-principles-intro {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+}
+@media (max-width: 1080px) {
+  .tt-principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-principles-grid > .rv,
+  .tt-principles-grid > .tt-principles-intro {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+
+/* Misi di /tentang: daftar 1 kolom */
+.tt-misi {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* Nilai yang kami pegang: kolom kiri 3/5, kolom kanan 2/5 */
+.tt-principles-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+@media (max-width: 1080px) {
+  .tt-principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Misi di /tentang: teks lebih besar & rata tengah vertikal di kartu */
+.tt-misi li {
+  align-items: center;
+  padding: 20px 18px;
+}
+.tt-misi-no {
+  align-self: center;
+}
+.tt-misi p {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+}
+
+
+/* Nilai yang kami pegang: kartu 2 kolom di area kiri (3/5), intro di kanan (2/5) */
+.tt-principles-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+}
+.tt-principles-cards {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.tt-principles-cards > .rv {
+  display: flex;
+  min-width: 0;
+}
+.tt-principles-cards .tt-principle {
+  flex: 1;
+  height: 100%;
+}
+.tt-principles-grid > .tt-principles-intro {
+  grid-column: 2;
+  grid-row: 1;
+}
+@media (max-width: 1080px) {
+  .tt-principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-principles-cards,
+  .tt-principles-grid > .tt-principles-intro {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 640px) {
+  .tt-principles-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Tujuan di /tentang: gap antar kartu diperkecil (x & y) */
+.tt-goal-grid {
+  gap: 12px;
+}
+
+
+/* Layanan /tentang: layout 3 kolom — 2 kolom kartu di kiri, teks di kanan */
+.tt-services-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 52px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+.tt-services-grid > .tt-services-cards-wrap {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  min-width: 0;
+}
+.tt-services-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tt-services-cards .tt-svc {
+  height: 100%;
+}
+.tt-services-grid > .tt-services-intro {
+  grid-column: 3;
+  grid-row: 1;
+}
+@media (max-width: 1080px) {
+  .tt-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+  .tt-services-grid > .tt-services-cards-wrap,
+  .tt-services-grid > .tt-services-intro {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 640px) {
+  .tt-services-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* hover kartu Tujuan & Nilai disamakan dengan kartu layanan */
+.tt-tujuan-card:hover,
+.tt-principle:hover {
+  border-color: #cfe0ff;
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(0, 59, 179, 0.07);
+  transform: translateY(-2px);
+}
+.tt-principle {
+  transition: border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease, transform 0.2s ease;
+}
+.tt-tujuan-card:hover .tt-tujuan-ico,
+.tt-principle:hover .tt-principle-ico {
+  border-color: #0057ff;
+}
+.tt-tujuan-card:hover h3,
+.tt-principle:hover h3 {
+  color: #0057ff;
+}
+
+
+/* Nilai yang kami pegang: 3 kolom sama lebar (1/3), kartu 2 kolom + teks 1 kolom */
+.tt-principles-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tt-principles-cards {
+  grid-column: 1 / 3;
+}
+.tt-principles-grid > .tt-principles-intro {
+  grid-column: 3;
+}
+@media (max-width: 1080px) {
+  .tt-principles-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-principles-cards,
+  .tt-principles-grid > .tt-principles-intro {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+
+/* Identitas Perusahaan /tentang: judul di luar card, card hanya berisi data */
+.tt-identity-head {
+  margin: 44px 0 14px;
+}
+.tt-identity {
+  display: block;
+  grid-template-columns: none;
+  gap: 0;
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.tt-identity-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.tt-identity-list > div {
+  padding: 12px 0;
+}
+@media (max-width: 640px) {
+  .tt-identity-head {
+    margin-top: 32px;
+  }
+  .tt-identity-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Identitas Perusahaan: grid 3 kolom (judul kiri di luar card + card data 2 kolom) */
+.tt-identity-grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 44px;
+}
+.tt-identity-head {
+  margin: 0;
+}
+.tt-identity {
+  display: block;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.tt-identity-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+@media (max-width: 1000px) {
+  .tt-identity-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .tt-identity-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Identitas Perusahaan: 3 kolom sejajar grid layanan — judul kolom 1, card kolom 2-3 */
+.tt-identity-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.tt-identity-grid > .tt-identity-head {
+  grid-column: 1;
+}
+.tt-identity-grid > .tt-identity {
+  grid-column: 2 / 4;
+}
+@media (max-width: 1000px) {
+  .tt-identity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-identity-grid > .tt-identity-head,
+  .tt-identity-grid > .tt-identity {
+    grid-column: auto;
+  }
+}
+
+
+/* Nilai yang kami pegang: gap antar kartu diperkecil (x & y) */
+.tt-principles-cards {
+  gap: 12px;
+}
+
+
+/* Identitas: garis kiri card sejajar persis dengan kolom ke-2 kartu layanan */
+.tt-identity-grid {
+  grid-template-columns:
+    calc((100% - (2 * var(--gap))) / 3 + (var(--gap) / 2) + 6px)
+    minmax(0, 1fr);
+  column-gap: 0;
+}
+.tt-identity-grid > .tt-identity-head {
+  grid-column: 1;
+}
+.tt-identity-grid > .tt-identity {
+  grid-column: 2 / -1;
+}
+@media (max-width: 1000px) {
+  .tt-identity-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tt-identity-grid > .tt-identity-head,
+  .tt-identity-grid > .tt-identity {
+    grid-column: auto;
+  }
+}
+
+
+/* Identitas Perusahaan: hapus garis bawah baris terakhir (Kontak resmi & WhatsApp) */
+.tt-identity-list > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+@media (max-width: 640px) {
+  .tt-identity-list > div:nth-last-child(2) {
+    border-bottom: 1px solid var(--line);
+  }
+  .tt-identity-list > div:last-child {
+    border-bottom: 0;
+  }
+}
+
+
+/* Nilai identitas perusahaan: 18px semibold */
+.tt-identity-list dd {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tt-identity-list dd a {
+  font-weight: 600;
+}
+
+
+/* Identitas perusahaan: padding card & sel diperkecil */
+.tt-identity {
+  padding: clamp(12px, 1.4vw, 18px) clamp(14px, 1.6vw, 20px);
+}
+.tt-identity-list > div {
+  padding: 8px 0;
+}
+.tt-identity-list {
+  gap: 0 18px;
+}
+
+
+/* tombol kontak (Email, WhatsApp, Basis): biru + ikon + animasi hover */
+.contact-info-top dd a.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #0057ff;
+  background: #0057ff;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.contact-info-top dd a.contact-chip svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #fff;
+}
+.contact-info-top dd a.contact-chip:hover {
+  background: #1a6bff;
+  border-color: #1a6bff;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 87, 255, 0.24);
+}
+@media (max-width: 760px) {
+  .contact-info-top dd a.contact-chip {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* Tombol kontak: lebih rapi, ikon dalam tile, animasi hover halus */
+.contact-info-top dl {
+  gap: clamp(14px, 1.6vw, 22px);
+}
+.contact-info-top dd a.contact-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 18px 8px 10px;
+  overflow: hidden;
+  border: 1px solid #0057ff;
+  background: #0057ff;
+  color: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 87, 255, 0.16);
+  transition: background 0.22s ease, box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+.contact-info-top dd a.contact-chip svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  flex: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.contact-info-top dd a.contact-chip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.22) 45%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.contact-info-top dd a.contact-chip:hover {
+  background: #0046d5;
+  border-color: #0046d5;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 87, 255, 0.28);
+}
+.contact-info-top dd a.contact-chip:hover svg {
+  background: #fff;
+  color: #0057ff;
+}
+.contact-info-top dd a.contact-chip:hover::after {
+  transform: translateX(130%);
+}
+.contact-info-top dd a.contact-chip:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .contact-info-top dd a.contact-chip {
+    width: 100%;
+  }
+}
+
+
+/* Kartu Tujuan & Nilai: cursor pointer */
+.tt-tujuan-card,
+.tt-principle {
+  cursor: pointer;
+}
+
+
+/* Tombol kontak: ikon menyatu dengan teks (tanpa kotak terpisah) */
+.contact-info-top dd a.contact-chip {
+  gap: 8px;
+  padding: 12px 18px;
+}
+.contact-info-top dd a.contact-chip svg {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+}
+.contact-info-top dd a.contact-chip:hover svg {
+  background: transparent;
+  color: #fff;
+}
+
+
+/* Cara Kami Bekerja: ikon hover biru sesuai design system (bukan hitam) */
+.process-card:hover .process-icon {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
+
+
+/* Tombol kontak: lebar seragam, ikon & teks sejajar rapi */
+.contact-info-top dd a.contact-chip {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  gap: 10px;
+  font-size: 15px;
+  justify-content: flex-start;
+}
+.contact-info-top dd a.contact-chip svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ikon WhatsApp: path solid rapi */
+.contact-info-top dd a.contact-chip svg.contact-chip-wa {
+  width: 20px;
+  height: 20px;
+  stroke: none;
+}
+
+
+/* Cara Kami Bekerja: garis, titik, dan aksen timeline biru sesuai design system */
+.process-head::after {
+  background: #0057ff;
+}
+.process-cards::before {
+  background: rgba(0, 87, 255, 0.28);
+}
+.process-cards::after {
+  background: #0057ff;
+  box-shadow: 0 0 0 4px rgba(0, 87, 255, 0.16);
+}
+.process-card::after {
+  border-color: #0057ff;
+}
+.process-card:hover::after {
+  box-shadow: 0 0 0 6px #f5f9fc, 0 0 0 9px rgba(0, 87, 255, 0.14);
+}
+.process-no {
+  -webkit-text-stroke: 1.5px rgba(0, 87, 255, 0.45);
+}
+.process-card:hover .process-no {
+  color: rgba(0, 87, 255, 0.12);
+  -webkit-text-stroke-color: #0057ff;
+}
+
+
+/* Kontak: rapatkan jarak baris info kontak dengan baris form Nama dkk */
+.contact-info-top {
+  margin-bottom: 14px;
+}
+
+
+/* Select kontak: cursor pointer + chevron tetap tampil saat dibuka/fokus */
+.field select {
+  cursor: pointer;
+}
+.field select:focus {
+  background-color: var(--bg-1);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+
+
+/* Tombol Konsultasi Sekarang: ikon chat di kiri teks */
+.form .send svg,
+.karya-cta-btn svg,
+.art-cta-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+
+/* Tombol Konsultasi Sekarang: hover lift + shine + animasi ikon headset */
+.form .send,
+.karya-cta-btn,
+.art-cta-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s ease, transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.form .send::after,
+.karya-cta-btn::after,
+.art-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.26) 45%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.form .send:hover:not(:disabled),
+.karya-cta-btn:hover,
+.art-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 87, 255, 0.26);
+}
+.form .send:hover:not(:disabled)::after,
+.karya-cta-btn:hover::after,
+.art-cta-btn:hover::after {
+  transform: translateX(130%);
+}
+.form .send:hover svg,
+.karya-cta-btn:hover svg,
+.art-cta-btn:hover svg {
+  animation: consult-icon-ring 0.55s ease;
+}
+@keyframes consult-icon-ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .form .send,
+  .karya-cta-btn,
+  .art-cta-btn,
+  .form .send::after,
+  .karya-cta-btn::after,
+  .art-cta-btn::after {
+    transition: none;
+  }
+  .form .send:hover svg,
+  .karya-cta-btn:hover svg,
+  .art-cta-btn:hover svg {
+    animation: none;
+  }
+}
+
+
+/* Section Kontak (/ dan /tentang): rapatkan jarak judul Kontak ke info kontak & form */
+#contacts .head {
+  margin-bottom: 16px;
+  padding-bottom: 0;
+}
+.tt-contact .sect {
+  padding-top: 12px;
+}

@@ -115,7 +115,7 @@ export default function Page() {
 
             <div className="tt-misi-head">
               <Reveal>
-                                <h2>Misi Kami</h2>
+                                <h2>Misi</h2>
               </Reveal>
             </div>
             <Reveal stagger>
@@ -131,15 +131,17 @@ export default function Page() {
               </ol>
             </Reveal>
 
-            <div className="tt-misi-head tt-tujuan-head">
-              <Reveal>
-                                <h2>Tujuan yang ingin kami capai</h2>
+            <div className="about-grid tt-goal-grid">
+              <Reveal className="about-cell about-intro tt-goal-intro">
+                <h2>Tujuan yang ingin kami capai</h2>
+                <p className="about-text">
+                  Hasil yang kami kejar di setiap proyek, dari peningkatan
+                  penjualan hingga kemandirian tim internal.
+                </p>
               </Reveal>
-            </div>
-            <Reveal stagger>
-              <div className="tt-tujuan">
-                {TUJUAN.map((t) => (
-                  <article key={t.title} className="tt-tujuan-card">
+              {TUJUAN.map((t) => (
+                <Reveal key={t.title}>
+                  <article className="tt-tujuan-card">
                     <div className="tt-tujuan-title-row">
                       <span className="tt-tujuan-ico">
                         <Icon d={t.icon} />
@@ -148,36 +150,38 @@ export default function Page() {
                     </div>
                     <p>{t.desc}</p>
                   </article>
-                ))}
-              </div>
-            </Reveal>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 
         <section className="sect tt-sect tt-sect--principles" aria-labelledby="tt-principle-title">
           <div className="wrap">
-            <Reveal>
-              <div className="tt-head">
-                <div>
-                                    <h2 id="tt-principle-title">Nilai yang kami pegang</h2>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal stagger>
-              <div className="tt-principles">
+            <div className="about-grid tt-principles-grid">
+              <Reveal className="about-cell about-intro tt-goal-intro tt-principles-intro">
+                <h2 id="tt-principle-title">Nilai yang kami pegang</h2>
+                <p className="about-text">
+                  Nilai yang kami pegang dalam setiap proyek dan keputusan
+                  teknis.
+                </p>
+              </Reveal>
+              <div className="tt-principles-cards">
                 {PRINSIP.map((p) => (
-                  <article key={p.title} className="tt-principle">
-                    <div className="tt-principle-head">
-                      <span className="tt-principle-ico">
-                        <Icon d={PRINCIPLE_ICON[p.title] ?? PRINCIPLE_ICON["Hasil terukur"]} />
-                      </span>
-                      <h3>{p.title}</h3>
-                    </div>
-                    <p>{p.desc}</p>
-                  </article>
+                  <Reveal key={p.title}>
+                    <article className="tt-principle">
+                      <div className="tt-principle-head">
+                        <span className="tt-principle-ico">
+                          <Icon d={PRINCIPLE_ICON[p.title] ?? PRINCIPLE_ICON["Hasil terukur"]} />
+                        </span>
+                        <h3>{p.title}</h3>
+                      </div>
+                      <p>{p.desc}</p>
+                    </article>
+                  </Reveal>
                 ))}
               </div>
-            </Reveal>
+            </div>
           </div>
         </section>
 
@@ -185,40 +189,43 @@ export default function Page() {
 
         <section className="sect tt-sect tt-sect--services" aria-labelledby="tt-services-title">
           <div className="wrap">
-            <Reveal>
-              <div className="tt-head">
-                <div>
-                                    <h2 id="tt-services-title">Apa yang kami kerjakan</h2>
+            <div className="about-grid tt-services-grid">
+              <Reveal className="about-cell about-intro tt-goal-intro tt-services-intro">
+                <h2 id="tt-services-title">Apa yang kami kerjakan</h2>
+                <p className="about-text">
+                  Enam layanan utama untuk membangun dan menjaga sistem bisnis
+                  Anda.
+                </p>
+              </Reveal>
+              <Reveal className="tt-services-cards-wrap">
+                <div className="tt-services-cards">
+                  {SERVICES.map((s) => (
+                    <Link key={s.n} href="/layanan" className="tt-svc">
+                      <div className="tt-svc-head">
+                        <span className="tt-svc-ico">
+                          <Icon d={SERVICE_ICON[s.n] ?? SERVICE_ICON["01"]} />
+                        </span>
+                        <h3>{s.title}</h3>
+                      </div>
+                      <p>{s.desc}</p>
+                      <div className="tt-svc-tags">
+                        {s.tags.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                    </Link>
+                  ))}
                 </div>
-              </div>
-            </Reveal>
-            <Reveal stagger>
-              <div className="tt-svcs">
-                {SERVICES.map((s) => (
-                  <Link key={s.n} href="/layanan" className="tt-svc">
-                    <div className="tt-svc-head">
-                      <span className="tt-svc-ico">
-                        <Icon d={SERVICE_ICON[s.n] ?? SERVICE_ICON["01"]} />
-                      </span>
-                      <h3>{s.title}</h3>
-                    </div>
-                    <p>{s.desc}</p>
-                    <div className="tt-svc-tags">
-                      {s.tags.map((t) => (
-                        <span key={t}>{t}</span>
-                      ))}
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
 
             <Reveal>
-              <div className="tt-identity">
+              <div className="tt-identity-grid">
                 <div className="tt-identity-head">
-                                    <h2>{SITE.name}</h2>
+                  <h2>{SITE.name}</h2>
                 </div>
-                <dl className="tt-identity-list">
+                <div className="tt-identity">
+                  <dl className="tt-identity-list">
                   <div>
                     <dt>Nama badan hukum</dt>
                     <dd>{SITE.legalName}</dd>
@@ -247,7 +254,8 @@ export default function Page() {
                     <dt>WhatsApp</dt>
                     <dd>{SITE.whatsappDisplay}</dd>
                   </div>
-                </dl>
+                  </dl>
+                </div>
               </div>
             </Reveal>
           </div>
