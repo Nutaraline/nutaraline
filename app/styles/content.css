@@ -3825,3 +3825,356 @@ summary {
 .gw-docs details > summary .doc-ico {
   margin-right: 8px;
 }
+
+
+
+/* Filter kategori karya: select komponen */
+.karya-filter--select {
+  display: block;
+  margin-bottom: 18px;
+}
+.karya-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 220px;
+  max-width: 100%;
+}
+.karya-select select {
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.karya-select select:hover {
+  border-color: #0057ff;
+}
+.karya-select select:focus {
+  outline: none;
+  border-color: #0057ff;
+  box-shadow: var(--glow-brand);
+}
+@media (max-width: 560px) {
+  .karya-select {
+    width: 100%;
+  }
+}
+
+
+
+/* Filter kategori karya: custom select lebar dengan ikon & badge jumlah */
+.karya-select {
+  position: relative;
+  display: inline-block;
+  width: min(360px, 100%);
+  min-width: 0;
+  max-width: 100%;
+}
+.karya-select-trigger,
+.karya-select-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: #fff;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+.karya-select-trigger {
+  height: 44px;
+  padding: 0 14px;
+}
+.karya-select-trigger:hover,
+.karya-select-trigger[aria-expanded="true"] {
+  border-color: #0057ff;
+}
+.karya-select-trigger[aria-expanded="true"] {
+  box-shadow: var(--glow-brand);
+}
+.karya-select-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border: 1px solid #cfe0ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+.karya-select-ico svg {
+  width: 15px;
+  height: 15px;
+}
+.karya-select-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.karya-select-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  flex: none;
+  background: #0057ff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.karya-select-chev {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  flex: none;
+  color: #0a0a0a;
+  transition: transform 0.2s ease;
+}
+.karya-select-trigger[aria-expanded="true"] .karya-select-chev {
+  transform: rotate(180deg);
+}
+.karya-select-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.karya-select-opt {
+  height: 42px;
+  padding: 0 10px;
+  border-color: transparent;
+}
+.karya-select-opt:hover {
+  background: #f4f8ff;
+  border-color: #cfe0ff;
+  color: #0057ff;
+}
+.karya-select-opt.is-active {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
+.karya-select-opt.is-active .karya-select-ico {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+.karya-select-opt.is-active .karya-select-count {
+  background: #fff;
+  color: #0057ff;
+}
+@media (max-width: 560px) {
+  .karya-select {
+    width: 100%;
+  }
+}
+
+
+
+/* Filter kategori karya: badge jumlah rata kanan */
+.karya-select-count {
+  margin-left: auto;
+}
+.karya-select-chev {
+  margin-left: 0;
+}
+
+
+
+/* Filter kategori karya: kotak pencarian di dalam dropdown */
+.karya-select-menu {
+  padding: 8px;
+  gap: 6px;
+}
+.karya-select-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: #f8fbff;
+}
+.karya-select-search:focus-within {
+  border-color: #0057ff;
+  background: #fff;
+}
+.karya-select-search svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--ink-3);
+}
+.karya-select-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: 500 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+.karya-select-search input::placeholder {
+  color: var(--ink-placeholder);
+  opacity: 1;
+}
+.karya-select-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.karya-select-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 264px;
+  overflow-y: auto;
+  gap: 2px;
+}
+.karya-select-empty {
+  margin: 0;
+  padding: 12px 10px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+
+
+/* Filter kategori karya: baris select + tombol Reset */
+.karya-filter--select {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.karya-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: #fff;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    color 0.2s ease;
+}
+.karya-reset svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.karya-reset:hover {
+  border-color: #0057ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+.karya-reset:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 2px;
+}
+
+
+
+/* Tombol Reset filter karya: latar biru */
+.karya-reset {
+  border-color: #0057ff;
+  background: #0057ff;
+  color: #fff;
+}
+.karya-reset:hover {
+  border-color: #0046d5;
+  background: #0046d5;
+  color: #fff;
+}
+
+
+
+/* Tombol Reset: animasi hover lift + shine + ikon berputar */
+.karya-reset {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.22s ease, border-color 0.22s ease,
+    transform 0.22s ease, box-shadow 0.22s ease;
+}
+.karya-reset::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.28) 45%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+.karya-reset:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 87, 255, 0.28);
+}
+.karya-reset:hover::after {
+  transform: translateX(130%);
+}
+.karya-reset:hover svg {
+  animation: karya-reset-spin 0.55s ease;
+}
+@keyframes karya-reset-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .karya-reset,
+  .karya-reset::after {
+    transition: none;
+  }
+  .karya-reset:hover {
+    transform: none;
+  }
+  .karya-reset:hover svg {
+    animation: none;
+  }
+}
+
+
+
+/* Filter /karya: jarak ke grid mengikuti /artikel (18px gap + 18px margin) */
+.karya-list > .karya-filter--select {
+  margin-bottom: 36px;
+}

@@ -200,7 +200,19 @@ export default function GatewayArchiveHistory({
   return (
     <div className="gw-arc">
       <div className="gw-arc-topbar">
-        <span className="gw-arc-eyebrow">Riwayat Katalog</span>
+        <span className="gw-arc-eyebrow">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Riwayat Katalog
+        </span>
           <div className="gw-arc-picker" ref={selectRef}>
             <button
               type="button"

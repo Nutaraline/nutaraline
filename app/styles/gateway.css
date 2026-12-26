@@ -6437,3 +6437,141 @@ html {
   flex: none;
   color: #0057ff;
 }
+
+
+
+/* Jarak kartu pool -> card Model Tersedia disamakan dengan gap antar kartu pool */
+.gw-pools-panel {
+  padding-bottom: clamp(14px, 1.6vw, 22px);
+}
+
+
+
+/* Panel katalog model menempel ke panel pool: hilangkan padding-top */
+.gw-mc-panel {
+  padding-top: 0;
+}
+
+
+
+/* Badge jumlah model di samping judul "Model Tersedia": latar biru */
+.gw-mc-head .gw-mc-count {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  background: #0057ff;
+  color: #fff;
+  font: 600 11px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.gw-mc-head .gw-mc-count i {
+  display: none;
+}
+
+
+
+/* Pencarian model di header "Model Tersedia" */
+.gw-mc-head .gw-mc-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(280px, 100%);
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gw-mc-head .gw-mc-search:focus-within {
+  border-color: #0057ff;
+  box-shadow: var(--glow-brand);
+}
+.gw-mc-head .gw-mc-search svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--ink-3);
+}
+.gw-mc-head .gw-mc-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: 400 12px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+}
+.gw-mc-head .gw-mc-search input::placeholder {
+  color: var(--ink-placeholder);
+  opacity: 1;
+}
+@media (max-width: 560px) {
+  .gw-mc-head {
+    flex-wrap: wrap;
+  }
+  .gw-mc-head .gw-mc-search {
+    width: 100%;
+  }
+}
+
+
+
+/* Judul "Riwayat Katalog": ikon riwayat di kiri teks */
+.gw-arc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gw-arc-eyebrow svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ink-3);
+}
+
+
+
+/* Ikon judul Model Tersedia & ikon header tabel: biru sesuai design system */
+.gw-mc .gw-mc-head .gw-recent-title svg,
+.gw-mc .gw-mc-th svg,
+.gw-arc-eyebrow svg {
+  color: #0057ff;
+}
+
+
+
+/* Riwayat Katalog: jarak judul ke select sedikit lebih lega */
+.gw-arc-topbar .gw-arc-picker {
+  margin-top: 8px;
+}
+
+
+
+/* Judul "Model Tersedia" & "Riwayat Katalog": tipografi seragam */
+.gw-mc-head .gw-recent-title,
+.gw-arc-eyebrow {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #0a0a0a;
+}
+
+
+
+/* Judul kartu pool: ikon di kiri nama pool */
+.gw-pool-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gw-pool-head h3 svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: #0057ff;
+}

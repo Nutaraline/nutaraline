@@ -110,6 +110,7 @@ export default function GatewayModelCatalog({
   const [tab, setTab] = useState<TabKey>("text");
   const [sort, setSort] = useState<SortKey>("name");
   const [sortOpen, setSortOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const sortRef = useRef<HTMLDivElement | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -157,13 +158,22 @@ export default function GatewayModelCatalog({
     else if (tab === "video") items = items.filter((m) => m.kind === "video");
     else items = items.filter((m) => m.kind === "decision");
 
+    const q = query.trim().toLowerCase();
+    if (q) {
+      items = items.filter(
+        (m) =>
+          m.name.toLowerCase().includes(q) ||
+          m.id.toLowerCase().includes(q),
+      );
+    }
+
     const copy = [...items];
     copy.sort((a, b) => {
       if (sort === "name") return a.name.localeCompare(b.name, "id");
       return (b[sort] ?? 0) - (a[sort] ?? 0);
     });
     return copy;
-  }, [catalog, tab, sort]);
+  }, [catalog, tab, sort, query]);
 
   return (
     <div className="gw-mc">
@@ -173,11 +183,28 @@ export default function GatewayModelCatalog({
             <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" />
           </svg>
           Model Tersedia
+          <span className="gw-mc-count">{list.length} Model</span>
         </h3>
-        <span className="gw-mc-count">
-          <i aria-hidden="true" />
-          {list.length} Model · 24 Jam
-        </span>
+        <div className="gw-mc-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4.2-4.2"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Cari model..."
+            aria-label="Cari model"
+            autoComplete="off"
+          />
+        </div>
       </div>
 
       <div className="gw-mc-toolbar">
@@ -385,7 +412,9 @@ export default function GatewayModelCatalog({
             {list.length === 0 && (
               <tr>
                 <td colSpan={4} className="gw-mc-empty">
-                  Tidak ada model untuk kategori ini.
+                  {query.trim()
+                    ? "Tidak ada model yang cocok dengan pencarian."
+                    : "Tidak ada model untuk kategori ini."}
                 </td>
               </tr>
             )}

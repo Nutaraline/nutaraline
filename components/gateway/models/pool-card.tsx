@@ -21,7 +21,23 @@ export function PoolCard({ group: g }: { group: PoolViewGroup }) {
   return (
     <section className="gw-pool" aria-label={g.name}>
       <header className="gw-pool-head">
-        <h3>{g.name}</h3>
+        <h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path
+              d={
+                /pass/i.test(g.name)
+                  ? "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3ZM3.5 7.5 12 12l8.5-4.5M12 12v9"
+                  : "m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"
+              }
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {g.name}
+        </h3>
         <span className={`gw-pool-status is-${g.state}`}>
           <i aria-hidden="true" />
           {poolStatusLabel(g.state)}
