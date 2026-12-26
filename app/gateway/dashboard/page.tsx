@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import GatewayAccountDashboard from "@/components/gateway-account-dashboard";
+import JsonLd from "@/components/json-ld";
+import { StickyBar } from "@/components/chrome";
+import { FooterBlock } from "@/components/blocks";
+import { pageMetadata } from "@/lib/seo";
+
+const seo = {
+  path: "/gateway/dashboard",
+  title: "Saldo & Pemakaian — Gateway",
+  description:
+    "Dashboard Gateway Nutaraline: saldo, paket, kuota harian, bonus LoRA, pemakaian per model, riwayat transaksi, dan referral.",
+};
+
+export const metadata: Metadata = pageMetadata(seo);
+
+export default function Page() {
+  return (
+    <>
+      <StickyBar showCta={false} />
+      <main id="main-content" className="gw-acc-page">
+        <GatewayAccountDashboard />
+      </main>
+      <FooterBlock />
+      <JsonLd path={seo.path} title={seo.title} description={seo.description} />
+    </>
+  );
+}

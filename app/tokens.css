@@ -1,0 +1,93 @@
+/* ==========================================================================
+   NUTARALINE — DESIGN SYSTEM (LIGHT ONLY)
+   Satu tema: terang. Tidak ada mode gelap, tidak ada prefers-color-scheme.
+   Palet diturunkan dari ikon resmi: biru #0057FF + navy #001A4D.
+
+   ATURAN PAKAI
+   - Jangan tulis warna literal di komponen/CSS lain. Ambil dari token.
+   - Permukaan: bg-0 (halaman) → bg-1 (section datar) → bg-2 (panel) → bg-3 (hover).
+   - Teks: ink (utama) → ink-2 (body) → ink-3 (label) → ink-4 (dekoratif).
+   - Aksen: --accent untuk teks/ikon di atas terang, --brand-500 untuk bidang/aksi.
+   ========================================================================== */
+
+:root {
+  /* ---------- BRAND (dari ikon) ---------- */
+  --brand-900: #001233;
+  --brand-800: #001a4d; /* navy ikon */
+  --brand-700: #00318f;
+  --brand-600: #0043c7;
+  --brand-500: #0057ff; /* biru ikon — warna aksi utama */
+  --brand-400: #3d7dff;
+  --brand-300: #6f9bff;
+  --brand-200: #b9d2ff;
+  --brand-100: #e8f0ff;
+
+  /* aksen teks di atas permukaan terang (kontras ≥ 4.5:1 di putih) */
+  --accent: var(--brand-600);
+
+  /* ---------- PERMUKAAN ---------- */
+  --bg-0: #fdfcff; /* latar halaman */
+  --bg-1: #fcfdff; /* section datar / kartu — bukan putih murni */
+  --bg-2: #eef3fb; /* panel */
+  --bg-3: #e2eaf7; /* panel hover */
+
+  /* ---------- TEKS ---------- */
+  --ink: #0b1220;
+  --ink-2: rgba(11, 18, 32, 0.74);
+  --ink-3: rgba(11, 18, 32, 0.68);
+  --ink-4: rgba(11, 18, 32, 0.3);
+  --ink-placeholder: rgba(11, 18, 32, 0.42);
+  /* teks di atas bidang brand — bukan putih murni */
+  --ink-invert: #f3f7ff;
+  --ink-invert-soft: rgba(243, 247, 255, 0.95);
+
+  /* ---------- GARIS ---------- */
+  --line: rgba(11, 32, 77, 0.12);
+  --line-strong: rgba(11, 32, 77, 0.26);
+  --line-brand: rgba(0, 87, 255, 0.42);
+
+  /* ---------- SEMANTIK (status) ---------- */
+  --ok: #12996a;
+  --warn: #b26b00;
+  --danger: #cc2b2b;
+
+  /* ---------- TIPOGRAFI ---------- */
+  --font-display: "GeistSans", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --font-cond: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --font-label: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --font-mark: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+
+
+  /* ---------- RITME & GEOMETRI ---------- */
+  --pad-x: clamp(18px, 4.2vw, 63px);
+  --sect-y: clamp(64px, 9vw, 132px);
+  --gap: clamp(16px, 2vw, 30px);
+  --hair: 1px; /* industri: garis selalu 1px, sudut selalu tegas */
+  --radius: 0px;
+
+  /* ---------- BAYANGAN ---------- */
+  --shadow-plate: 0 14px 30px rgba(10, 25, 60, 0.14);
+  --shadow-card: 0 20px 44px rgba(10, 25, 60, 0.1);
+  --shadow-float: 0 16px 34px rgba(10, 25, 60, 0.16);
+  --glow-brand: 0 0 0 3px rgba(0, 87, 255, 0.14);
+
+  /* ---------- GERAK ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.45, 0, 0.25, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.28s;
+  --dur-slow: 0.7s;
+
+  color-scheme: light;
+}
+
+/* ---------- dasar ---------- */
+::selection {
+  background: var(--brand-500);
+  color: #fff;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-500);
+  outline-offset: 3px;
+}

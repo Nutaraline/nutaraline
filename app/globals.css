@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Jembatan Tailwind -> design system (app/tokens.css).
+   Situs ini selalu terang: tidak ada mode gelap, jadi tidak ada override
+   prefers-color-scheme — satu palet, satu kontrak. */
+:root {
+  --background: var(--bg-0);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--bg-0);
+  --color-foreground: var(--ink);
+  --color-brand: var(--brand-500);
+  --color-brand-soft: var(--brand-300);
+  --color-surface: var(--bg-2);
+  --color-line: var(--line);
+  --font-sans: var(--font-label);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--bg-0);
+  color: var(--ink);
+}
