@@ -4,7 +4,7 @@
  * canonical, OG URL, dan sitemap otomatis ikut.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nutaraline.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nutaraline.co.id"
 ).replace(/\/$/, "");
 
 export const SITE = {
@@ -15,7 +15,7 @@ export const SITE = {
   tagline: "Sistem yang menaikkan hasil bisnis",
   description:
     "Nutaraline membantu bisnis dan institusi di Indonesia menaikkan penjualan, memangkas biaya operasional, dan mempercepat layanan lewat sistem digital yang langsung dipakai — dari kasir multi-cabang, portal layanan, sampai integrasi sistem lama.",
-  email: "cs@nutaraline.com",
+  email: "cs@nutaraline.co.id",
   phone: "+62-857-7733-5643",
   /** nomor WhatsApp format internasional tanpa "+" dan tanpa spasi */
   whatsapp: "6285777335643",

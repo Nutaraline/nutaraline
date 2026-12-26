@@ -1,7 +1,9 @@
 "use client";
 
+import { Icon as Ico } from "@/components/ui/icon";
+
 import { useMemo, useRef, useState } from "react";
-import type { CatalogModel } from "@/lib/gateway";
+import type { CatalogModel } from "@/lib/gateway/types";
 import ModelLogo from "@/components/model-logo";
 
 const fmt = (n: number) => n.toLocaleString("id-ID");
@@ -21,22 +23,8 @@ const CAP_ICONS: Record<string, string> = {
     "M14 6l4 4m-9 4-6 6 2 2 6-6m-2-2c-5-6 1-12 5-10l-3 3 4 4 3-3c2 4-4 10-9 6",
 };
 
-function Ico({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
-/** Tabel Model & Harga pada dokumentasi, datanya dari katalog live /v1/models. */
+/** Tabel Model & Harga pada dokumentasi, datanya dari katalog live /api/v1/models. */
 export default function DocsModels({ models }: { models: CatalogModel[] }) {
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState<string | null>(null);
@@ -87,25 +75,25 @@ export default function DocsModels({ models }: { models: CatalogModel[] }) {
         <table className="gw-docs-models-table">
           <thead>
             <tr>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.model} />
                   Model
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.capacity} />
                   Kapasitas
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.support} />
                   Dukungan
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.price} />
                   Harga &amp; paket

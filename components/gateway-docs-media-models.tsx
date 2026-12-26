@@ -1,7 +1,9 @@
 "use client";
 
+import { Icon as Ico } from "@/components/ui/icon";
+
 import { useMemo, useRef, useState } from "react";
-import type { CatalogModel } from "@/lib/gateway";
+import type { CatalogModel } from "@/lib/gateway/types";
 import ModelLogo from "@/components/model-logo";
 
 const PROVIDER: Record<string, string> = {
@@ -29,20 +31,6 @@ const TYPE_ICON: Record<string, string> = {
   video: "M3 6h13v12H3V6Zm16 4 3-2v8l-3-2v-4Z",
 };
 
-function Ico({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /** Katalog model gambar & video di dokumentasi (data live /api/v1/models). */
 export default function DocsMediaModels({
@@ -100,25 +88,25 @@ export default function DocsMediaModels({
         <table className="gw-docs-models-table">
           <thead>
             <tr>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.model} />
                   Model
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.provider} />
                   Provider
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.type} />
                   Tipe
                 </span>
               </th>
-              <th>
+              <th scope="col">
                 <span className="gw-docs-th">
                   <Ico d={HEAD_ICONS.price} />
                   Harga &amp; paket

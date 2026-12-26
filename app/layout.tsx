@@ -1,9 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { SITE, SITE_URL } from "@/lib/site";
+import { ScrollProgress } from "@/components/motion";
 import "./tokens.css";
 import "./globals.css";
 import "./mk.css";
-import "./sections.css";
+import "./styles/base.css";
+import "./styles/gateway.css";
+import "./styles/gateway-account.css";
+import "./styles/content.css";
+import "./styles/pages.css";
 
 const title = SITE.title;
 const description = SITE.description;
@@ -116,11 +121,7 @@ export default function RootLayout({
         <a className="skip" href="#main-content">
           Lewati ke konten
         </a>
-        {/* JS mati: lepas state entrance dan animasi reveal, supaya konten tidak
-            tertinggal tak terlihat (juga menolong ekspor PDF / print). */}
-        <noscript>
-          <style>{`.entrance-prep .plat img{opacity:1}.entrance-prep .title b,.entrance-prep .plat svg{clip-path:none}.rv,.rv-stagger > * > *{opacity:1;transform:none}`}</style>
-        </noscript>
+        <ScrollProgress />
         {children}
       </body>
     </html>

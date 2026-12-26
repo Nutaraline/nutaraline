@@ -15,6 +15,7 @@ export default function PageHero({
   title,
   lead,
   crumbLabel,
+  crumbHref,
   parentCrumb,
   meta = [],
   titleClassName,
@@ -25,6 +26,7 @@ export default function PageHero({
   title: string;
   lead?: string;
   crumbLabel?: string;
+  crumbHref?: string;
   parentCrumb?: { label: string; href: string };
   meta?: Meta[];
   titleClassName?: string;
@@ -44,7 +46,11 @@ export default function PageHero({
                   <span aria-hidden="true">/</span>
                 </>
               )}
-              <span aria-current="page">{crumbLabel ?? title}</span>
+              {crumbHref ? (
+                <Link href={crumbHref}>{crumbLabel ?? title}</Link>
+              ) : (
+                <span aria-current="page">{crumbLabel ?? title}</span>
+              )}
             </nav>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <h1 id="page-title" className={titleClassName}>

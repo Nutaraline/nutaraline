@@ -8,6 +8,13 @@ import { FooterBlock } from "@/components/blocks";
 import { POSTS } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
+const CAT_ICON: Record<string, string> = {
+  Biaya: "M3 7V5h16v3M3 8h18v12H3V8Zm18 4h-6v4h6",
+  Keputusan: "m9 12 2 2 4-4M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z",
+  Risiko: "M12 3 5 6v6c0 4.4 3 7.3 7 9 4-1.7 7-4.6 7-9V6l-7-3Z",
+  Operasional: "M4 19V5m0 14h16M8 15l3-4 3 3 4-6",
+};
+
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -35,15 +42,50 @@ export default async function Page({ params }: Params) {
       <StickyBar />
       <main id="main-content">
         <PageHero
-          index="04"
-          eyebrow={post.cat}
+          eyebrow=""
           title={post.title}
           lead={post.excerpt}
           crumbLabel="Artikel"
+          crumbHref="/artikel"
+          titleClassName="art-title"
         >
-          <p className="page-lead" style={{ marginBottom: 0 }}>
-            <time dateTime={post.iso}>{post.date}</time>
-          </p>
+          <div className="art-badges">
+            <span className="art-badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d={CAT_ICON[post.cat] ?? CAT_ICON.Risiko}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {post.cat}
+            </span>
+            <span className="art-badge is-date">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect
+                  x="4"
+                  y="5"
+                  width="16"
+                  height="16"
+                  rx="2"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                />
+                <path
+                  d="M8 3v4m8-4v4M4 10h16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <time dateTime={post.iso}>{post.date}</time>
+            </span>
+          </div>
         </PageHero>
         <section className="sect" aria-labelledby="article-title">
           <div className="wrap">

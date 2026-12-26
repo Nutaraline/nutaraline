@@ -1,0 +1,2357 @@
+/* ==========================================================================
+   Nutaraline — Bagian 3: dashboard akun Gateway.
+   Dipecah dari sections.css dengan urutan cascade yang dipertahankan.
+   ========================================================================== */
+
+/* ---------- Dashboard akun Gateway (/gateway/dashboard) ---------- */
+.gw-acc-page {
+  background: #fcfcfc;
+  padding: calc(max(56px, clamp(7px, 1vh, 11px) * 2 + clamp(30px, 2.2vw, 38px) + 1px) + 24px)
+    var(--pad-x) clamp(48px, 6vw, 80px);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+.gw-acc-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.gw-acc-title {
+  margin: 0 auto 0 0;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+}
+.gw-acc-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: #f4f6fa;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.gw-acc-print,
+.gw-acc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: 600 12px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.gw-acc-print:hover,
+.gw-acc-btn:hover:not(:disabled) {
+  border-color: #0057ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+.gw-acc-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.gw-acc-print svg,
+.gw-acc-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.gw-acc-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  background: #f4f6fa;
+  margin-bottom: 18px;
+}
+.gw-acc-tab {
+  height: 38px;
+  border: 1px solid transparent;
+  background: transparent;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-3);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.gw-acc-tab:hover {
+  color: #0a0a0a;
+}
+.gw-acc-tab.is-active {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
+.gw-acc-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.gw-acc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.gw-acc-card {
+  padding: clamp(16px, 1.8vw, 22px);
+  border: 1px solid rgba(11, 32, 77, 0.12);
+  background: #fdfdfd;
+  min-width: 0;
+}
+.gw-acc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gw-acc-head h2,
+.gw-acc-h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-head h2 svg {
+  width: 16px;
+  height: 16px;
+  color: #0057ff;
+}
+.gw-acc-h2 {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.gw-acc-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  vertical-align: -2px;
+  color: #0057ff;
+}
+.gw-acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.gw-acc-k {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.gw-acc-v {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-sub {
+  display: block;
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-idrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 18px;
+  flex-wrap: wrap;
+}
+.gw-acc-idrow code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+  word-break: break-all;
+}
+.gw-acc-idrow button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 600 12px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0057ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gw-acc-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.gw-acc-balance strong {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gw-acc-2col > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.gw-acc-2col b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-big {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 600 !important;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.gw-acc-mid {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.gw-acc-bar {
+  height: 8px;
+  background: #e8eef7;
+  overflow: hidden;
+  margin: 2px 0 14px;
+}
+.gw-acc-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #0057ff;
+}
+.gw-acc-save {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.gw-acc-save strong {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 20px;
+  font-weight: 600;
+  color: #0057ff;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.gw-acc-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.gw-acc-plus {
+  margin-left: auto;
+  color: var(--ink-3);
+}
+.gw-acc-facts {
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gw-acc-facts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gw-acc-facts dt {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.gw-acc-facts dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-facts--wide {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  margin: 14px 0;
+}
+.gw-acc-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.gw-acc-pill.is-warn {
+  border-color: #d6dce8;
+  background: #f4f6fa;
+}
+.gw-acc-pill.is-ok {
+  border-color: #b7e4c7;
+  background: #f2fbf5;
+  color: #0f6b3c;
+}
+.gw-acc-pill.is-off {
+  background: #fff;
+  color: var(--ink-3);
+}
+.gw-acc-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0 16px;
+}
+.gw-acc-gauge {
+  position: relative;
+  width: 130px;
+  height: 130px;
+}
+.gw-acc-gauge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.gw-acc-gauge > span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.gw-acc-gauge b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 22px;
+  font-weight: 600;
+  color: #0a0a0a;
+  line-height: 1;
+}
+.gw-acc-gauge small {
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.gw-acc-gauge-val {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.gw-acc-gauge-val b {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-bonus-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.gw-acc-bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 0;
+}
+.gw-acc-bonus header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 4px;
+}
+.gw-acc-bonus-ico {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #0057ff;
+  margin-top: 1px;
+}
+.gw-acc-bonus-ico svg {
+  width: 16px;
+  height: 16px;
+}
+.gw-acc-bonus header b {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #0a0a0a;
+  flex: 1;
+  min-width: 100px;
+}
+.gw-acc-bonus header .gw-acc-pill {
+  margin-left: auto;
+  height: 22px;
+  font-size: 9px;
+}
+.gw-acc-bonus-big {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-bonus-off {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.gw-acc-bonus .gw-acc-bar {
+  margin: 4px 0 2px;
+  height: 6px;
+}
+.gw-acc-bonus-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+  color: var(--ink-3);
+}
+.gw-acc-accordion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+}
+.gw-acc-accordion span:last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.gw-acc-history {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.gw-acc-history li {
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.gw-acc-pager-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.gw-acc-pager {
+  display: inline-flex;
+  gap: 6px;
+}
+.gw-acc-pager button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font-size: 16px;
+  color: #0a0a0a;
+  cursor: pointer;
+}
+.gw-acc-pager button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.gw-acc-pools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.gw-acc-pool {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.gw-acc-pool.is-wide {
+  grid-column: 1 / -1;
+}
+.gw-acc-pool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.gw-acc-pool-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gw-acc-pool-head b {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-pool-bar {
+  display: flex;
+  gap: 4px;
+}
+.gw-acc-pool-bar i {
+  flex: 1;
+  height: 5px;
+  background: #e3e9f2;
+  display: block;
+}
+.gw-acc-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.gw-acc-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gw-acc-filters select {
+  height: 34px;
+  padding: 0 28px 0 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: 600 12px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+}
+.gw-acc-summary3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  margin-bottom: 16px;
+}
+.gw-acc-summary3 > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+.gw-acc-summary3 > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.gw-acc-h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.gw-acc-wa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gw-acc-wa li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gw-acc-wa-rank {
+  width: 22px;
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-wa-main {
+  flex: 1;
+  min-width: 0;
+}
+.gw-acc-wa-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gw-acc-wa-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+  min-width: 0;
+}
+.gw-acc-wa-ico {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  color: #0057ff;
+  flex: none;
+}
+.gw-acc-wa-ico svg {
+  width: 16px;
+  height: 16px;
+}
+.gw-acc-wa-spend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+}
+.gw-acc-wa-spend b {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-wa-spend small {
+  font-size: 9px;
+  color: var(--ink-3);
+}
+.gw-acc-wa-bar {
+  height: 5px;
+  margin: 8px 0 6px;
+  background: #e8eef7;
+}
+.gw-acc-wa-bar i {
+  display: block;
+  height: 100%;
+  background: #0057ff;
+}
+.gw-acc-wa-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-wa-caret {
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1;
+  flex: none;
+}
+.gw-acc-tx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gw-acc-tx li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.gw-acc-tx li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.gw-acc-tx li b {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-tx li span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: 600 11px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+  flex: none;
+}
+.gw-acc-pdf svg {
+  width: 13px;
+  height: 13px;
+  color: #0057ff;
+}
+.gw-acc-pdf:hover {
+  border-color: #0057ff;
+  color: #0057ff;
+}
+.gw-acc-tx-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.gw-acc-ref-stat {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-ref-label {
+  display: block;
+  margin: 4px 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-ref-link {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gw-acc-ref-link input {
+  flex: 1;
+  min-width: 220px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  font: 500 12px / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #0a0a0a;
+  outline: none;
+}
+.gw-acc-ref-link input:focus {
+  border-color: #0057ff;
+  box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.12);
+}
+.gw-acc-ref-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.gw-acc-ref-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.gw-acc-ref-list li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.gw-acc-ref-list li div b {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-ref-list li div span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-ref-list li > b {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 1000px) {
+  .gw-acc-bonus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .gw-acc-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gw-acc-pools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gw-acc-summary3 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .gw-acc-summary3 > div {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .gw-acc-page {
+    padding-left: var(--pad-x);
+    padding-right: var(--pad-x);
+  }
+  .gw-acc-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .gw-acc-bonus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gw-acc-2col {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* navbar: latar putih + border muncul lebih cepat saat mulai scroll */
+.bar {
+  transition: border-color 0.16s ease;
+}
+.bar::before {
+  transition: opacity 0.16s ease;
+}
+.bar.on::before {
+  background: #fff;
+}
+.bar.on {
+  border-bottom-color: var(--line);
+}
+
+
+/* ikon pada tab dashboard akun */
+.gw-acc-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.gw-acc-tab svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: currentColor;
+}
+
+
+/* ---------- redesign 2 kartu ringkasan dashboard akun ---------- */
+.gw-acc-profile,
+.gw-acc-usage {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  border: 1px solid rgba(11, 32, 77, 0.12);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gw-acc-profile::before,
+.gw-acc-usage::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0057ff 0%, #6b9bff 100%);
+}
+.gw-acc-profile:hover,
+.gw-acc-usage:hover {
+  border-color: #cfe0ff;
+  box-shadow: 0 12px 30px rgba(0, 59, 179, 0.06);
+}
+.gw-acc-profile .gw-acc-head,
+.gw-acc-usage .gw-acc-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.gw-acc-profile .gw-acc-head h2,
+.gw-acc-usage .gw-acc-head h2 {
+  font-size: 16px;
+}
+.gw-acc-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.gw-acc-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 1px solid #cfe0ff;
+  background: #f1f6ff;
+  color: #0057ff;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.gw-acc-identity-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.gw-acc-identity-main > b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-identity-main > span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-identity .gw-acc-idrow {
+  margin: 8px 0 0;
+  gap: 8px;
+}
+.gw-acc-identity .gw-acc-idrow code {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 500;
+}
+.gw-acc-identity .gw-acc-idrow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.gw-acc-identity .gw-acc-idrow button svg {
+  width: 12px;
+  height: 12px;
+  color: #0057ff;
+}
+.gw-acc-identity .gw-acc-idrow button:hover {
+  border-color: #0057ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+.gw-acc-balance-panel {
+  padding: 16px;
+  border: 1px solid #dbe7ff;
+  background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 65%);
+  margin-bottom: 14px;
+}
+.gw-acc-balance-panel > strong {
+  display: block;
+  margin: 6px 0 14px;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-balance-sub {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #c9daf8;
+}
+.gw-acc-balance-sub > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.gw-acc-balance-sub span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-balance-sub b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-facts--cards {
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 0;
+}
+.gw-acc-facts--cards > div {
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.gw-acc-facts--cards dt {
+  font-size: 11px;
+}
+.gw-acc-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--line-strong);
+  background: #f7f9fc;
+  font-size: 11px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-tag.is-live {
+  border-color: #b7e4c7;
+  background: #f2fbf5;
+  color: #0f6b3c;
+}
+.gw-acc-profile .gw-acc-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.gw-acc-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gw-acc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 0;
+}
+.gw-acc-stat > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.gw-acc-stat > span svg {
+  width: 13px;
+  height: 13px;
+  color: #0057ff;
+}
+.gw-acc-stat > b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-io {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.gw-acc-io-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-left: 3px solid #0057ff;
+  background: #f7faff;
+  min-width: 0;
+}
+.gw-acc-io-item.is-out {
+  border-left-color: #9dc0ff;
+  background: #f9fbff;
+}
+.gw-acc-io-item span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-io-item span i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0057ff;
+  display: inline-block;
+}
+.gw-acc-io-item.is-out span i {
+  background: #9dc0ff;
+}
+.gw-acc-io-item b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 19px;
+  font-weight: 600;
+  color: #0a0a0a;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-progress {
+  margin-bottom: 16px;
+}
+.gw-acc-progress-bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+}
+.gw-acc-progress-bar i {
+  display: block;
+  height: 100%;
+}
+.gw-acc-progress-bar i.is-in {
+  background: #0057ff;
+}
+.gw-acc-progress-bar i.is-out {
+  background: #9dc0ff;
+}
+.gw-acc-progress-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 7px;
+  font-size: 10px;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid #dbe7ff;
+  background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 80%);
+  margin-bottom: 12px;
+}
+.gw-acc-save-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.gw-acc-save-row small {
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+.gw-acc-save-row strong {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #0057ff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-compare {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.gw-acc-compare > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gw-acc-compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.gw-acc-compare-toggle:hover {
+  border-color: #0057ff;
+  background: #f4f8ff;
+  color: #0057ff;
+}
+@media (max-width: 760px) {
+  .gw-acc-stat-grid,
+  .gw-acc-io {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gw-acc-save-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+
+/* ikon pada pill/label kartu ringkasan dashboard akun */
+.gw-acc-pill {
+  gap: 5px;
+}
+.gw-acc-pill svg {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  color: currentColor;
+}
+.gw-acc-k-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gw-acc-k-ico svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-facts--cards dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gw-acc-facts--cards dt svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-io-item span svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-io-item.is-out span svg {
+  color: #6b9bff;
+}
+
+
+/* ID akun + tombol Salin ID disatukan dalam satu kontrol */
+.gw-acc-identity .gw-acc-idrow {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  width: fit-content;
+  max-width: 100%;
+}
+.gw-acc-identity .gw-acc-idrow code {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  height: 32px;
+  border: 0;
+  background: #fbfcfe;
+  font-size: 11px;
+  color: #0a0a0a;
+  word-break: break-all;
+}
+.gw-acc-identity .gw-acc-idrow button {
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: #fff;
+  color: #0a0a0a;
+}
+.gw-acc-identity .gw-acc-idrow button:hover {
+  background: #f4f8ff;
+  color: #0057ff;
+}
+
+
+/* kartu Total token 3/5 & Request 2/5 */
+.gw-acc-stat-grid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+@media (max-width: 760px) {
+  .gw-acc-stat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Total token/Request dan Input/Output: masing-masing 1/2 lebar */
+.gw-acc-stat-grid,
+.gw-acc-io {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .gw-acc-stat-grid,
+  .gw-acc-io {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* legenda proporsi: ikon + angka semibold */
+.gw-acc-progress-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gw-acc-progress-legend svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-progress-legend span:last-child svg {
+  color: #6b9bff;
+}
+.gw-acc-progress-legend b {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+
+/* label Hemat Pemakaian semibold */
+.gw-acc-save-row .gw-acc-k {
+  font-weight: 600;
+}
+
+
+/* riwayat Unlimited dalam bentuk card */
+.gw-acc-note-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.gw-acc-note-card svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+
+
+/* Paket/Prepaid dan Penagihan/Aktif: label & badge bersebelahan */
+.gw-acc-facts--cards > div {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+
+/* detail "Setara harga Prepaid sekarang" */
+.gw-acc-compare-list {
+  margin: 0;
+  padding: 4px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gw-acc-compare-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gw-acc-compare-list > div:last-child {
+  border-bottom: 0;
+}
+.gw-acc-compare-list dt {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.gw-acc-compare-list dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Setara harga Prepaid sekarang: selalu tampil, judul semibold 14px */
+.gw-acc-compare {
+  padding-top: 14px;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+}
+.gw-acc-compare-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-compare-list {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+}
+
+/* kartu Paket/Penagihan + catatan riwayat: lebih rapi & konsisten */
+.gw-acc-facts--cards {
+  gap: 10px;
+}
+.gw-acc-facts--cards > div {
+  padding: 12px 14px;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.gw-acc-facts--cards > div:hover {
+  border-color: #cfe0ff;
+  background: #fbfdff;
+}
+.gw-acc-facts--cards dt {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.gw-acc-facts--cards dd {
+  margin: 0;
+}
+.gw-acc-tag {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+.gw-acc-note-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #dbe7ff;
+  border-left: 3px solid #0057ff;
+  background: #f7faff;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.gw-acc-note-card svg {
+  width: 15px;
+  height: 15px;
+  color: #0057ff;
+}
+
+
+/* ikon pada Saldo total & Dicadangkan */
+.gw-acc-balance-sub span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gw-acc-balance-sub span svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #0057ff;
+}
+
+
+/* kartu Input / Output disamakan gayanya dengan Total token / Request */
+.gw-acc-io-item {
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #fff;
+  padding: 14px;
+  gap: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.gw-acc-io-item:hover {
+  border-color: #cfe0ff;
+  box-shadow: 0 10px 24px rgba(0, 59, 179, 0.05);
+}
+.gw-acc-io-item.is-out {
+  border-left-color: var(--line);
+  background: #fff;
+}
+.gw-acc-io-item span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.gw-acc-io-item span svg {
+  width: 13px;
+  height: 13px;
+}
+.gw-acc-io-item b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* judul Setara harga Prepaid sekarang dengan ikon */
+.gw-acc-compare-title svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-compare-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+/* ---------- redesign kartu Kuota Harian ---------- */
+.gw-acc-quota {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+}
+.gw-acc-quota::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0057ff 0%, #6b9bff 100%);
+}
+.gw-acc-quota .gw-acc-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.gw-acc-quota .gw-acc-head h2 {
+  font-size: 16px;
+}
+.gw-acc-quota-body {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.6fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: center;
+}
+.gw-acc-quota .gw-acc-gauge-wrap {
+  padding: 4px 0;
+  gap: 14px;
+}
+.gw-acc-quota .gw-acc-gauge {
+  width: 150px;
+  height: 150px;
+  filter: drop-shadow(0 6px 14px rgba(0, 87, 255, 0.12));
+}
+.gw-acc-quota .gw-acc-gauge b {
+  font-size: 26px;
+}
+.gw-acc-quota .gw-acc-gauge small {
+  font-size: 11px;
+}
+.gw-acc-quota .gw-acc-gauge-val {
+  font-size: 13px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.gw-acc-quota-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.gw-acc-quota-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #dbe7ff;
+  background: linear-gradient(135deg, #f4f8ff 0%, #ffffff 70%);
+}
+.gw-acc-quota-main strong {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-quota-main strong small {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+.gw-acc-quota-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.gw-acc-quota-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 0;
+}
+.gw-acc-quota-stats b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+.gw-acc-quota-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gw-acc-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.gw-acc-mini svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  color: #0057ff;
+}
+@media (max-width: 860px) {
+  .gw-acc-quota-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .gw-acc-quota-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ikon pada judul Riwayat penukaran */
+.gw-acc-accordion > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.gw-acc-accordion > span:first-child svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: #0057ff;
+}
+
+
+/* gauge kuota harian: tampilan lebih halus */
+.gw-acc-quota .gw-acc-gauge {
+  width: 168px;
+  height: 168px;
+  filter: drop-shadow(0 8px 18px rgba(0, 87, 255, 0.14));
+}
+.gw-acc-quota .gw-acc-gauge b {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+}
+.gw-acc-quota .gw-acc-gauge small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+
+/* Bonus LoRA: grid 3 kolom, hanya model yang punya data */
+.gw-acc-bonus-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .gw-acc-bonus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .gw-acc-bonus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* judul Bonus LoRA & Riwayat penukaran: 16px semibold */
+.gw-acc-head h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.gw-acc-accordion > span:first-child {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+
+/* Hemat Pemakaian 14px semibold */
+.gw-acc-save-row .gw-acc-k {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* daftar model tercakup di kartu Kuota Harian */
+.gw-acc-covered {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.gw-acc-covered-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.gw-acc-covered-ico {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-covered-ico svg {
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 760px) {
+  .gw-acc-covered {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .gw-acc-covered {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* legenda Input/Output: 13px semibold */
+.gw-acc-progress-legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+.gw-acc-progress-legend b {
+  font-weight: 600;
+}
+
+
+/* label Paket & Penagihan: 14px semibold */
+.gw-acc-facts--cards dt {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+
+/* daftar 6 Model Tercakup: tampil sebagai panel jelas di kartu Kuota Harian */
+.gw-acc-covered {
+  margin-top: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  gap: 10px 14px;
+}
+.gw-acc-covered-ico {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.gw-acc-covered-item {
+  font-size: 12px;
+  font-weight: 500;
+  color: #0a0a0a;
+}
+
+
+/* ikon pada tab Pemakaian dashboard akun */
+.gw-acc-h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gw-acc-h2 svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.gw-acc-select-wrap > svg {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: #0057ff;
+  pointer-events: none;
+  z-index: 1;
+}
+.gw-acc-select-wrap select {
+  padding-left: 30px;
+}
+.gw-acc-wa-meta-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.gw-acc-wa-meta-stats > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.gw-acc-wa-meta-stats svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #0057ff;
+}
+
+
+/* label pool pada Request dalam proses: 12px semibold */
+.gw-acc-pool-head span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+
+
+/* Request dalam proses: Gabungan pool + LoRA Pool + NutaraPass Pool */
+.gw-acc-pools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* dropdown Periode & Urutkan tab Pemakaian: tampilan lebih rapi */
+.gw-acc-filters label {
+  gap: 7px;
+}
+.gw-acc-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  min-width: 210px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.gw-acc-select-wrap:hover {
+  border-color: #cfe0ff;
+  background: #fbfdff;
+}
+.gw-acc-select-wrap:focus-within {
+  border-color: #0057ff;
+  box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.12);
+  background: #fff;
+}
+.gw-acc-select-wrap > svg {
+  left: 12px;
+  width: 15px;
+  height: 15px;
+}
+.gw-acc-select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 100%;
+  padding: 0 38px 0 36px;
+  border: 0;
+  background: transparent;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+  outline: none;
+}
+.gw-acc-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--ink-2);
+  border-bottom: 2px solid var(--ink-2);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  transition: border-color 0.2s ease;
+}
+.gw-acc-select-wrap:hover::after,
+.gw-acc-select-wrap:focus-within::after {
+  border-color: #0057ff;
+}
+
+
+/* baris model spending: bisa dibuka untuk detail Input/Output */
+.gw-acc-wa li {
+  cursor: pointer;
+  flex-wrap: wrap;
+  transition: background 0.2s ease;
+}
+.gw-acc-wa li:hover {
+  background: #fbfdff;
+}
+.gw-acc-wa li.is-open {
+  background: #fbfdff;
+}
+.gw-acc-wa-detail {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-strong);
+}
+.gw-acc-wa-detail > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.gw-acc-wa-detail span {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.gw-acc-wa-detail b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  .gw-acc-wa-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* status pemuatan pemakaian akun */
+.gw-acc-usage-state {
+  margin: 0 0 12px;
+  padding: 14px;
+  border: 1px dashed var(--line-strong);
+  background: #fff;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+}
+.gw-acc-usage-state a {
+  color: #0057ff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+
+/* border atas biru pada kartu Request Dalam Proses */
+.gw-acc-inflight {
+  position: relative;
+}
+.gw-acc-inflight::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0057ff;
+}
+
+
+/* ikon pada chip Playground · Maintenance */
+.gw-acc-chip {
+  gap: 6px;
+}
+.gw-acc-chip svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+
+
+/* border atas biru pada kartu Transaksi & Referral */
+.gw-acc-topblue {
+  position: relative;
+}
+.gw-acc-topblue::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0057ff;
+}
+
+
+/* dropdown kustom Periode & Urutkan (tab Pemakaian) */
+.gw-acc-ff {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.gw-acc-dd {
+  position: relative;
+}
+.gw-acc-dd-btn {
+  min-width: 230px;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 34px 0 36px;
+  font: 600 13px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: #0a0a0a;
+  cursor: pointer;
+}
+.gw-acc-dd-btn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gw-acc-dd-menu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  box-shadow: 0 14px 32px rgba(10, 25, 60, 0.14);
+  padding: 4px;
+}
+.gw-acc-dd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 10px;
+  border: 0;
+  background: #fff;
+  font: 500 13px / 1.3 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.gw-acc-dd-opt:hover {
+  background: #f4f8ff;
+  color: #0a0a0a;
+}
+.gw-acc-dd-opt.is-active {
+  background: #f1f6ff;
+  color: #0057ff;
+  font-weight: 600;
+}
+.gw-acc-dd-opt svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+
+/* toggle Sembunyikan nama di leaderboard */
+.gw-acc-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.gw-acc-privacy > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.gw-acc-privacy b {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-acc-privacy span {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.gw-acc-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: #e8eef7;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.gw-acc-switch i {
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(10, 20, 40, 0.2);
+  transform: translateY(-50%);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gw-acc-switch.is-on {
+  background: #0057ff;
+  border-color: #0057ff;
+}
+.gw-acc-switch.is-on i {
+  transform: translate(20px, -50%);
+}
+.gw-acc-switch:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 2px;
+}
+
+
+/* tombol Salin link: tinggi sama dengan input, latar biru */
+.gw-acc-ref-link .gw-acc-btn {
+  height: 40px;
+  border-color: #0057ff;
+  background: #0057ff;
+  color: #fff;
+  padding: 0 16px;
+}
+.gw-acc-ref-link .gw-acc-btn:hover:not(:disabled) {
+  background: #1a6bff;
+  border-color: #1a6bff;
+  color: #fff;
+}
+
+
+/* tombol PDF transaksi: latar biru */
+.gw-acc-pdf {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
+.gw-acc-pdf svg {
+  color: #fff;
+}
+.gw-acc-pdf:hover {
+  background: #1a6bff;
+  border-color: #1a6bff;
+  color: #fff;
+}
+
+
+/* toggle leaderboard di dalam kartu Informasi Akun, di bawah card riwayat */
+.gw-acc-profile .gw-acc-privacy {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+
+/* pill Dibekukan: latar amber lembut */
+.gw-acc-pill.is-warn {
+  background: #fff7e6;
+  border-color: #f3d19a;
+  color: #b45309;
+}
+.gw-acc-pill.is-warn svg {
+  color: #b45309;
+}
+
+
+/* tombol Salin ID: latar biru */
+.gw-acc-identity .gw-acc-idrow button {
+  background: #0057ff;
+  border-left-color: #0057ff;
+  color: #fff;
+}
+.gw-acc-identity .gw-acc-idrow button svg {
+  color: #fff;
+}
+.gw-acc-identity .gw-acc-idrow button:hover {
+  background: #1a6bff;
+  color: #fff;
+}
+
+
+/* ikon pada opsi dropdown Periode & Urutkan */
+.gw-acc-dd-opt-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gw-acc-dd-opt-main svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+.gw-acc-dd-opt.is-active .gw-acc-dd-opt-main svg {
+  color: #0057ff;
+}
+
+
+/* statistik Referral dalam bentuk card */
+.gw-acc-ref-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+.gw-acc-ref-cards > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  min-width: 0;
+}
+.gw-acc-ref-cards b {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #0a0a0a;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .gw-acc-ref-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* teks copyright footer: 14px semibold */
+.foot-bar {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+
+/* tombol Keluar: warna merah */
+.gw-acc-logout {
+  color: #b42318;
+  border-color: #f6c9c5;
+  background: #fef4f3;
+}
+.gw-acc-logout svg {
+  color: #b42318;
+}
+.gw-acc-logout:hover {
+  color: #b42318;
+  border-color: #f0a9a3;
+  background: #fdeceb;
+}
+
+
+/* ikon tombol Salin link: putih seperti teks */
+.gw-acc-ref-link .gw-acc-btn svg {
+  color: #fff;
+}
+.gw-acc-ref-link .gw-acc-btn:hover:not(:disabled) svg {
+  color: #fff;
+}
+
+

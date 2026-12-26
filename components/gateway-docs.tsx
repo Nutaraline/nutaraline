@@ -1,9 +1,12 @@
 "use client";
 
+import { Icon as Ico } from "@/components/ui/icon";
+
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { DOC_SLUGS } from "@/lib/docs-slugs";
-import type { CatalogModel } from "@/lib/gateway";
+import { sanitizeHtml } from "@/lib/sanitize-html";
+import type { CatalogModel } from "@/lib/gateway/types";
 import DocsModels from "@/components/gateway-docs-models";
 import DocsMediaModels from "@/components/gateway-docs-media-models";
 
@@ -23,20 +26,6 @@ const ICONS: Record<string, string> = {
   perubahan: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
 };
 
-function Ico({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 const COPY_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9V9ZM5 15V4h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -55,11 +44,11 @@ function decorateCopyButtons(html: string) {
       `$1${COPY_ICON}<span class="copy-label">Salin</span>$2`,
     )
     .replace(
-      /(<a[^>]*class="[^"]*docs-action-btn[^"]*"[^>]*href="#media-status"[^>]*>)(?!<svg)/g,
+      /(<a[^>]*class="[^"]*docs-action-btn[^"]*"[^>]*href="(?:\/gateway\/dokumen\/05)?#media-status"[^>]*>)(?!<svg)/g,
       `$1${STATUS_ICON}`,
     )
     .replace(
-      /(<a[^>]*class="[^"]*docs-action-btn[^"]*"[^>]*href="#media-result"[^>]*>)(?!<svg)/g,
+      /(<a[^>]*class="[^"]*docs-action-btn[^"]*"[^>]*href="(?:\/gateway\/dokumen\/05)?#media-result"[^>]*>)(?!<svg)/g,
       `$1${DOWNLOAD_ICON}`,
     );
 }
@@ -124,6 +113,19 @@ export default function GatewayDocs({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+
+  // Dukung tautan dalam halaman seperti /gateway/dokumen/05#media-status.
+  useEffect(() => {
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (!hash) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById(hash);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 112;
+      window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    }, 80);
+    return () => clearTimeout(t);
+  }, [activeId]);
 
   useEffect(() => {
     if (activeId === "quickstart") {
@@ -195,7 +197,7 @@ export default function GatewayDocs({
                     {s.id === "quickstart" && (
                       <div
                         className="gw-docs-inline-hero"
-                        dangerouslySetInnerHTML={{ __html: hero }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero) }}
                       />
                     )}
                     {s.id === "models" ? (
@@ -204,7 +206,7 @@ export default function GatewayDocs({
                       <>
                         <div
                           dangerouslySetInnerHTML={{
-                            __html: decorateCopyButtons(s.html),
+                            __html: decorateCopyButtons(sanitizeHtml(s.html)),
                           }}
                         />
                         {s.id === "media-generation" && (

@@ -1,104 +1,11 @@
-
 /* ---------- Local fonts (di-host sendiri di /public/fonts) ---------- */
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/plus-jakarta-sans.woff2") format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:200 800;font-display:swap;src:url("/fonts/plus-jakarta-sans-italic.woff2") format("woff2")}
 @font-face{font-family:"GeistSans";font-style:normal;font-weight:100 900;font-display:swap;src:url("/fonts/geist-sans.woff2") format("woff2")}
 
-
-
-
-
-/* ---------- Design tokens (all measured on the 1672×941 reference) ---------- */
-:root{
-  --ref-w:1672; --ref-h:941;
-  --bg:#fdfcff;             /* = --bg-0: dasar halaman, putih kebiruan */
-  --ink:#0b1220;            /* = --ink: tinta gelap */
-  --nav-ink:var(--ink);
-  --rule:rgba(11,32,77,.26); /* = --line-strong */
-  --graffiti:#0043c7;       /* = --accent, cat di besi */
-  --graffiti-glow:#0057ff;  /* = --brand-500 */
-  /* --u: one reference pixel. Fit-to-width or fit-to-height, whichever is smaller */
-  --u:min(calc(100vw / 1672), calc(100svh / 941));
-}
+/* ---------- Base reset ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink)}
+html,body{min-height:100%;background:var(--bg-0, #fdfcff);color:var(--ink, #0b1220)}
 html{scroll-behavior:smooth}
-body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+body{-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
 a{color:inherit;text-decoration:none}
-
-/* ---------- Hero shell: always exactly one viewport, no blank bands ---------- */
-.hero{
-  position:relative; width:100vw; height:100vh; height:100svh; overflow:hidden; isolation:isolate;
-  background:var(--bg) url(/assets/mk/bg-light.webp) center / cover no-repeat;
-}
-
-/* ---------- Stage: horizontally centred column, 1672u wide, full height ---------- */
-.stage{position:absolute; top:0; bottom:0; left:50%; width:calc(1672 * var(--u)); transform:translateX(-50%)}
-
-
-/* TITLE — GeistSans 288.6px (fallback Plus Jakarta Sans); tiap glyph dipasang di kotak ink hasil ukur
-   (left edge + horizontal scale, lihat --x / --sx). */
-.title{
-  position:absolute; z-index:3; left:0; right:0; top:0; height:0;
-  font:700 calc(288.6 * var(--u))/1 "GeistSans", "Plus Jakarta Sans", "Segoe UI", sans-serif; color:var(--ink);
-}
-.title b{position:absolute; top:max(calc(73.14 * var(--u)), 74px); left:calc(var(--x) * var(--u));
-  font-weight:700; transform:scaleX(var(--sx)); transform-origin:0 0; white-space:pre}
-
-/* ---------- Group: parallax halus ---------- */
-.group{transform:translateY(var(--py, 0px)); will-change:transform}
-
-
-@media (max-aspect-ratio: 1/1){ .group{transform:none} }
-@media (prefers-reduced-motion: reduce){ .group{transform:none} }
-
-/* ---------- Bottom group: platform + tagline. Grows into any spare height ---------- */
-.group{
-  position:absolute; z-index:2; left:0; right:0; bottom:0;
-  height:calc(100svh - 342 * var(--u));  /* = 599u on a 16:9 screen */
-  container-type:size; pointer-events:none;
-}
-.group-inner{
-  /* g: one reference px inside the group. Equals u at 16:9, scales up on taller screens, capped by width */
-  --g:min(calc(100cqh / 599), calc(100cqw / 1010));
-  position:absolute; inset:0;
-}
-/* PLATFORM — asset scaled 0.613 → 886.4px wide, left 413, bottom edge 778 (162.9 from bottom). Image carries an extra hoist chain above the crop, revealed only on tall/portrait screens */
-.plat{
-  position:absolute; left:calc(50% + 20.2 * var(--g)); bottom:calc(92 * var(--g));
-  width:calc(886.4 * var(--g)); aspect-ratio:1446 / 1685; transform:translateX(-50%);
-}
-.plat img{position:absolute; inset:0; width:100%; height:100%; display:block;
-  /* desktop: rows above the reference crop stay hidden; 122-row fade like the original chains */
-  -webkit-mask-image:linear-gradient(to bottom, transparent var(--fade-start, 30.86%), #000 var(--fade-end, 38.12%));
-          mask-image:linear-gradient(to bottom, transparent var(--fade-start, 30.86%), #000 var(--fade-end, 38.12%));}
-.plat svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-/* magnet: the ring swings from where its chains fade out and leans toward the pointer */
-.plat .swing{position:absolute; inset:0; transform-origin:50% 33%; will-change:transform;
-  transform:translate(var(--mx,0px),var(--my,0px)) rotate(var(--mr,0deg))}
-
-
-/* Only the opening frame uses these states; the original styles return on completion. */
-.entrance-prep .plat img{opacity:0}
-.entrance-prep .title b{clip-path:inset(100% 0 0 0)}
-.entrance-prep .plat svg{clip-path:inset(0 100% 0 0)}
-@media (prefers-reduced-motion: reduce){
-  .entrance-prep .plat img{opacity:1}
-  .entrance-prep .title b,.entrance-prep .plat svg{clip-path:none}
-}
-
-/* ---------- Portrait / phone: re-flowed, still edge-to-edge, still one screen ---------- */
-@media (max-aspect-ratio: 1/1){
-  .stage{left:0; width:100%; transform:none; display:flex; flex-direction:column;
-    padding:calc(max(76px, env(safe-area-inset-top) + 52px)) 16px calc(max(22px, env(safe-area-inset-bottom)))}
-  .title{position:relative; top:auto; margin-top:0;
-    font-size:min(calc((100vw - 32px) / 4.27), 17svh); line-height:.86; letter-spacing:-0.0046em; white-space:normal}
-  .title{height:auto; left:auto; right:auto; text-align:center}
-  .title span{display:block; white-space:nowrap}
-  .title b{position:static; transform:none; display:inline}
-  .group{position:relative; order:3; flex:1 1 auto; height:auto; min-height:0;
-    margin-top:calc(-0.55 * min(calc((100vw - 32px) / 4.27), 17svh)); /* let chains rise behind the title */
-    left:auto; right:auto; bottom:auto}
-  .group-inner{--g:min(calc(100cqw / 690), calc(100cqh / 760))}
-  .plat{bottom:calc(96 * var(--g)); left:50%; --fade-start:0%; --fade-end:16%}
-}

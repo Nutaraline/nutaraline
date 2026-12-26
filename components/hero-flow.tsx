@@ -19,16 +19,16 @@ type Node = {
 
 const NODES: Node[] = [
   /* band atas: di atas wordmark NUTARALINE */
-  { label: "Kasir", x: 0.07, y: 0.14, phase: 0.2, amp: 6 },
-  { label: "Portal", x: 0.25, y: 0.07, phase: 2.3, amp: 6 },
-  { label: "Pelanggan", x: 0.75, y: 0.08, phase: 1.1, amp: 6 },
-  { label: "Pembayaran", x: 0.93, y: 0.13, phase: 3.4, amp: 6 },
-  { label: "Stok", x: 0.16, y: 0.26, phase: 1.4, amp: 6 },
+  { label: "Kasir", x: 0.07, y: 0.18, phase: 0.2, amp: 6 },
+  { label: "Portal", x: 0.275, y: 0.13, phase: 2.3, amp: 6 },
+  { label: "Pelanggan", x: 0.725, y: 0.14, phase: 1.1, amp: 6 },
+  { label: "Pembayaran", x: 0.93, y: 0.17, phase: 3.4, amp: 6 },
+  { label: "Stok", x: 0.16, y: 0.3, phase: 1.4, amp: 6 },
   { label: "Pesanan", x: 0.1, y: 0.64, phase: 3.1, amp: 6 },
   /* AI di tengah-atas, di atas teks NUTARALINE */
-  { label: "AI", x: 0.5, y: 0.18, phase: 4.2, amp: 4 },
+  { label: "AI", x: 0.5, y: 0.24, phase: 4.2, amp: 4 },
   { label: "Gudang", x: 0.9, y: 0.64, phase: 2.6, amp: 6 },
-  { label: "Cabang", x: 0.86, y: 0.25, phase: 5.2, amp: 6 },
+  { label: "Cabang", x: 0.86, y: 0.29, phase: 5.2, amp: 6 },
   /* band bawah: di bawah konten */
   { label: "Chatbot", x: 0.36, y: 0.93, phase: 0.9, amp: 6 },
   { label: "Notifikasi", x: 0.64, y: 0.93, phase: 5.8, amp: 6 },

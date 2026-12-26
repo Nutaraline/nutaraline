@@ -1,14 +1,18 @@
-import { NextResponse } from "next/server";
-import { gatewayOrigin } from "@/lib/gateway";
+import { NextResponse, type NextRequest } from "next/server";
+import { gatewayOrigin } from "@/lib/gateway-server";
+import { guard } from "@/lib/api-guard";
 
 export const dynamic = "force-dynamic";
 
 /** Proxy data model-pools (dipakai tab Model di /gateway). */
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const blocked = guard(req, "gw-pools", 60, 60_000);
+  if (blocked) return blocked;
   const origin = gatewayOrigin();
   const get = <T,>(url: string) =>
     fetch(url, {
       cache: "no-store",
+      signal: AbortSignal.timeout(10000),
       headers: { Accept: "application/json" },
     }).then((r) => (r.ok ? (r.json() as Promise<T>) : null));
 

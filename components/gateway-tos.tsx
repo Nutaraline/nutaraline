@@ -1,3 +1,6 @@
+import { Icon as Ico } from "@/components/ui/icon";
+import { sanitizeHtml } from "@/lib/sanitize-html";
+
 type TosSection = { id: string; title: string; html: string };
 
 const ICONS: Record<string, string> = {
@@ -9,20 +12,6 @@ const ICONS: Record<string, string> = {
   perubahan: "M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0",
 };
 
-function Ico({ d }: { d: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path
-        d={d}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /** Halaman Ketentuan Layanan /gateway/tos dengan TOC & section card. */
 export default function GatewayTos({
@@ -36,7 +25,7 @@ export default function GatewayTos({
     <div className="gw-docs gw-tos">
       <div
         className="gw-docs-inline-hero"
-        dangerouslySetInnerHTML={{ __html: hero }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(hero) }}
       />
 
       <div className="gw-docs-layout">
@@ -69,7 +58,7 @@ export default function GatewayTos({
               </header>
               <div
                 className="gw-docs-sec-body"
-                dangerouslySetInnerHTML={{ __html: s.html }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(s.html) }}
               />
             </section>
           ))}

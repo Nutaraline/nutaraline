@@ -11,6 +11,7 @@ const seo = {
   title: "Dashboard - Gateway",
   description:
     "Dashboard Gateway Nutaraline: saldo, paket, kuota harian, bonus LoRA, pemakaian per model, riwayat transaksi, dan referral.",
+  noindex: true,
 };
 
 export const metadata: Metadata = pageMetadata(seo);

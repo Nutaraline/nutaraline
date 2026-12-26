@@ -1,0 +1,3200 @@
+/* ==========================================================================
+   Nutaraline — Bagian 1: dasar, section umum, komponen global, hero, navbar, footer.
+   Dipecah dari sections.css dengan urutan cascade yang dipertahankan.
+   ========================================================================== */
+
+/* ==========================================================================
+   Nutaraline — sections CSS. Bahasa visual sama dengan hero (app/mk.css):
+   rust/baja, GeistSans untuk header/title besar, Plus Jakarta Sans untuk sisanya.
+   Struktur section diambil dari pola template Vela (strip statistik) dan
+   Axion (section bernomor + daftar karya).
+   ========================================================================== */
+
+/* token warna/tipografi: lihat app/tokens.css */
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* ---------- kerangka ---------- */
+.sect {
+  position: relative;
+  padding: clamp(64px, 9vw, 132px) clamp(18px, 4.2vw, 63px);
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 50% -20%, rgba(0, 87, 255, 0.07), transparent 62%),
+    var(--bg-0);
+}
+.wrap {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font: 400 clamp(11px, 0.85vw, 14px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: clamp(6px, 0.9vw, 14px);
+  margin-bottom: clamp(28px, 4vw, 64px);
+}
+.head h2 {
+  font: 700 clamp(34px, 5.6vw, 96px) / 0.9 "GeistSans", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  margin-top: 10px;
+}
+.head .idx {
+  font: 700 clamp(11px, 0.8vw, 13px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.28em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  padding-bottom: 0.4em;
+}
+.lead {
+  max-width: 62ch;
+  font: 400 clamp(15px, 1.15vw, 19px) / 1.6 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+}
+
+/* ---------- strip statistik (pola Vela) ---------- */
+/* ---------- strip statistik: panel instrumen ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: clamp(36px, 5vw, 72px);
+}
+.stat {
+  position: relative;
+  display: grid;
+  gap: clamp(6px, 0.8vw, 10px);
+  padding: clamp(16px, 1.9vw, 26px) clamp(14px, 1.7vw, 26px) clamp(20px, 2.3vw, 32px);
+  border-left: 1px solid var(--line);
+  transition: background var(--dur-base) var(--ease-out);
+}
+.stat:first-child {
+  border-left: 0;
+}
+.stat:hover {
+  background: rgba(0, 87, 255, 0.04);
+}
+.stat-num {
+  display: flex;
+  align-items: baseline;
+  font: 800 clamp(38px, 4.4vw, 74px) / 0.84 var(--font-cond);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat-num em {
+  font-style: normal;
+  font-size: 0.38em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--brand-500);
+  margin-left: 0.08em;
+  text-transform: uppercase;
+}
+.stat-lb {
+  font: 700 clamp(9px, 0.7vw, 11px) / 1.25 var(--font-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: normal;
+}
+.stat-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand-500);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-out);
+}
+.stat:hover .stat-bar {
+  transform: scaleX(1);
+}
+
+/* ---------- tentang / visi misi ---------- */
+/* ---------- tentang: paragraf selebar container ---------- */
+.about-wide {
+  max-width: none;
+  display: grid;
+  gap: clamp(14px, 1.6vw, 22px);
+  margin-bottom: clamp(30px, 4vw, 60px);
+}
+.about-wide p {
+  font: 400 clamp(18px, 1.7vw, 26px) / 1.62 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+  max-width: none;
+}
+
+/* ---------- visi & misi: dua kolom, arah berlawanan ---------- */
+.vm {
+  display: grid;
+}
+/* hanya garis horizontal biru sebagai pemisah */
+.vm-row {
+  padding: clamp(22px, 2.6vw, 40px) 0 clamp(24px, 3vw, 44px);
+}
+/* baris pertama menempel ke atas — tiap baris dibungkus <Reveal>,
+   jadi sasarannya anak pertama .vm */
+.vm > :first-child .vm-row {
+  padding-top: 0;
+}
+.vm-head-row {
+  display: grid;
+  justify-items: start;
+  gap: clamp(6px, 0.7vw, 10px);
+  margin-bottom: clamp(16px, 2vw, 28px);
+}
+.vm-kicker {
+  font: 700 10px / 1 var(--font-label);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--brand-600);
+}
+.vm-head {
+  font: 700 clamp(42px, 5.6vw, 96px) / 0.88 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+/* isi selebar container */
+.vm-lead {
+  max-width: none;
+  font: 400 clamp(18px, 1.75vw, 27px) / 1.55 var(--font-label);
+  color: var(--ink-2);
+}
+.vm-list {
+  list-style: none;
+  counter-reset: misi;
+  display: grid;
+  max-width: none;
+}
+.vm-list li {
+  counter-increment: misi;
+  display: grid;
+  grid-template-columns: clamp(38px, 3.4vw, 60px) 1fr;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: clamp(14px, 1.6vw, 20px) 0;
+  border-bottom: 1px dashed var(--line);
+  font: 400 clamp(17px, 1.55vw, 24px) / 1.5 var(--font-label);
+  color: var(--ink-2);
+}
+.vm-list li:last-child {
+  border-bottom: 0;
+}
+.vm-list li::before {
+  content: counter(misi, decimal-leading-zero);
+  font: 700 clamp(12px, 1vw, 15px) / 1.7 var(--font-label);
+  letter-spacing: 0.12em;
+  color: var(--brand-500);
+}
+
+
+/* ---------- layanan ---------- */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+/* halaman /layanan: dua kartu per baris */
+.svc-grid.svc-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.svc {
+  position: relative;
+  background: var(--bg-2);
+  padding: clamp(20px, 2.2vw, 34px);
+  min-height: clamp(220px, 20vw, 300px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.svc:hover {
+  background: var(--bg-3);
+}
+.svc .n {
+  font: 700 clamp(11px, 0.8vw, 13px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.24em;
+  color: var(--brand-500);
+}
+.svc h3 {
+  font: 400 clamp(20px, 1.85vw, 30px) / 0.98 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+}
+.svc p {
+  font: 400 clamp(13px, 0.95vw, 15px) / 1.6 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+  flex: 1;
+}
+.svc .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.svc .tags span {
+  font: 700 10px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+}
+
+/* ---------- karya / portofolio (pola Axion) ---------- */
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.case {
+  background: var(--bg-1);
+  padding: clamp(18px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background 0.25s ease;
+}
+.case:hover {
+  background: var(--bg-2);
+}
+.case .visual {
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+.case:hover .visual {
+  border-color: var(--line-brand);
+}
+.case .fig {
+  transition: transform 0.5s var(--ease-out), color 0.4s var(--ease-out);
+}
+.case:hover .fig {
+  transform: translateY(-6px);
+  color: rgba(11, 32, 77, 0.26);
+}
+.case h3 {
+  transition: color var(--dur-base) var(--ease-out);
+}
+.case:hover h3 {
+  color: var(--brand-700);
+}
+.case .visual {
+  position: relative;
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(0, 87, 255, 0.1) 0 12px,
+      rgba(0, 0, 0, 0) 12px 26px
+    ),
+    radial-gradient(80% 120% at 15% 0%, rgba(0, 87, 255, 0.16), transparent 62%),
+    var(--bg-2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 14px;
+}
+.case .visual .fig {
+  font: 400 clamp(38px, 5vw, 86px) / 0.8 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-4);
+  letter-spacing: -0.02em;
+}
+.case .visual .kind {
+  font: 400 clamp(11px, 0.85vw, 14px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--accent);
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.case h3 {
+  font: 400 clamp(19px, 1.7vw, 28px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+}
+.case .meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font: 700 10px / 1.4 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.case p {
+  font: 400 clamp(13px, 0.95vw, 15px) / 1.6 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+}
+.case .result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+  margin-top: auto;
+}
+.case .result b {
+  font: 800 clamp(13px, 1vw, 16px) / 1.2 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--accent);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- artikel ---------- */
+.posts {
+  border-top: 0;
+}
+.post {
+  display: grid;
+  grid-template-columns: 8.5em 1fr auto;
+  gap: clamp(12px, 2vw, 36px);
+  align-items: baseline;
+  padding: clamp(16px, 1.8vw, 26px) 0;
+  border-bottom: 1px solid var(--line);
+  transition: padding-left 0.25s ease, background 0.25s ease;
+}
+.post:hover {
+  padding-left: 14px;
+  background: linear-gradient(90deg, rgba(96, 145, 255, 0.12), transparent 55%);
+}
+.post time {
+  font: 700 clamp(10px, 0.8vw, 12px) / 1.4 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.post h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.002em;
+}
+.post .cat {
+  font: 400 clamp(11px, 0.85vw, 13px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- kontak ---------- */
+.contact-grid {
+  display: grid;
+  /* form ±3/4 lebar; kolom info cukup untuk 3 baris data */
+  grid-template-columns: minmax(0, 2.7fr) minmax(220px, 0.78fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.form {
+  display: grid;
+  gap: 14px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.field {
+  display: grid;
+  gap: 7px;
+}
+.field span {
+  font: 700 10px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.field input,
+.field select,
+.field textarea {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 13px 14px;
+  font: 400 15px / 1.4 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  border-radius: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+  width: 100%;
+  appearance: none;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 118px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--brand-500);
+  background: var(--bg-1);
+}
+.field select option {
+  background: var(--bg-1);
+}
+.field ::placeholder {
+  color: var(--ink-placeholder);
+  opacity: 1;
+}
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--danger);
+}
+.field .err {
+  display: block;
+  margin-top: 6px;
+  font: 700 10px / 1.45 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+.field .count {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font: 700 10px / 1 var(--font-label);
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  font-style: normal;
+}
+.field .count.warn {
+  color: var(--danger);
+}
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.send:disabled {
+  background: var(--bg-3);
+  border-color: var(--line);
+  color: var(--ink-3);
+  cursor: not-allowed;
+}
+.send-ok {
+  min-height: 1.4em;
+  font: 400 clamp(12px, 0.86vw, 14px) / 1.5 var(--font-label);
+  color: var(--ink-3);
+}
+.send-ok:empty {
+  min-height: 1.4em;
+}
+.send {
+  margin-top: 6px;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid transparent;
+  background: var(--brand-500);
+  color: var(--ink-invert);
+  padding: 15px 26px;
+  font: 700 clamp(11px, 0.8vw, 13px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.send:hover {
+  background: var(--brand-400);
+  box-shadow: var(--glow-brand);
+}
+.info dl {
+  display: grid;
+  gap: 18px;
+}
+.info dt {
+  font: 700 10px / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.info dd {
+  font: 400 clamp(15px, 1.15vw, 18px) / 1.5 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.info dd a {
+  border-bottom: 1px solid var(--brand-500);
+}
+
+/* ---------- footer ---------- */
+.foot {
+  border-top: 1px solid var(--line-strong);
+  padding: clamp(40px, 6vw, 88px) clamp(18px, 4.2vw, 63px) clamp(22px, 2vw, 34px);
+  background: var(--bg-1);
+}
+.foot-mark {
+  font: 700 clamp(40px, 13vw, 210px) / 0.8 "GeistSans", "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(11, 32, 77, 0.34);
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.foot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  /* ruang untuk tombol WhatsApp tetap di kanan bawah */
+  padding-right: clamp(0px, 14vw, 190px);
+  font: 700 11px / 1.6 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.foot-bar a:hover {
+  color: var(--accent);
+}
+/* nama badan hukum — sedikit lebih terang dari meta lain di bar */
+.foot-legal {
+  color: var(--ink-2);
+}
+
+/* ---------- sticky bar: transparan di atas hero, mengeras saat scroll ---------- */
+.bar {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding: clamp(7px, 1vh, 11px) var(--pad-x);
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  isolation: isolate;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+/* lapisan gelap + blur hanya muncul setelah scroll */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #fefefe;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.bar.on {
+  border-bottom-color: var(--line);
+}
+.bar.on::before {
+  opacity: 1;
+}
+.bar .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 400 clamp(15px, 1.3vw, 20px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.bar .brand-lockup {
+  display: block;
+  height: clamp(30px, 2.2vw, 38px);
+  width: auto;
+}
+.brand-mark {
+  display: block;
+  height: clamp(20px, 1.7vw, 26px);
+  width: auto;
+}
+.bar nav {
+  display: flex;
+  gap: clamp(12px, 2vw, 30px);
+  font: 700 clamp(10px, 0.78vw, 12px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: capitalize;
+  color: rgba(11, 18, 32, 0.82);
+}
+.bar nav a:hover {
+  color: var(--accent);
+}
+.bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* tombol menu — hanya tampil di mobile */
+.burger {
+  display: none;
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--brand-500);
+  border-radius: 0;
+  background: var(--brand-500);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+/* dua garis dipusatkan persis di tengah tombol */
+.burger span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  background: var(--ink-invert);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.burger span:first-child {
+  transform: translateY(-3.5px);
+}
+.burger span:last-child {
+  transform: translateY(3.5px);
+}
+.burger:hover {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+}
+.bar .cta {
+  background: var(--brand-500);
+  border: 1px solid var(--brand-500);
+  color: var(--ink-invert);
+  padding: 9px 16px;
+  font: 700 clamp(10px, 0.74vw, 11px) / 1 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.bar .cta:hover {
+  background: var(--brand-600);
+  border-color: var(--brand-600);
+  color: var(--ink-invert);
+}
+
+/* ---------- reveal saat scroll ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* stagger: kartu di dalam grid muncul berurutan (parent > grid > kartu) */
+.rv-stagger {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.rv-stagger > * > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
+}
+.rv-stagger.in > * > * {
+  opacity: 1;
+  transform: none;
+}
+.rv-stagger.in > * > *:nth-child(2) {
+  transition-delay: 0.07s;
+}
+.rv-stagger.in > * > *:nth-child(3) {
+  transition-delay: 0.14s;
+}
+.rv-stagger.in > * > *:nth-child(4) {
+  transition-delay: 0.21s;
+}
+.rv-stagger.in > * > *:nth-child(5) {
+  transition-delay: 0.28s;
+}
+.rv-stagger.in > * > *:nth-child(6) {
+  transition-delay: 0.35s;
+}
+.rv-stagger.in > * > *:nth-child(7) {
+  transition-delay: 0.42s;
+}
+.rv-stagger.in > * > *:nth-child(8) {
+  transition-delay: 0.49s;
+}
+
+/* garis progres scroll */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--brand-500), var(--brand-300));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  border-top: 0;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  display: grid;
+  grid-template-columns: 3.2em 1fr 2em;
+  gap: 12px;
+  align-items: baseline;
+  padding: clamp(16px, 1.8vw, 26px) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq .qn {
+  font: 700 clamp(10px, 0.78vw, 12px) / 1.6 "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.18em;
+  color: var(--brand-500);
+}
+.faq .qt {
+  text-transform: uppercase;
+  letter-spacing: 0.002em;
+}
+.faq .qi {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  justify-self: end;
+  align-self: center;
+}
+.faq .qi::before,
+.faq .qi::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  background: var(--brand-400);
+}
+.faq .qi::after {
+  transform: rotate(90deg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.faq details[open] .qi::after {
+  transform: rotate(0deg);
+}
+.faq summary:hover .qt {
+  color: var(--accent);
+}
+.faq p {
+  max-width: none;
+  padding: 0 0 clamp(18px, 2vw, 28px) 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  color: var(--ink-2);
+}
+
+/* ---------- tombol WhatsApp tetap (kanan bawah) ---------- */
+.wa {
+  position: fixed;
+  z-index: 45;
+  right: clamp(14px, 2vw, 26px);
+  bottom: clamp(14px, 2vh, 26px);
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 15px 11px 13px;
+  background: var(--brand-500);
+  border: 1px solid var(--brand-500);
+  color: var(--ink-invert);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-float);
+  transition: transform var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    background var(--dur-base) var(--ease-out);
+}
+.wa:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-600);
+  background: var(--brand-600);
+}
+.wa-ico {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  color: var(--ink-invert);
+  flex: none;
+}
+.wa-ico svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.wa-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+}
+.wa-txt > span {
+  font: 700 9px / 1 var(--font-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-invert-soft);
+}
+.wa-txt > b {
+  font: 700 clamp(11px, 0.8vw, 12px) / 1 var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-invert);
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 1080px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stats:not(.stats--3) .stat:nth-child(odd) {
+    border-left: 0;
+  }
+  .stats:not(.stats--3) .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .svc-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .stat {
+    padding: 14px 12px 18px;
+  }
+  .stat-num {
+    font-size: clamp(30px, 8vw, 40px);
+  }
+  .stat-lb {
+    letter-spacing: 0.14em;
+    max-width: none;
+  }
+}
+@media (max-width: 760px) {
+  .svc-grid,
+  .svc-grid.svc-grid--2,
+  .work {
+    grid-template-columns: 1fr;
+  }
+  .post {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .row2 {
+    grid-template-columns: 1fr;
+  }
+  .bar nav {
+    display: none;
+  }
+  .burger {
+    display: block;
+    width: 30px;
+    height: 30px;
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+  }
+  .burger span {
+    width: 12px;
+    margin-left: -6px;
+  }
+  .bar .cta {
+    background: var(--brand-500);
+    border-color: var(--brand-500);
+  }
+  .bar.nav-open .burger span:first-child {
+    transform: rotate(45deg);
+  }
+  .bar.nav-open .burger span:last-child {
+    transform: rotate(-45deg);
+  }
+  /* panel menu turun dari bar */
+  .bar.nav-open nav {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    gap: 0;
+    padding: 4px var(--pad-x) 12px;
+    background: rgba(252, 253, 255, 0.99);
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: var(--shadow-float);
+  }
+  .bar.nav-open nav a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar.nav-open nav a:last-child {
+    border-bottom: 0;
+    padding-bottom: 6px;
+  }
+  /* FAB dikecilkan: hanya ikon + aksi */
+  .wa-txt > span {
+    display: none;
+  }
+  .wa {
+    padding: 11px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stat-bar {
+    transition: none;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rv-stagger > * > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .bar {
+    transition: none;
+  }
+}
+
+/* cetak / simpan PDF: jangan pernah tinggalkan section tak terlihat */
+@media print {
+  .rv,
+  .rv-stagger > * > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .bar,
+  .wa,
+  .progress {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   ROUTE & KOMPONEN BARU
+   ========================================================================== */
+
+/* ---------- kepala halaman dalam (/tentang, /layanan, ...) ---------- */
+.page-hero {
+  position: relative;
+  /* padding horizontal sama dengan .sect supaya isi header sejajar konten */
+  padding: clamp(92px, 9vw, 142px) var(--pad-x) 0;
+  background: var(--bg-0);
+}
+/* section pertama setelah header halaman: jarak atas dipangkas supaya
+   tidak ada ruang kosong besar antara strip data dan isi */
+.page-hero + .sect {
+  padding-top: clamp(32px, 3.6vw, 56px);
+}
+/* kepala halaman = kepala section, hanya lebih besar */
+.ph-head {
+  margin-bottom: clamp(18px, 2.2vw, 30px);
+}
+.ph-head .eyebrow {
+  margin-bottom: clamp(8px, 1vw, 14px);
+}
+.page-hero h1 {
+  font: 700 clamp(38px, 6.2vw, 104px) / 0.92 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font: 700 10px / 1 var(--font-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.crumb a {
+  color: var(--ink-3);
+  transition: color var(--dur-fast) ease;
+}
+.crumb a:hover {
+  color: var(--brand-600);
+}
+.page-lead {
+  max-width: 68ch;
+  margin-bottom: clamp(30px, 3.6vw, 54px);
+  font: 400 clamp(15px, 1.12vw, 19px) / 1.7 var(--font-label);
+  color: var(--ink-2);
+}
+/* statistik yang menempel di header: garis atas/bawah dilepas agar
+   menyambung dengan strip meta dan garis section di bawahnya */
+.page-hero .stats {
+  /* garis atas disamakan dengan garis pemisah antar kolom */
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+/* 3 kolom untuk data teks pendek */
+.stats--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* varian teks: tanpa huruf display raksasa, pakai label condensed */
+.stats--text .stat-num {
+  display: block;
+  font: 700 clamp(18px, 2vw, 30px) / 1.26 var(--font-label);
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--ink);
+}
+.stats--text .stat-num em {
+  font-size: 0.62em;
+  letter-spacing: 0.04em;
+}
+/* strip meta — pola sama dengan komponen statistik */
+.ph-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+.ph-meta > div {
+  padding: clamp(14px, 1.6vw, 22px) clamp(16px, 1.8vw, 26px);
+  border-left: 1px solid var(--line);
+}
+.ph-meta > div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.ph-meta dt {
+  font: 700 clamp(9px, 0.68vw, 10px) / 1 var(--font-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 7px;
+}
+.ph-meta dd {
+  font: 400 clamp(14px, 1.1vw, 17px) / 1.25 var(--font-label);
+  color: var(--ink);
+}
+
+/* ---------- tautan "lihat semua" ---------- */
+.more-wrap {
+  display: flex;
+  margin-top: clamp(24px, 3vw, 44px);
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line-strong);
+  padding: 14px 20px;
+  font: 700 clamp(10px, 0.78vw, 12px) / 1 var(--font-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: background var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+.more span {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.more:hover {
+  background: var(--brand-500);
+  border-color: var(--brand-500);
+  color: var(--ink-invert);
+}
+.more:hover span {
+  transform: translateX(4px);
+}
+
+/* ---------- kartu layanan + ilustrasi ---------- */
+.svc {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.svc-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  background: var(--bg-1);
+  color: var(--brand-700);
+  overflow: hidden;
+  transition: background var(--dur-base) var(--ease-out);
+}
+.svc-art-svg {
+  width: 84%;
+  height: auto;
+}
+.svc-art .n {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font: 700 11px / 1 var(--font-label);
+  letter-spacing: 0.24em;
+  color: var(--brand-500);
+}
+.svc:hover .svc-art {
+  background: var(--brand-100);
+}
+.svc h3 {
+  padding: clamp(16px, 1.6vw, 24px) clamp(18px, 2vw, 28px) 0;
+}
+.svc p {
+  padding: 10px clamp(18px, 2vw, 28px) 0;
+}
+.svc .tags {
+  padding: clamp(14px, 1.4vw, 20px) clamp(18px, 2vw, 28px) clamp(18px, 2vw, 26px);
+}
+
+/* ---------- ukuran teks 24px (artikel & FAQ) ---------- */
+.post h3 {
+  font: 600 24px / 1.2 var(--font-display);
+}
+.faq .qt {
+  font: 600 24px / 1.3 var(--font-display);
+}
+.faq p {
+  font-size: 24px;
+  line-height: 1.55;
+}
+
+@media (max-width: 760px) {
+  .post h3 {
+    font-size: 20px;
+  }
+  .faq .qt {
+    font-size: 20px;
+  }
+  .faq p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .stats--3 {
+    grid-template-columns: 1fr;
+  }
+  .stats--3 .stat {
+    border-left: 0;
+  }
+  .stats--3 .stat + .stat {
+    border-top: 1px solid var(--line);
+  }
+  .ph-meta {
+    grid-template-columns: 1fr;
+  }
+  .ph-meta > div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .ph-meta > div:first-child {
+    border-top: 0;
+  }
+}
+
+
+/* ---------- aksesibilitas: teks khusus pembaca layar & skip link ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--ink-invert);
+  font: 700 12px / 1 var(--font-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* tautan judul artikel */
+.post h3 a:hover {
+  color: var(--accent);
+}
+
+/* isi artikel di /artikel/[slug] */
+.article-body p {
+  margin-bottom: clamp(14px, 1.6vw, 22px);
+}
+.article-body p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   HEADER HERO BERANDA — adaptasi layout nextjs.org
+   ========================================================================== */
+.nx-hero {
+  isolation: isolate;
+  --nx-bg: #fff;
+  --nx-ink: #0a0a0a;
+  --nx-muted: #52525b;
+  --nx-stroke: #0070f3;
+  --nx-line: rgba(11, 18, 32, 0.14);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  min-height: 560px;
+  background: var(--nx-bg);
+  color: var(--nx-ink);
+  padding: clamp(104px, 12vh, 140px) var(--pad-x) 64px;
+  border-bottom: 0.5px solid rgba(11, 18, 32, 0.08);
+}
+/* tinggi hero mengikuti referensi nextjs.org: 560 → 640 → 694px */
+@media (min-width: 768px) {
+  .nx-hero {
+    min-height: 640px;
+  }
+}
+@media (min-width: 1024px) {
+  .nx-hero {
+    min-height: 694px;
+    padding-bottom: 72px;
+  }
+}
+.nx-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.nx-emblem {
+  position: relative;
+  width: min(100%, 1320px);
+  margin-bottom: 0;
+  isolation: isolate;
+}
+.nx-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  animation: nx-word-float 9s ease-in-out infinite;
+}
+.nx-wordmark text {
+  fill: #fff;
+  stroke: rgba(10, 10, 10, 0.68);
+  stroke-width: 2.4;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+  letter-spacing: 0;
+  animation: nx-stroke-pulse 4.5s ease-in-out infinite;
+}
+@keyframes nx-stroke-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.68;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}
+@keyframes nx-word-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-wordmark,
+  .nx-wordmark text {
+    animation: none;
+  }
+  .nx-wordmark text {
+    stroke-opacity: 0.68;
+    filter: none;
+  }
+}
+@keyframes nx-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 22px rgba(10, 10, 10, 0.05));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(10, 10, 10, 0.12));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-wordmark {
+    animation: none;
+    filter: drop-shadow(0 0 24px rgba(10, 10, 10, 0.07));
+  }
+}
+.nx-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(26px, 8vw, 64px);
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--nx-ink);
+  white-space: nowrap;
+}
+.nx-title span {
+  display: block;
+}
+.nx-lead {
+  margin: clamp(20px, 2vw, 24px) 0 0;
+  max-width: 920px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(15px, 4.1vw, 18px);
+  line-height: 1.6;
+  color: var(--nx-muted);
+}
+.nx-lead strong {
+  color: var(--nx-ink);
+  font-weight: 700;
+}
+.nx-lead span {
+  display: block;
+}
+
+/* bar transparan di atas hero gelap: logo & tautan jadi terang sampai di-scroll */
+.bar.bar-dark:not(.on) .brand-lockup {
+  filter: brightness(0) invert(1);
+}
+@media (min-width: 761px) {
+  .bar.bar-dark:not(.on) nav a {
+    color: rgba(243, 247, 255, 0.86);
+  }
+  .bar.bar-dark:not(.on) nav a:hover {
+    color: #fff;
+  }
+}
+
+
+
+/* ---------- hero beranda: penyesuaian mobile ---------- */
+@media (max-width: 767px) {
+  .nx-hero {
+    justify-content: center;
+    padding: 100px 18px 72px;
+    min-height: 660px;
+  }
+  .nx-inner {
+    max-width: 100%;
+  }
+  .nx-emblem {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+    margin-bottom: 0;
+  }
+  .nx-emblem::before {
+    filter: blur(26px);
+  }
+  .nx-title {
+    font-size: clamp(26px, 8vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+  }
+  .nx-lead {
+    margin-top: 16px;
+    max-width: 46ch;
+    font-size: clamp(12px, 3.4vw, 14px);
+    line-height: 1.55;
+  }
+}
+
+
+/* ---------- latar hero: grid + video bermask (referensi Ekosistem Nutaraline) ---------- */
+.nx-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nx-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: nx-grid-drift 18s linear infinite;
+}
+@keyframes nx-grid-drift {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 30px 30px;
+  }
+}
+.nx-flow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nx-flow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-grid {
+    animation: none;
+  }
+}
+.nx-inner {
+  position: relative;
+  z-index: 1;
+}
+/* ---------- entrance hero ---------- */
+.nx-emblem {
+  animation: nx-emblem-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nx-title span {
+  animation: nx-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.nx-title span:nth-child(1) {
+  animation-delay: 0.18s;
+}
+.nx-title span:nth-child(2) {
+  animation-delay: 0.28s;
+}
+.nx-lead {
+  animation: nx-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+@keyframes nx-emblem-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes nx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-emblem,
+  .nx-title span,
+  .nx-lead {
+    animation: none;
+  }
+}
+
+
+/* ---------- judul section Tentang di beranda ---------- */
+#about-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: break-word;
+  color: #0a0a0a;
+}
+
+
+/* ---------- latar section Tentang di beranda ---------- */
+#about {
+  background: #fcfcfc;
+}
+
+
+/* ---------- section Tentang beranda: grid 3 (intro + 2 kartu layanan) ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  background: transparent;
+  border: 0;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.about-cell {
+  display: flex;
+  flex-direction: column;
+}
+.about-cell:not(.about-intro) {
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.about-intro {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  grid-row: span 2;
+  padding: 0;
+  gap: clamp(18px, 1.8vw, 28px);
+  justify-content: center;
+  background: transparent;
+  border: 0;
+}
+.about-intro #about-title {
+  margin: 0;
+}
+.about-text {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.about-card {
+  flex: 1;
+  min-height: 0;
+}
+@media (max-width: 1080px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-intro {
+    position: static;
+    grid-row: auto;
+  }
+}
+
+
+/* judul kartu layanan di section Tentang */
+.about-card h3 {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: capitalize;
+  color: var(--ink);
+}
+
+
+/* latar kartu di section Tentang */
+.about-cell:not(.about-intro),
+.about-card,
+.about-card:hover {
+  background: #fdfdfd;
+}
+
+
+/* garis bawah area ilustrasi kartu section Tentang */
+.about-card .svc-art {
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* beranda: grid karya 3 kolom */
+.work.work--3 {
+  grid-template-columns: 1fr;
+  background: transparent;
+  border: 0;
+  gap: clamp(24px, 3vw, 48px);
+}
+.work--3 .case,
+.work--3 .case:hover {
+  background: transparent;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: clamp(20px, 2.4vw, 36px);
+}
+.work--3 .case:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.case-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.work--3 .case {
+  flex-direction: row;
+  gap: clamp(16px, 1.6vw, 24px);
+}
+.work--3 .case .visual {
+  flex: 0 0 46%;
+  aspect-ratio: auto;
+  min-height: 320px;
+  align-self: stretch;
+}
+.work--3 .case:nth-child(even) {
+  flex-direction: row-reverse;
+}
+@media (max-width: 1080px) {
+  .work.work--3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .work--3 .case,
+  .work--3 .case:nth-child(even) {
+    flex-direction: column;
+  }
+  .work--3 .case .visual {
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+}
+
+
+/* ---------- latar section Karya di beranda ---------- */
+#cases {
+  background: #fafafa;
+}
+
+
+/* ---------- gaya tautan navbar ---------- */
+.bar nav {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  color: #0a0a0a;
+}
+
+
+/* ---------- judul section Karya di beranda ---------- */
+#cases-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* hasil studi kasus di beranda: tersusun vertikal di bawah deskripsi */
+.work--3 .case .result {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+
+/* tanpa garis horizontal pada blok hasil studi kasus beranda */
+.work--3 .case .result {
+  border-top: 0;
+  padding-top: 0;
+}
+
+
+/* tombol "Lihat semua karya" di beranda: rata tengah */
+#cases .more-wrap {
+  justify-content: center;
+}
+
+
+/* hapus garis pemisah di batas konten studi kasus beranda */
+.work--3 .case,
+.work--3 .case:hover {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.work--3 .case:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+
+/* jarak antar baris studi kasus beranda lebih renggang */
+.work.work--3 {
+  gap: clamp(48px, 6vw, 96px);
+}
+
+
+/* hasil studi kasus beranda menempel langsung di bawah deskripsi */
+.work--3 .case .result {
+  margin-top: 0;
+}
+
+
+/* judul kartu layanan (Tentang) & studi kasus (beranda) */
+.about-card h3,
+.work--3 .case h3 {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29px;
+  letter-spacing: -0.32px;
+  text-transform: none;
+  color: #0b1220;
+}
+
+
+/* studi kasus beranda: gambar 2/3, teks 1/3 */
+.work--3 .case .visual {
+  flex: 0 0 60%;
+}
+.work--3 .case .case-body {
+  flex: 0 0 40%;
+  min-width: 0;
+}
+
+
+/* tinggi gambar studi kasus beranda proporsional mengikuti lebar 3/5 */
+.work--3 .case .visual {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: auto;
+}
+
+
+/* ---------- section Cara Kami Bekerja ---------- */
+.process-title {
+  margin: 0 0 clamp(40px, 5vw, 72px);
+  text-align: center;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: #0b1220;
+}
+.process-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process-list::before {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--line);
+}
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.process-num {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0b1220;
+}
+.process-name {
+  margin: clamp(20px, 2.4vw, 30px) 0 8px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0b1220;
+}
+.process-desc {
+  max-width: 190px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3f4a5a;
+}
+@media (max-width: 900px) {
+  .process-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 18px;
+  }
+  .process-list::before {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .process-list {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+
+/* ---------- penyempurnaan visual Cara Kami Bekerja ---------- */
+#process {
+  position: relative;
+  overflow: hidden;
+  background: #f5f9fc;
+}
+#process::before {
+  content: "";
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  width: min(900px, 90vw);
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 87, 255, 0.12),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+.process-head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.process-eyebrow {
+  margin: 0 0 12px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #0057ff;
+}
+.process-title {
+  margin: 0;
+}
+.process-list {
+  position: relative;
+  z-index: 1;
+}
+.process-list::before {
+  top: 27px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 87, 255, 0.55) 18%,
+    rgba(0, 87, 255, 0.55) 82%,
+    transparent
+  );
+  transform-origin: center;
+  animation: process-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes process-line {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.process-step {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-step:hover {
+  transform: translateY(-5px);
+}
+.process-num {
+  width: 56px;
+  height: 56px;
+  border: 1.5px solid rgba(0, 87, 255, 0.35);
+  font-weight: 600;
+  color: #0057ff;
+  box-shadow: 0 6px 18px rgba(0, 87, 255, 0.08);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.process-step:hover .process-num {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(0, 87, 255, 0.28);
+  transform: scale(1.06);
+}
+.process-name {
+  transition: color 0.25s ease;
+}
+.process-step:hover .process-name {
+  color: #0057ff;
+}
+.process-desc {
+  color: #4b5563;
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-list::before {
+    animation: none;
+  }
+  .process-step,
+  .process-num {
+    transition: none;
+  }
+}
+
+
+/* judul Cara Kami Bekerja */
+.process-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* tanpa gradient pada section Cara Kami Bekerja */
+#process::before {
+  display: none;
+}
+.process-list::before {
+  background: rgba(0, 87, 255, 0.35);
+}
+
+
+/* ---------- latar section FAQ di beranda ---------- */
+#faq {
+  background: #fdfcfd;
+}
+
+
+/* ---------- Cara Kami Bekerja: kartu proses zigzag ---------- */
+.process-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.process-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: clamp(18px, 1.8vw, 26px);
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.process-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #0057ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.process-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 87, 255, 0.45);
+  box-shadow: 0 18px 34px rgba(0, 87, 255, 0.12);
+}
+.process-card:hover::before {
+  transform: scaleX(1);
+}
+.process-card:nth-child(even) {
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.process-no {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 34px;
+  font-weight: 450;
+  line-height: 1;
+  letter-spacing: -1.2px;
+  color: rgba(0, 87, 255, 0.35);
+}
+.process-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: #f5f9fc;
+  color: #0057ff;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+.process-card:hover .process-icon {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
+.process-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.process-name {
+  margin: 6px 0 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #0b1220;
+  transition: color 0.25s ease;
+}
+.process-card:hover .process-name {
+  color: #0057ff;
+}
+.process-desc {
+  max-width: none;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+@media (max-width: 900px) {
+  .process-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .process-card:nth-child(even) {
+    margin-top: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .process-cards {
+    grid-template-columns: 1fr;
+  }
+  .process-card:nth-child(even) {
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-card,
+  .process-card::before,
+  .process-icon,
+  .process-name {
+    transition: none;
+  }
+}
+
+
+/* ---------- Cara Kami Bekerja: roadmap bernomor outline ---------- */
+.process-cards {
+  align-items: start;
+  padding-top: 0;
+}
+.process-cards::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: rgba(0, 87, 255, 0.28);
+}
+.process-cards::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0057ff;
+  box-shadow: 0 0 0 4px rgba(0, 87, 255, 0.16);
+  animation: process-run 7s linear infinite;
+}
+@keyframes process-run {
+  0% {
+    left: 10%;
+  }
+  100% {
+    left: calc(90% - 10px);
+  }
+}
+.process-card,
+.process-card:nth-child(even) {
+  align-items: center;
+  text-align: center;
+  margin-top: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  box-shadow: none;
+  gap: 0;
+}
+.process-card::before {
+  display: none;
+}
+.process-card::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #0057ff;
+  box-shadow: 0 0 0 4px #f5f9fc;
+  order: -1;
+}
+.process-card:hover {
+  transform: translateY(-5px);
+  border-color: transparent;
+  box-shadow: none;
+}
+.process-no {
+  margin-top: clamp(18px, 2vw, 28px);
+  font-size: clamp(48px, 5vw, 76px);
+  font-weight: 450;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0, 87, 255, 0.45);
+  transition:
+    color 0.3s ease,
+    -webkit-text-stroke-color 0.3s ease;
+}
+.process-card:hover .process-no {
+  color: rgba(0, 87, 255, 0.12);
+  -webkit-text-stroke-color: #0057ff;
+}
+.process-icon {
+  margin-top: clamp(16px, 1.8vw, 22px);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 87, 255, 0.07);
+}
+.process-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.process-name {
+  margin-top: 16px;
+}
+.process-desc {
+  margin-top: 8px;
+  max-width: 200px;
+}
+@media (max-width: 900px) {
+  .process-cards::before,
+  .process-cards::after {
+    display: none;
+  }
+  .process-card::after {
+    display: none;
+  }
+  .process-card,
+  .process-card:nth-child(even) {
+    margin-top: 0;
+  }
+  .process-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 18px;
+  }
+  .process-no {
+    margin-top: 0;
+  }
+}
+@media (max-width: 560px) {
+  .process-cards {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-cards::after {
+    animation: none;
+  }
+  .process-no {
+    transition: none;
+  }
+}
+
+
+/* ---------- sentuhan halus Cara Kami Bekerja ---------- */
+.process-head::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin: 20px auto 0;
+  background: #0057ff;
+}
+.process-card::after {
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+.process-card:hover::after {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 6px #f5f9fc, 0 0 0 9px rgba(0, 87, 255, 0.14);
+}
+.process-no {
+  transition:
+    color 0.3s ease,
+    -webkit-text-stroke-color 0.3s ease,
+    transform 0.3s ease;
+}
+.process-card:hover .process-no {
+  transform: translateY(-3px);
+}
+.process-icon {
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+.process-card:hover .process-icon {
+  transform: rotate(-6deg) scale(1.05);
+}
+.process-desc {
+  transition: color 0.25s ease;
+}
+.process-card:hover .process-desc {
+  color: #1f2937;
+}
+
+
+/* Cara Kami Bekerja: aksen monokrom #0a0a0a */
+.process-head::after {
+  background: #0a0a0a;
+}
+.process-cards::before {
+  background: rgba(10, 10, 10, 0.18);
+}
+.process-cards::after {
+  background: #0a0a0a;
+  box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.12);
+}
+.process-card::after {
+  border-color: #0a0a0a;
+}
+.process-card:hover::after {
+  box-shadow:
+    0 0 0 6px #f5f9fc,
+    0 0 0 9px rgba(10, 10, 10, 0.12);
+}
+.process-no {
+  -webkit-text-stroke: 1.5px rgba(10, 10, 10, 0.4);
+}
+.process-card:hover .process-no {
+  color: rgba(10, 10, 10, 0.08);
+  -webkit-text-stroke-color: #0a0a0a;
+}
+.process-icon {
+  color: #0a0a0a;
+}
+.process-card:hover .process-icon {
+  background: #0a0a0a;
+  border-color: #0a0a0a;
+  color: #fff;
+}
+.process-card:hover .process-name {
+  color: #0a0a0a;
+}
+
+
+/* hapus strip di bawah judul Cara Kami Bekerja */
+.process-head::after {
+  display: none;
+}
+
+
+/* animasi denyut pada bullet/ node langkah Cara Kami Bekerja */
+.process-card::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid rgba(10, 10, 10, 0.35);
+  box-sizing: border-box;
+  pointer-events: none;
+  animation: process-ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.process-card:nth-child(1)::before {
+  animation-delay: 0s;
+}
+.process-card:nth-child(2)::before {
+  animation-delay: 0.4s;
+}
+.process-card:nth-child(3)::before {
+  animation-delay: 0.8s;
+}
+.process-card:nth-child(4)::before {
+  animation-delay: 1.2s;
+}
+.process-card:nth-child(5)::before {
+  animation-delay: 1.6s;
+}
+@keyframes process-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@media (max-width: 900px) {
+  .process-card::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-card::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+
+/* judul langkah Cara Kami Bekerja */
+.process-name {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 29px;
+  letter-spacing: -0.32px;
+  text-transform: none;
+  color: #0b1220;
+}
+
+
+/* ping bullet hanya saat hover + posisi tepat di tengah node */
+.process-card::before {
+  top: 8px;
+  opacity: 0;
+  animation: none;
+  transform: scale(1);
+}
+.process-card:nth-child(n)::before {
+  animation-delay: 0s;
+}
+.process-card:hover::before {
+  animation: process-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@media (max-width: 900px) {
+  .process-card::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-card:hover::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+
+/* bullet Cara Kami Bekerja: denyut halus pada node saat hover */
+.process-card::before,
+.process-card:hover::before {
+  display: none;
+  animation: none;
+}
+.process-card:hover::after {
+  animation: process-node-pulse 1.4s ease-in-out infinite;
+}
+@keyframes process-node-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 4px #f5f9fc,
+      0 0 0 4px rgba(10, 10, 10, 0);
+  }
+  50% {
+    transform: scale(1.22);
+    box-shadow:
+      0 0 0 4px #f5f9fc,
+      0 0 0 9px rgba(10, 10, 10, 0.14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-card:hover::after {
+    animation: none;
+  }
+}
+
+
+/* hover Cara Kami Bekerja: angka putih, stroke tetap; ikon tidak miring */
+.process-card:hover .process-no {
+  color: #fefefe;
+  -webkit-text-stroke-color: #0a0a0a;
+}
+.process-card:hover .process-icon {
+  transform: none;
+}
+
+
+/* ---------- FAQ beranda: layout grid seperti section Tentang ---------- */
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 28px);
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+.faq-cell {
+  display: flex;
+  flex-direction: column;
+}
+.faq-cell:not(.faq-intro) {
+  background: #fdfdfd;
+  border: 1px solid var(--line);
+}
+.faq-intro {
+  grid-row: span 2;
+  position: sticky;
+  top: 88px;
+  align-self: start;
+}
+.faq-intro #faq-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+.faq-grid details {
+  border-bottom: 0;
+  height: 100%;
+}
+.faq-grid summary {
+  padding: clamp(16px, 1.6vw, 24px);
+}
+.faq-grid details p {
+  padding: 0 clamp(16px, 1.6vw, 24px) clamp(16px, 1.6vw, 24px);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.faq-grid .qt {
+  font-size: 20px;
+  line-height: 1.3;
+}
+@media (max-width: 1080px) {
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+  .faq-intro {
+    position: static;
+    grid-row: auto;
+  }
+}
+
+
+/* ---------- FAQ beranda: split kiri judul, kanan daftar pertanyaan ---------- */
+.faq-split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.faq-left {
+  position: sticky;
+  top: 88px;
+}
+.faq-split-title {
+  margin: 0;
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(30px, 3vw, 42px);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: #0a0a0a;
+}
+.faq-right {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(24px, 3vw, 56px);
+}
+.faq-list details {
+  border-bottom: 0;
+}
+.faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(16px, 1.8vw, 24px) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list .qt {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #0b1220;
+}
+.faq-list summary:hover .qt {
+  color: #0a0a0a;
+}
+.faq-list .qi {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.faq-list .qi::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid #0b1220;
+  border-bottom: 1.5px solid #0b1220;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+}
+.faq-list details[open] .qi::before {
+  transform: rotate(-135deg);
+}
+.faq-list details p {
+  margin: 0;
+  max-width: 62ch;
+  padding: 0 0 clamp(18px, 2vw, 26px);
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .faq-split {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .faq-left {
+    position: static;
+  }
+  .faq-right {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+
+/* judul kiri FAQ */
+.faq-split-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 450;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* judul kiri FAQ (final) */
+.faq-split-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* jarak antar pertanyaan FAQ beranda lebih rapat */
+.faq-list summary {
+  padding: clamp(9px, 1vw, 13px) 0;
+}
+.faq-list details p {
+  padding-bottom: clamp(12px, 1.4vw, 18px);
+}
+
+
+/* tiap tanya-jawab FAQ beranda menjadi kartu */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.faq-list details {
+  background: #fdfdfd;
+  border: 1px solid var(--line);
+  padding: 0 clamp(16px, 1.6vw, 22px);
+  transition: border-color 0.25s ease;
+}
+.faq-list details[open] {
+  border-color: var(--line-strong);
+}
+.faq-list summary {
+  padding: clamp(14px, 1.4vw, 18px) 0;
+}
+.faq-list details p {
+  padding-bottom: clamp(14px, 1.4vw, 18px);
+}
+
+
+/* hapus garis vertikal di kanan judul FAQ */
+.faq-right {
+  border-left: 0;
+  padding-left: 0;
+}
+@media (max-width: 900px) {
+  .faq-right {
+    border-top: 0;
+  }
+}
+
+
+/* ---------- latar section Kontak di beranda ---------- */
+#contacts {
+  background: #fcfcfc;
+}
+
+
+/* hapus horizontal rule di atas section Kontak */
+#contacts {
+  border-top: 0;
+}
+
+
+/* judul section Kontak */
+#contacts-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 56px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* info kontak di bawah judul Kontak */
+.contact-info-top {
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.contact-info-top dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 32px);
+}
+@media (max-width: 760px) {
+  .contact-info-top dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* form kontak: grid-3 (field per baris 3 kolom) */
+.form {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.form .row2 {
+  display: contents;
+}
+.field--full {
+  grid-column: 1 / -1;
+}
+.form .send,
+.form .send-ok {
+  grid-column: 1 / -1;
+}
+@media (max-width: 760px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* tipografi info kontak di bawah judul Kontak */
+.contact-info-top dt {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #1f2937;
+  text-transform: capitalize;
+}
+.contact-info-top dd {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: -0.32px;
+  color: #0a0a0a;
+  text-transform: capitalize;
+}
+
+
+/* info kontak: label letter-spacing, nilai lowercase */
+.contact-info-top dt {
+  letter-spacing: -0.32px;
+  text-transform: capitalize;
+}
+.contact-info-top dd {
+  text-transform: lowercase;
+}
+
+
+/* jarak info kontak ke form lebih dekat */
+.contact-info-top {
+  margin-bottom: clamp(12px, 1.2vw, 18px);
+}
+
+
+/* chevron pada select Layanan & Perkiraan anggaran */
+.field select {
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b1220' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px 16px;
+}
+
+
+/* nilai Basis memakai capitalize */
+.contact-info-top dl > div:last-child dd {
+  text-transform: capitalize;
+}
+
+
+/* jarak info kontak ke form lebih renggang */
+.contact-info-top {
+  margin-bottom: clamp(36px, 4vw, 64px);
+}
+
+
+/* label field form kontak */
+.field > span {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.32px;
+  text-transform: none;
+  color: #1f2937;
+}
+
+
+/* jarak tombol kirim sama dengan gap antar field */
+.form .send {
+  margin-top: 0;
+}
+
+
+/* kartu Gateway di halaman /gateway */
+.gateway-card {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+
+/* judul halaman /gateway */
+.page-hero h1.gateway-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 64px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* judul semua halaman route dalam (1 template PageHero) */
+.page-hero h1 {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 64px;
+  font-weight: 450;
+  line-height: 56px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* judul halaman /gateway (final) */
+.page-hero h1.gateway-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 82px;
+  letter-spacing: -3.36px;
+  color: #0a0a0a;
+}
+
+
+/* jarak judul halaman ke lead lebih dekat */
+.page-hero .ph-head {
+  margin-bottom: 8px;
+}
+
+
+/* ---------- teks Nutaraline di footer: gaya wordmark hero, rata kiri ---------- */
+.foot-mark {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: clamp(64px, 15vw, 212px);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #fff;
+  -webkit-text-stroke: 2.4px rgba(10, 10, 10, 0.68);
+  paint-order: stroke fill;
+}
+
+
+/* teks copyright footer */
+.foot-bar {
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.15px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+
+
+/* latar hero halaman route dalam */
+.page-hero {
+  background: #fdfcff;
+}
+
+
+/* section setelah hero halaman dalam tanpa tint biru */
+.page-hero + .sect {
+  background: #fdfcff;
+}
+
+
+/* ---------- hero halaman route dalam: mobile proporsional ---------- */
+@media (max-width: 760px) {
+  .page-hero {
+    padding: 96px var(--pad-x) 0;
+  }
+  .page-hero h1 {
+    font-size: clamp(34px, 10vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
+  }
+  .page-hero h1.gateway-title {
+    font-size: clamp(36px, 10vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+  }
+  .page-hero .ph-head {
+    margin-bottom: 10px;
+  }
+  .page-lead {
+    margin-bottom: clamp(24px, 6vw, 36px);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+
+/* judul halaman route dalam (final) */
+.page-hero h1,
+.page-hero h1.gateway-title {
+  font-family: GeistSans, "GeistSans Fallback";
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 82px;
+  letter-spacing: -3.36px;
+  text-transform: none;
+  color: #0a0a0a;
+}
+@media (max-width: 760px) {
+  .page-hero h1,
+  .page-hero h1.gateway-title {
+    font-size: clamp(36px, 10vw, 80px);
+    line-height: 1.06;
+    letter-spacing: -0.055em;
+  }
+}
+
+
+/* tautan navbar rata kiri, menempel setelah logo */
+.bar {
+  justify-content: flex-start;
+}
+.bar nav {
+  margin-left: clamp(24px, 3vw, 48px);
+  margin-right: auto;
+}
+
+
+/* halaman login gateway */
+.login-card {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: clamp(22px, 2.6vw, 36px);
+  background: #fdfdfd;
+  border: 1px solid var(--line);
+}
+.login-form {
+  grid-template-columns: 1fr;
+}
+
+
+/* kartu login Gateway lebih lebar */
+.login-card {
+  max-width: 640px;
+}
+
+
+/* form login Gateway tanpa card */
+.login-card {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+
+/* tanda wajib pada label field */
+.field .req {
+  font-style: normal;
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+
+/* input API Key: wrapper relatif + ikon mata + tombol bersihkan */
+.login-input-wrap {
+  position: relative;
+}
+.login-input-wrap input {
+  padding-right: 48px;
+}
+.eye-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #52525b;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.eye-toggle:hover {
+  background: var(--bg-3);
+  color: #0a0a0a;
+}
+.eye-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+.login-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+.clear-btn {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #52525b;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.clear-btn:hover {
+  color: #0a0a0a;
+}
+.clear-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  text-decoration: none;
+}
+
+
+/* tombol Bersihkan berbentuk button */
+.clear-btn {
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  border-radius: 0;
+  padding: 10px 18px;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0a0a0a;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.clear-btn:hover:not(:disabled) {
+  background: var(--bg-2);
+  border-color: #0a0a0a;
+}
+.clear-btn:disabled {
+  opacity: 0.45;
+  background: #fff;
+  border-color: var(--line);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+
+/* ikon mata + tombol bersihkan sejajar di kanan input */
+.login-field {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.login-field .field {
+  flex: 1;
+  min-width: 0;
+}
+.login-field .clear-btn {
+  flex: none;
+  height: 48px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+.login-actions {
+  display: none;
+}
+
+
+/* tombol Bersihkan di samping tombol Masuk */
+.login-submit-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+.login-submit-row .send {
+  margin-top: 0;
+  grid-column: auto;
+}
+.login-submit-row .clear-btn {
+  height: auto;
+  padding: 15px 20px;
+  white-space: nowrap;
+}
+.login-field {
+  display: block;
+}
+
+

@@ -1,46 +1,109 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import TurnstileWidget from "@/components/turnstile";
+import { API_KEY_MAX, isValidLoginKey } from "@/lib/validation";
 
-/** Form login Gateway: input API Key dengan toggle visibilitas + tombol bersihkan. */
+type Config = { turnstile: { enabled: boolean; site_key: string } };
+
+/** Form login Gateway: API key diverifikasi ke server + Turnstile, sesi disimpan httpOnly. */
 export default function GatewayLoginForm() {
   const router = useRouter();
   const [value, setValue] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
+  const [config, setConfig] = useState<Config | null>(null);
+  const [configError, setConfigError] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaError, setCaptchaError] = useState(false);
+  const [resetSignal, setResetSignal] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const startedRef = useRef(false);
 
-  const validate = (v: string): string | null => {
-    if (!v.trim()) return "API Key Tidak Valid!";
-    if (!v.startsWith("sk-")) return "API Key Tidak Valid!";
-    if (v.length > 255) return "API Key Tidak Valid!";
-    return null;
-  };
+  const validate = (v: string): string | null =>
+    isValidLoginKey(v) ? null : "API Key Tidak Valid!";
+
+  useEffect(() => {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    let alive = true;
+    // Sudah punya sesi? Langsung ke dashboard.
+    fetch("/api/gateway/session", { cache: "no-store" })
+      .then((r) => {
+        if (alive && r.ok) router.replace("/gateway/dashboard");
+      })
+      .catch(() => {});
+    fetch("/api/gateway/config", { cache: "no-store" })
+      .then(async (r) => {
+        if (!r.ok) throw new Error("config");
+        const data = (await r.json()) as Config;
+        if (alive) setConfig(data);
+      })
+      .catch(() => {
+        if (alive) setConfigError(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [router]);
 
   const clear = () => {
     setValue("");
     setError(null);
     setTouched(false);
+    setCaptchaToken("");
+    setResetSignal((n) => n + 1);
     inputRef.current?.focus();
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     setTouched(true);
     const nextError = validate(value);
-    setError(nextError);
     if (nextError) {
+      setError(nextError);
       inputRef.current?.focus();
       return;
     }
-    try {
-      sessionStorage.setItem("nutaraline_api_key", value.trim());
-    } catch {
-      /* ignore */
+    if (config?.turnstile.enabled && !captchaToken) {
+      setError("Selesaikan verifikasi Cloudflare terlebih dahulu.");
+      return;
     }
-    router.push("/gateway/dashboard");
+    if (configError) {
+      setError("Layanan verifikasi tidak tersedia. Muat ulang halaman lalu coba lagi.");
+      return;
+    }
+    setError(null);
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/gateway/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key: value.trim(),
+          turnstile_token: captchaToken,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { message?: string };
+      if (!res.ok) {
+        setError(data.message ?? "API Key Tidak Valid!");
+        setCaptchaToken("");
+        setResetSignal((n) => n + 1);
+        return;
+      }
+      router.push("/gateway/dashboard");
+      router.refresh();
+    } catch {
+      setError("Koneksi gagal. Periksa jaringan lalu coba lagi.");
+      setCaptchaToken("");
+      setResetSignal((n) => n + 1);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -64,9 +127,10 @@ export default function GatewayLoginForm() {
             autoComplete="off"
             placeholder="Masukkan API Key Anda"
             value={value}
-            maxLength={255}
+            maxLength={API_KEY_MAX}
             minLength={3}
             pattern="sk-.*"
+            disabled={submitting}
             aria-invalid={error ? "true" : undefined}
             aria-describedby={error ? "api-key-error" : undefined}
             onBlur={() => {
@@ -121,6 +185,31 @@ export default function GatewayLoginForm() {
           </button>
         </div>
       </label>
+
+      {config?.turnstile.enabled && config.turnstile.site_key && (
+        <div className="login-captcha">
+          <TurnstileWidget
+            siteKey={config.turnstile.site_key}
+            onToken={(token) => {
+              setCaptchaToken(token);
+              if (token) setCaptchaError(false);
+            }}
+            onError={() => setCaptchaError(true)}
+            resetSignal={resetSignal}
+          />
+          {captchaError && (
+            <p className="login-error" role="alert">
+              Verifikasi Cloudflare gagal dimuat. Periksa koneksi atau matikan
+              pemblokir iklan, lalu muat ulang halaman.
+            </p>
+          )}
+        </div>
+      )}
+      {configError && (
+        <p className="login-error" role="alert">
+          Layanan verifikasi tidak tersedia. Muat ulang halaman lalu coba lagi.
+        </p>
+      )}
       {error && (
         <p className="login-error" id="api-key-error" role="alert">
           {error}
@@ -128,14 +217,15 @@ export default function GatewayLoginForm() {
       )}
 
       <div className="login-submit-row">
-        <button className="send" type="submit">
-          Masuk <span aria-hidden="true">→</span>
+        <button className="send" type="submit" disabled={submitting || !config}>
+          {submitting ? "Memeriksa…" : "Masuk"}{" "}
+          <span aria-hidden="true">→</span>
         </button>
         <button
           type="button"
           className="clear-btn"
           onClick={clear}
-          disabled={value.length === 0}
+          disabled={value.length === 0 || submitting}
         >
           Bersihkan
         </button>

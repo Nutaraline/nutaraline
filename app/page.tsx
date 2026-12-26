@@ -1,5 +1,4 @@
 import JsonLd from "@/components/json-ld";
-import { ScrollProgress } from "@/components/motion";
 import NextHero from "@/components/next-hero";
 import { StickyBar, WhatsAppFab } from "@/components/chrome";
 import {
@@ -15,7 +14,6 @@ import {
 export default function Home() {
   return (
     <>
-      <ScrollProgress />
       <StickyBar />
       <main id="main-content">
         <NextHero />

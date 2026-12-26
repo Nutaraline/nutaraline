@@ -3,6 +3,7 @@ import PageHero from "@/components/page-hero";
 import JsonLd from "@/components/json-ld";
 import { StickyBar, WhatsAppFab } from "@/components/chrome";
 import { FooterBlock } from "@/components/blocks";
+import ArtikelBrowser from "@/components/artikel-browser";
 import { pageMetadata } from "@/lib/seo";
 
 const seo = {
@@ -25,6 +26,11 @@ export default function Page() {
           lead="Catatan praktis soal biaya, risiko, dan keputusan teknologi — ditulis dari proyek yang kami kerjakan."
           crumbLabel="Artikel"
         />
+        <section className="sect art-sect" aria-label="Daftar artikel">
+          <div className="wrap">
+            <ArtikelBrowser />
+          </div>
+        </section>
       </main>
       <FooterBlock />
       <WhatsAppFab />

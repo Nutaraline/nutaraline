@@ -3,6 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { SERVICES as SERVICE_LIST } from "@/lib/content";
 import { SITE } from "@/lib/site";
+import { CONTACT_LIMITS as LIMIT, EMAIL_RE, PHONE_RE } from "@/lib/validation";
 
 /** daftar layanan ikut satu sumber konten + opsi netral di akhir */
 const SERVICES = [...SERVICE_LIST.map((s) => s.title), "Belum tahu, butuh saran"];
@@ -16,11 +17,7 @@ const BUDGETS = [
   "Belum ditentukan",
 ];
 
-/** batas & pola validasi — satu tempat, dipakai untuk pesan dan atribut input */
-const LIMIT = { nama: 64, telepon: 14, pesan: 1000 };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
-/** 08 + 8..12 digit → total 10 sampai 14 karakter */
-const TELP_RE = /^08\d{8,12}$/;
+
 
 type Fields = {
   nama: string;
@@ -54,7 +51,7 @@ function validate(v: Fields): Errors {
 
   const telp = v.telepon.trim();
   if (!telp) e.telepon = "Nomor WhatsApp wajib diisi.";
-  else if (!TELP_RE.test(telp))
+  else if (!PHONE_RE.test(telp))
     e.telepon = `Diawali 08, hanya angka, ${LIMIT.telepon} karakter maksimal.`;
 
   const pesan = v.pesan.trim();
@@ -68,7 +65,10 @@ function validate(v: Fields): Errors {
 export default function ContactForm() {
   const [values, setValues] = useState<Fields>(EMPTY);
   const [touched, setTouched] = useState<Partial<Record<keyof Fields, boolean>>>({});
-  const [notice, setNotice] = useState<"" | "sent" | "long">("");
+  const [notice, setNotice] = useState<
+    "" | "sending" | "sent" | "long" | "fallback" | "error"
+  >("");
+  const [errorMsg, setErrorMsg] = useState("");
 
   const errors = useMemo(() => validate(values), [values]);
 
@@ -91,13 +91,8 @@ export default function ContactForm() {
 
   const showError = (key: keyof Fields) => (touched[key] ? errors[key] : undefined);
 
-  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setTouched({ nama: true, email: true, telepon: true, pesan: true });
-    if (Object.keys(errors).length > 0) return;
-
-    const get = (k: keyof Fields) => values[k].trim();
-    const subject = `Brief proyek — ${get("nama")} (${get("layanan")})`;
+  const openMailto = (get: (k: keyof Fields) => string) => {
+    const subject = `Brief proyek - ${get("nama")} (${get("layanan")})`;
     const body = [
       `Nama    : ${get("nama")}`,
       `Email   : ${get("email")}`,
@@ -118,7 +113,51 @@ export default function ContactForm() {
       return;
     }
     window.location.href = href;
-    setNotice("sent");
+    setNotice("fallback");
+  };
+
+  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setTouched({ nama: true, email: true, telepon: true, pesan: true });
+    if (Object.keys(errors).length > 0) return;
+
+    const get = (k: keyof Fields) => values[k].trim();
+    setNotice("sending");
+    setErrorMsg("");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nama: get("nama"),
+          email: get("email"),
+          telepon: get("telepon"),
+          layanan: get("layanan"),
+          anggaran: get("anggaran"),
+          pesan: get("pesan"),
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        delivered?: boolean;
+        reason?: string;
+        message?: string;
+      };
+      if (res.ok && data.delivered) {
+        setNotice("sent");
+        setValues(EMPTY);
+        setTouched({});
+        return;
+      }
+      if (res.ok && data.reason === "not_configured") {
+        openMailto(get);
+        return;
+      }
+      setErrorMsg(data.message ?? "Gagal mengirim pesan. Coba lagi atau kirim email langsung.");
+      setNotice("error");
+    } catch {
+      setErrorMsg("Koneksi gagal. Coba lagi atau kirim email langsung.");
+      setNotice("error");
+    }
   };
 
   const sisaPesan = LIMIT.pesan - values.pesan.length;
@@ -241,19 +280,27 @@ export default function ContactForm() {
         )}
       </label>
 
-      <button className="send" type="submit">
-        Konsultasi Sekarang <span aria-hidden="true">→</span>
+      <button className="send" type="submit" disabled={notice === "sending"}>
+        {notice === "sending" ? "Mengirim…" : "Konsultasi Sekarang"}{" "}
+        <span aria-hidden="true">→</span>
       </button>
-      <p className="send-ok" role="status">
-        {notice === "sent" && (
+      <p
+        className={`send-ok${notice === "error" ? " is-error" : ""}`}
+        role="status"
+        aria-live="polite"
+      >
+        {notice === "sent" && "Terima kasih. Brief Anda sudah terkirim dan tim kami akan menghubungi Anda."}
+        {notice === "fallback" && (
           <>
-            Klien email Anda sedang dibuka — tekan kirim di sana. Jika tidak
+            Klien email Anda sedang dibuka - tekan kirim di sana. Jika tidak
             terbuka, kirim langsung ke{" "}
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
           </>
         )}
         {notice === "long" &&
-          `Pesan terlalu panjang untuk dibuka lewat tautan email — persingkat atau kirim langsung ke ${SITE.email}.`}
+          `Pesan terlalu panjang untuk dibuka lewat tautan email - persingkat atau kirim langsung ke ${SITE.email}.`}
+        {notice === "error" &&
+          `${errorMsg} Kirim langsung ke ${SITE.email}.`}
       </p>
     </form>
   );

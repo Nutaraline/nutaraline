@@ -49,6 +49,60 @@ export const MISI: string[] = [
   "Menjaga hasil tetap terukur: setiap proyek punya angka sebelum dan sesudah.",
 ];
 
+export type Tujuan = { title: string; desc: string; icon: string };
+
+export const TUJUAN: Tujuan[] = [
+  {
+    title: "Penjualan naik",
+    desc: "Menutup celah transaksi yang hilang dan mempercepat respons sehingga lebih banyak peluang berubah menjadi penjualan.",
+    icon: "M4 19V5m0 14h16M8 15l3-4 3 3 4-6",
+  },
+  {
+    title: "Biaya operasional turun",
+    desc: "Mengganti pekerjaan manual berulang dengan alur otomatis yang mengurangi jam kerja, lembur, dan kesalahan.",
+    icon: "M3 7V5h16v3M3 8h18v12H3V8Zm18 4h-6v4h6",
+  },
+  {
+    title: "Layanan lebih cepat",
+    desc: "Memangkas antrean dan waktu tunggu pelanggan atau warga dengan proses yang bisa dilacak dari awal sampai selesai.",
+    icon: "m13 2-9 12h7l-1 8L21 9h-8V2Z",
+  },
+  {
+    title: "Keputusan berbasis data",
+    desc: "Menyediakan laporan yang benar dan tepat waktu agar keputusan diambil dari angka, bukan perkiraan.",
+    icon: "M4 6h16M4 12h16M4 18h10",
+  },
+  {
+    title: "Sistem yang dipakai",
+    desc: "Menyerahkan sistem yang langsung dipakai di hari pertama dan tetap terawat setelah proyek selesai.",
+    icon: "M20 6 9 17l-5-5",
+  },
+  {
+    title: "Kemandirian tim",
+    desc: "Menyerahkan kode, dokumentasi, dan pelatihan penuh sehingga tim internal mampu mengelola sistemnya sendiri.",
+    icon: "M12 3 5 6v6c0 4.4 3 7.3 7 9 4-1.7 7-4.6 7-9V6l-7-3Z",
+  },
+];
+
+export const PRINSIP = [
+  {
+    title: "Hasil terukur",
+    desc: "Setiap proyek punya angka sebelum dan sesudah. Keberhasilan diukur dari dampak bisnis, bukan dari jumlah fitur.",
+  },
+  {
+    title: "Sederhana dan terawat",
+    desc: "Kami memilih solusi yang paling sederhana yang menyelesaikan masalah, mudah dirawat, dan tidak mengunci tim Anda.",
+  },
+  {
+    title: "Transparan sejak awal",
+    desc: "Asumsi, risiko, rentang waktu, dan biaya disampaikan terbuka. Tidak ada kejutan di tengah jalan.",
+  },
+  {
+    title: "Mitra jangka panjang",
+    desc: "Kami ingin sistem tetap berguna setelah serah terima. Pendampingan diberikan sesuai kebutuhan, bukan untuk menambah tagihan.",
+  },
+];
+
 export const SERVICES: Service[] = [
   {
     n: "01",
@@ -133,9 +187,14 @@ export const POSTS: Post[] = [
     excerpt:
       "Estimasi yang dibuat sebelum proses bisnis dipetakan hanyalah tebakan. Yang menanggung selisihnya selalu dua pihak: klien dan tim yang mengerjakan.",
     body: [
-      "Estimasi proyek software hampir selalu disusun dari daftar fitur, padahal pekerjaan sebenarnya ada di alur kerja yang belum dipetakan: siapa menyetujui apa, data dari mana masuk, dan apa yang terjadi kalau internet putus.",
-      "Selisih terbesar biasanya datang dari hal yang dianggap sepele — integrasi ke sistem lama, perubahan permission, dan uji coba di lapangan. Semua itu jarang disebut di penawaran awal karena belum ada yang mencatatnya.",
-      "Cara paling jujur menekan selisih: petakan proses lebih dulu, pecah pekerjaan menjadi tahap kecil yang bisa didemokan tiap dua minggu, dan sepakati sejak awal siapa yang menanggung bila lingkup berubah.",
+      "Estimasi proyek software hampir selalu disusun dari daftar fitur, padahal pekerjaan sebenarnya ada di alur kerja yang belum dipetakan: siapa menyetujui apa, data dari mana masuk, bagaimana ketika internet putus, dan apa yang harus terjadi saat ada kesalahan input. Daftar fitur mudah dihitung, tetapi proses bisnis di baliknya yang menentukan berapa lama pekerjaan benar-benar selesai.",
+      "Selisih terbesar biasanya datang dari hal yang dianggap sepele: integrasi ke sistem lama, aturan hak akses yang berbeda tiap divisi, data lama yang kotor, dan uji coba di lapangan. Semua itu jarang disebut di penawaran awal karena belum ada yang mencatatnya. Ketika muncul di tengah proyek, perubahan terasa mendadak padahal sebenarnya akibat dari pemetaan yang terlalu cepat.",
+      "Masalah berikutnya adalah kebiasaan memberikan satu angka pasti untuk pekerjaan yang belum dipahami. Estimasi yang baik bukan janji tunggal, melainkan rentang yang disertai asumsi: berapa jumlah pengguna, seberapa banyak integrasi, siapa yang menyediakan data uji, dan kapan keputusan bisnis dibutuhkan. Rentang yang jujur lebih berguna daripada angka bulat yang membuat semua pihak lengah.",
+      "Perubahan lingkup adalah hal normal dalam proyek yang sehat. Yang membuatnya mahal bukan perubahannya, melainkan tidak adanya kesepakatan sejak awal tentang bagaimana perubahan dicatat, diperkirakan dampaknya, dan siapa yang menyetujuinya. Tanpa mekanisme itu, tim mengerjakan tambahan tanpa waktu, sementara klien merasa semua sudah termasuk dalam harga awal.",
+      "Cara paling praktis menekan risiko adalah memecah pekerjaan menjadi tahap kecil yang bisa didemokan setiap dua minggu. Setiap tahap memiliki tujuan yang jelas, kriteria selesai yang bisa diuji, dan keputusan yang harus diambil sebelum lanjut. Dengan begitu, kesalahan pemahaman ketahuan lebih awal saat biaya perbaikannya masih kecil.",
+      "Di sisi kontrak, tuliskan asumsi dan hal di luar lingkup secara eksplisit. Sebutkan siapa yang menyediakan akses sistem lama, format data, jadwal feedback, dan mekanisme penerimaan hasil. Kejelasan ini melindungi kedua pihak: tim tahu batas pekerjaannya, dan pemilik bisnis tahu apa yang didapat serta kapan.",
+      "Perlu juga disepakati siapa yang menanggung risiko teknis yang berada di luar kendali tim, misalnya keterbatasan API pihak ketiga atau perubahan kebijakan penyedia. Solusinya bukan menghindari risiko, melainkan mencatatnya, menyiapkan rencana cadangan, dan menyepakati cara pengujian bila kondisi tersebut terjadi.",
+      "Pada akhirnya, estimasi yang profesional memberi tiga hal: rentang waktu dan biaya yang masuk akal, daftar asumsi yang terbuka, serta kesepakatan cara menangani perubahan. Bisnis dapat mengambil keputusan dengan tenang, dan tim dapat bekerja dengan target yang realistis tanpa harus menutupi selisih di kemudian hari.",
     ],
   },
   {
@@ -147,9 +206,14 @@ export const POSTS: Post[] = [
     excerpt:
       "Perbandingan biaya tidak berhenti di harga langganan bulanan. Hitung juga biaya kerja manual, integrasi, dan biaya keluar dari platform.",
     body: [
-      "Aplikasi langganan menang di bulan pertama: langsung pakai, tanpa biaya pengembangan. Namun biayanya terus berjalan per pengguna atau per transaksi, dan alur kerjanya mengikuti apa yang tersedia, bukan sebaliknya.",
-      "Sistem custom mahal di awal, tetapi setelah berjalan biaya bulanannya cenderung tetap. Selama tiga tahun, keputusan sebenarnya tergantung pada seberapa unik proses bisnis Anda dan seberapa banyak pengguna yang akan memakainya.",
-      "Jujur soal angkanya: tulis biaya langganan setahun, biaya kerja manual yang masih tersisa, dan biaya integrasi. Bandingkan dengan estimasi pengembangan dan perawatan. Angka yang sama akan memberi jawaban yang jelas.",
+      "Aplikasi langganan selalu menang di bulan pertama: langsung bisa dipakai, tanpa biaya pengembangan awal, dan fiturnya sudah teruji untuk banyak pelanggan. Namun keputusan yang hanya melihat harga bulanan mudah melewatkan biaya yang tumbuh perlahan seiring jumlah pengguna, transaksi, dan kebutuhan integrasi.",
+      "Biaya total kepemilikan mencakup lebih dari sekadar tagihan langganan. Ada biaya per pengguna tambahan, paket fitur yang harus dinaikkan, integrasi ke sistem lain, migrasi data saat keluar, hingga waktu tim yang habis untuk menyesuaikan proses kerja dengan alur aplikasi. Semakin unik proses bisnis, semakin banyak pekerjaan manual yang tetap tersisa di pinggir aplikasi.",
+      "Sistem custom mahal di awal, tetapi biaya bulanannya cenderung lebih terprediksi karena tidak terikat jumlah transaksi atau pengguna. Investasi utamanya ada pada pembangunan, lalu pemeliharaan berkala: pembaruan keamanan, penyesuaian aturan bisnis, dan perbaikan yang muncul setelah dipakai. Kuncinya adalah memelihara sistem sebagai aset, bukan membiarkannya menua tanpa perawatan.",
+      "Aplikasi langganan paling tepat ketika proses bisnis mengikuti praktik umum, tim masih kecil, kecepatan peluncuran lebih penting, dan tidak ada kebutuhan integrasi yang rumit. Untuk kasir sederhana, administrasi rapat, atau pengelolaan tugas harian, memakai layanan yang sudah matang jauh lebih hemat waktu dan tenaga daripada membangun dari nol.",
+      "Sistem custom lebih masuk akal ketika proses bisnis menjadi pembeda utama, misalnya aturan harga yang rumit, persetujuan berjenjang, integrasi banyak cabang, atau pelaporan yang harus mengikuti format internal. Dalam kondisi ini, memaksa proses masuk ke aplikasi langganan justru menimbulkan pekerjaan ganda dan risiko salah data.",
+      "Pendekatan hybrid sering menjadi kompromi terbaik: gunakan aplikasi langganan untuk fungsi umum seperti email, akuntansi, atau manajemen tugas, lalu bangun modul custom hanya untuk inti bisnis yang benar-benar unik. Dengan batas integrasi yang jelas, biaya awal tetap terkendali dan nilai pembeda tetap terjaga.",
+      "Untuk membandingkan secara adil, hitung biaya selama tiga tahun ke depan. Masukkan biaya berlangganan lengkap dengan kenaikan pengguna, biaya integrasi dan migrasi, biaya pekerjaan manual yang masih berjalan, biaya pelatihan, serta risiko kehilangan data saat keluar dari platform. Tambahkan biaya pengembangan, operasional, dan pemeliharaan untuk opsi custom.",
+      "Jawaban akhirnya bukan soal mana yang lebih modern, melainkan mana yang paling sesuai dengan cara bisnis bekerja. Tulis asumsi, bandingkan angka, dan ingat bahwa sistem yang baik adalah sistem yang dipakai setiap hari, bukan sekadar fiturnya paling banyak di daftar.",
     ],
   },
   {
@@ -161,9 +225,15 @@ export const POSTS: Post[] = [
     excerpt:
       "Akses terlalu lebar, berkas berisi data pelanggan di folder bersama, dan ekspor Excel yang berpindah lewat chat — itulah kebocoran yang paling sering terjadi.",
     body: [
-      "Insiden data yang mahal jarang dimulai dari serangan canggih. Lebih sering karena seorang staf mengekspor data pelanggan ke spreadsheet lalu mengirimkannya ke grup chat agar cepat selesai.",
-      "Akses yang diberikan sekali dan tidak pernah dicabut juga masalah: mantan karyawan masih bisa membuka dashboard, vendor masih punya akun admin, dan kata sandi yang sama dipakai di banyak tempat.",
-      "Mitigasi yang paling murah dilakukan lebih dulu: batasi akses per peran, catat siapa membuka data apa, dan pastikan data bisa dihapus saat tidak lagi diperlukan. Audit keamanan bukan langkah terakhir, melainkan cara memeriksa kebiasaan ini secara berkala.",
+      "Insiden data yang mahal jarang dimulai dari serangan canggih. Lebih sering karena seorang staf mengekspor data pelanggan ke spreadsheet lalu mengirimkannya ke grup chat agar pekerjaan cepat selesai. Berkas itu berpindah tangan, tersimpan di perangkat pribadi, dan tidak ada yang tahu lagi siapa saja yang sudah membukanya. Celah seperti ini tidak butuh malware, tetapi dampaknya bisa jauh lebih luas karena data yang bocor adalah data yang sah dan masih relevan.",
+      "Pola kedua adalah akses yang diberikan sekali lalu tidak pernah dicabut. Mantan karyawan masih bisa membuka dashboard setelah kontrak berakhir, vendor masih memegang akun admin setelah proyek selesai, dan kata sandi yang sama dipakai ulang di beberapa layanan. Dalam kondisi seperti ini, tidak ada yang benar-benar salah memasukkan data, tetapi kontrol aksesnya sudah tidak mencerminkan siapa yang seharusnya masih berwenang. Risiko ini makin besar ketika hak akses diberikan per orang, bukan per peran, sehingga setiap perubahan jabatan menuntut pembersihan manual yang mudah terlewat.",
+      "Masalah ketiga sering menempel erat pada proses kerja: data dikumpulkan tanpa batas waktu. Formulir pendaftaran menyimpan nomor KTP, bukti transfer, dan dokumen pendukung selamanya karena tidak ada jadwal hapus. Padahal sebagian besar data hanya dibutuhkan selama proses selesai atau selama kewajiban hukum berlaku. Semakin lama data menumpuk di banyak salinan, semakin sulit mengetahui di mana data tersimpan, siapa yang boleh melihatnya, dan apa yang harus dilakukan ketika terjadi insiden.",
+      "Mitigasi yang paling murah selalu dikerjakan lebih dulu. Pertama, terapkan prinsip hak akses minimum: setiap orang hanya mendapat akses sesuai perannya, bukan akses admin untuk semua sistem. Pisahkan hak baca, ubah, ekspor, dan hapus. Satu orang sebaiknya memang bisa mengelola data operasional, tetapi tidak otomatis bisa mengekspor seluruh basis pelanggan. Untuk vendor dan karyawan yang baru keluar, tetapkan langkah pencabutan akses yang punya daftar periksa dan batas waktu yang jelas.",
+      "Kedua, batasi ekspor dan pemindahan data. Sebelum data pelanggan keluar dari sistem, tentukan apakah ekspor Anda memang diperlukan, formatnya apa, dan siapa yang bertanggung jawab menghapus berkas sementara. Hindari mengirim data mentah lewat grup chat atau surel pribadi. Jika kolaborasi pihak ketiga diperlukan, gunakan folder terbatas dengan masa akses yang bisa dicabut dan catat siapa yang mengunduh berkas.",
+      "Ketiga, pasang pencatatan akses yang cukup untuk menjawab pertanyaan: siapa membuka data apa, kapan, dan untuk keperluan apa. Logs tidak perlu rumit di awal. Minimal catat login, pembukaan modul sensitif, ekspor data, perubahan izin, dan penghapusan. Log sebaiknya tidak bisa diubah oleh pengguna yang dicatat. Dengan pencatatan seperti itu, ketika ada kejadian aneh, investigasi tidak berubah menjadi ingatan siapa yang berbuat apa.",
+      "Keempat, tetapkan siklus hidup data. Kelompokkan data berdasarkan kebutuhan: data operasional aktif, data arsip, dan data yang harus dihapus setelah tenggat. Buat jadwal penghapusan atau anonimisasi otomatis untuk data yang tidak lagi diperlukan. Pastikan pencadangan juga mengikuti aturan yang sama agar data yang sudah dihapus tidak tertinggal di cadangan lama tanpa ada yang tahu.",
+      "Terakhir, jadikan audit keamanan sebagai pemeriksaan berkala, bukan langkah terakhir sebelum kejadian. Cukup mulai dengan tinjauan peran dan akses tiap tiga bulan, uji apakah akun lama masih aktif, periksa izin berlebih, dan ikuti daftar periksa sederhana dalam peluncuran fitur baru. Bila wajib memenuhi aturan perlindungan data pribadi seperti UU PDP, kebiasaan ini adalah dasar yang jauh lebih kuat daripada dokumen kebijakan yang tidak pernah dijalankan.",
+      "Kebocoran yang mahal hampir selalu teringkas dalam tiga pertanyaan: siapa yang masih punya akses, di mana salinan data disimpan, dan kapan data itu terakhir dibersihkan. Jika ketiganya bisa dijawab dengan yakin, risiko terbesar sudah turun drastis. Audit kemudian menjadi alat untuk memastikan jawaban itu tetap benar seiring pertumbuhan organisasi, karyawan baru, dan sistem yang terus bertambah.",
     ],
   },
   {
@@ -175,9 +245,14 @@ export const POSTS: Post[] = [
     excerpt:
       "Setiap tambalan menyelesaikan masalah hari ini, tetapi menambah satu ketergantungan yang harus dijaga selamanya. Biayanya muncul sebagai lembur, waktu henti, dan fitur yang tak jadi.",
     body: [
-      "Sistem yang terus ditambal terlihat berjalan, tetapi setiap perubahan kecil berisiko memecahkan sesuatu yang lain. Tim menghabiskan waktunya untuk memastikan tambalan lama tidak tumbang, bukan untuk mengerjakan kebutuhan baru.",
-      "Biaya tersembunyinya tidak muncul di invoice: lembur saat sistem lambat, waktu henti ketika satu modul gagal, dan peluang fitur yang tertunda berbulan-bulan.",
-      "Jalan keluar yang realistis bukan selalu menulis ulang semuanya. Mulai dari memetakan bagian yang paling sering rusak, memisahkannya dengan batas yang jelas, dan menambahkan uji otomatis agar perbaikan berikutnya tidak merusak yang lama.",
+      "Sistem yang terus ditambal terlihat berjalan, tetapi di dalamnya menumpuk ketergantungan yang saling mengikat. Setiap perubahan kecil berisiko memecahkan bagian lain, sehingga tim lebih sibuk memastikan tambalan lama tidak tumbang daripada mengerjakan kebutuhan baru. Dalam kondisi itu, sistem seakan hidup, tetapi sebenarnya sedang menggerus waktu dan tenaga organisasi.",
+      "Gejalanya biasanya mudah dikenali. Perubahan pada satu formulir tiba-tiba membuat laporan bulanan salah, perbaikan di modul pembayaran membuat antrean pengiriman berhenti, atau tim menunda pembaruan keamanan karena takut merusak alur yang sudah berjalan. Semakin banyak jeda, tolok ukur yang ditambal, dan kode yang hanya dipahami satu orang, semakin mahal biaya perbaikannya.",
+      "Biaya tersembunyinya tidak muncul di tagihan vendor. Ia hadir sebagai lembur, waktu henti ketika satu modul gagal, peluang fitur yang tertunda berbulan-bulan, dan karyawan berpengalaman yang habis energi menangani keluhan yang sama berulang kali. Dalam jangka panjang, biaya ini sering lebih besar daripada membangun ulang bagian yang bermasalah dengan benar.",
+      "Akarnya biasanya keputusan cepat yang diambil demi mengejar tenggat: fitur ditambahkan tanpa dokumentasi, perubahan kecil dilakukan langsung di server produksi, dan pengujian hanya mengandalkan ingatan. Setiap keputusan masuk akal untuk hari itu, tetapi utang teknisnya dibayar kemudian dengan bunga berupa risiko dan ketergantungan.",
+      "Namun tidak semua tambalan buruk. Untuk kebutuhan mendesak yang jelas batas waktunya, perbaikan cepat masih tepat selama dicatat, diberi tenggat untuk dirapikan, dan tidak menjadi pola permanen. Yang berbahaya adalah ketika tambalan berulang menjadi satu-satunya cara kerja, tanpa perencanaan perbaikan dan tanpa kesempatan mengembalikan sistem ke kondisi yang bisa dirawat.",
+      "Jalan keluar yang realistis bukan selalu menulis ulang seluruh sistem. Mulailah dengan memetakan bagian yang paling sering rusak dan paling banyak memakan waktu tim. Pisahkan bagian itu dengan batas yang jelas, buat data dan antarmuka yang konsisten, lalu tambahkan uji otomatis untuk alur utama agar perbaikan berikutnya tidak merusak fungsi yang sudah berjalan.",
+      "Selanjutnya, dokumentasikan keputusan penting dan cara menjalankan sistem. Pengetahuan yang tersimpan di kepala satu orang adalah risiko operasional. Dokumentasi ringkas tentang arsitektur, alur data, dan langkah pemulihan akan memangkas waktu tanggap ketika terjadi gangguan, sekaligus memudahkan orang baru ikut merawat sistem.",
+      "Perawatan terencana selalu lebih murah daripada reaksi darurat. Sisihkan waktu rutin untuk membersihkan kode, memperbarui dependensi, dan menguji pencadangan. Dengan begitu, sistem tetap bisa mengikuti perubahan bisnis tanpa menumpuk tambalan baru yang suatu hari harus dibongkar sekaligus.",
     ],
   },
 ];

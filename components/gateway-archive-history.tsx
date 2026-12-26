@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ArchivedModel, CatalogModel } from "@/lib/gateway";
+import type { ArchivedModel, CatalogModel } from "@/lib/gateway/types";
 import ModelLogo from "@/components/model-logo";
 
 const fmt = (n: number) => n.toLocaleString("id-ID");

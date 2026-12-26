@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE, abs } from "@/lib/site";
 
-type PageSeo = { path: string; title: string; description: string };
+type PageSeo = { path: string; title: string; description: string; noindex?: boolean };
 
 /**
  * Metadata lengkap untuk route dalam. Object openGraph/twitter di Next
@@ -9,7 +9,7 @@ type PageSeo = { path: string; title: string; description: string };
  * (image, siteName, locale, twitter card) harus ditulis ulang di sini.
  * `title` ditulis tanpa sufiks "| Nutaraline" — template layout yang menambahkannya.
  */
-export function pageMetadata({ path, title, description }: PageSeo): Metadata {
+export function pageMetadata({ path, title, description, noindex = false }: PageSeo): Metadata {
   const url = abs(path);
   const ogImage = {
     url: "/og.jpg",
@@ -21,6 +21,9 @@ export function pageMetadata({ path, title, description }: PageSeo): Metadata {
     title,
     description,
     alternates: { canonical: url },
+    ...(noindex
+      ? { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }
+      : {}),
     openGraph: {
       type: "website",
       locale: SITE.locale,

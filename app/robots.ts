@@ -41,12 +41,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/gateway/dashboard"],
       },
       ...aiCrawlers.map((ua) => ({
         userAgent: ua,
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/gateway/dashboard"],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

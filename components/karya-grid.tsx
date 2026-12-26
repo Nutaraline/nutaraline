@@ -14,13 +14,12 @@ export default function KaryaGrid() {
 
   return (
     <div className="karya-list">
-      <div className="karya-filter" role="tablist" aria-label="Filter kategori karya">
+      <div className="karya-filter" role="group" aria-label="Filter kategori karya">
         {kinds.map((k) => (
           <button
             key={k}
             type="button"
-            role="tab"
-            aria-selected={active === k}
+            aria-pressed={active === k}
             className={`karya-chip${active === k ? " is-active" : ""}`}
             onClick={() => setActive(k)}
           >

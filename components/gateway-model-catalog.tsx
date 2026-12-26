@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CatalogModel } from "@/lib/gateway";
+import type { CatalogModel } from "@/lib/gateway/types";
 import ModelLogo from "@/components/model-logo";
 
 const TABS = [
@@ -247,25 +247,25 @@ export default function GatewayModelCatalog({
         <table className="gw-mc-table">
           <thead>
             <tr>
-              <th>
+              <th scope="col">
                 <span className="gw-mc-th">
                   <MiniIcon kind="tokens" />
                   Model
                 </span>
               </th>
-              <th className="num">
+              <th scope="col" className="num">
                 <span className="gw-mc-th">
                   <MiniIcon kind="in" />
                   Input / juta token
                 </span>
               </th>
-              <th className="num">
+              <th scope="col" className="num">
                 <span className="gw-mc-th">
                   <MiniIcon kind="out" />
                   Output / juta token
                 </span>
               </th>
-              <th className="num">
+              <th scope="col" className="num">
                 <span className="gw-mc-th">
                   <MiniIcon kind="clock" />
                   Pemakaian / 24 jam

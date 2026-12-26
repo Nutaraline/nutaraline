@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -104,10 +105,25 @@ const TABS = [
 /** Tab menu Gateway berbasis route (link), active mengikuti pathname. */
 export default function GatewayTabs() {
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement | null>(null);
+  const activeRef = useRef<HTMLAnchorElement | null>(null);
+
+  // Tab aktif (mis. Dokumentasi API di urutan ke-5) digulir ke tengah agar terlihat di mobile.
+  useEffect(() => {
+    const nav = navRef.current;
+    const el = activeRef.current;
+    if (!nav || !el) return;
+    const t = setTimeout(() => {
+      const target =
+        el.offsetLeft - nav.clientWidth / 2 + el.clientWidth / 2;
+      nav.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+    }, 60);
+    return () => clearTimeout(t);
+  }, [pathname]);
 
   return (
     <div className="gw-tabs">
-      <nav className="gw-tabs-inner" aria-label="Menu gateway">
+      <nav className="gw-tabs-inner" aria-label="Menu gateway" ref={navRef}>
         {TABS.map((t) => {
           const active =
             pathname === t.href ||
@@ -116,6 +132,7 @@ export default function GatewayTabs() {
             <Link
               key={t.href}
               href={t.href}
+              ref={active ? activeRef : undefined}
               aria-current={active ? "page" : undefined}
               className={`gw-tab${active ? " is-active" : ""}`}
             >

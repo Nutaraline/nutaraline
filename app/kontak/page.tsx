@@ -10,7 +10,7 @@ const seo = {
   path: "/kontak",
   title: "Kontak",
   description:
-    "Hubungi Nutaraline: cs@nutaraline.com atau WhatsApp +62 857 7733 5643. Basis di Yogyakarta, Indonesia.",
+    "Hubungi Nutaraline: cs@nutaraline.co.id atau WhatsApp +62 857 7733 5643. Basis di Yogyakarta, Indonesia.",
 };
 
 export const metadata: Metadata = pageMetadata(seo);
