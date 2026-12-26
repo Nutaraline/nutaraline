@@ -289,7 +289,7 @@ export default function GatewayAccountDashboard() {
           </button>
           <button
             type="button"
-            className="gw-acc-print"
+            className="gw-acc-print gw-acc-logout"
             onClick={() => {
               try {
                 sessionStorage.removeItem("nutaraline_api_key");

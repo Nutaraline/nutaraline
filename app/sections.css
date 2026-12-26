@@ -11895,3 +11895,28 @@ html {
   font-weight: 600;
   line-height: 20px;
 }
+
+
+/* tombol Keluar: warna merah */
+.gw-acc-logout {
+  color: #b42318;
+  border-color: #f6c9c5;
+  background: #fef4f3;
+}
+.gw-acc-logout svg {
+  color: #b42318;
+}
+.gw-acc-logout:hover {
+  color: #b42318;
+  border-color: #f0a9a3;
+  background: #fdeceb;
+}
+
+
+/* ikon tombol Salin link: putih seperti teks */
+.gw-acc-ref-link .gw-acc-btn svg {
+  color: #fff;
+}
+.gw-acc-ref-link .gw-acc-btn:hover:not(:disabled) svg {
+  color: #fff;
+}
