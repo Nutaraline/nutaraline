@@ -13,7 +13,7 @@ import type { KeyType, PackageId } from "@/components/gateway/topup/types";
 
 const fmt = (n: number) => n.toLocaleString("id-ID");
 
-/** Tab Isi Saldo Gateway: pilih key, paket, nominal, referral, lalu QRIS. */
+/** Tab Topup Gateway: pilih key, paket, nominal, referral, lalu QRIS. */
 export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[] }) {
   const [keyType, setKeyType] = useState<KeyType>("baru");
   const [pkg, setPkg] = useState<PackageId>("saldo");

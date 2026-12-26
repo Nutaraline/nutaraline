@@ -30,8 +30,8 @@ klien sepenuhnya. Garansi 30 hari setelah sistem berjalan.
 ## Gateway AI
 - [Monitoring](https://nutaraline.co.id/gateway): aktivitas dan performa model secara realtime.
 - [Model](https://nutaraline.co.id/gateway/models): katalog model dan pool tersedia.
-- [Isi Saldo](https://nutaraline.co.id/gateway/topup): saldo prabayar dan NutaraPass.
-- [Masuk](https://nutaraline.co.id/gateway/login): akses dashboard akun dengan API key.
+- [Topup](https://nutaraline.co.id/gateway/topup): saldo prabayar dan NutaraPass.
+- [Masuk](https://nutaraline.co.id/gateway/masuk): akses dashboard akun dengan API key.
 - [Dokumentasi API](https://nutaraline.co.id/gateway/dokumen/01): panduan API OpenAI-compatible.
 - [Ketentuan Layanan](https://nutaraline.co.id/gateway/tos): syarat dan ketentuan layanan.
 

@@ -60,7 +60,7 @@ export default function QuotaTab({ account }: { account: Account }) {
         <p className="gw-acc-note">
           Kuota harian dan cakupan model per paket tersedia di{" "}
           <a href="/gateway/models">halaman Model</a>. Untuk memperpanjang paket, buka{" "}
-          <a href="/gateway/topup">Isi Saldo</a>.
+          <a href="/gateway/topup">Topup</a>.
         </p>
       </section>
     </div>

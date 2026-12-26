@@ -4,7 +4,7 @@ import GatewayLoginForm from "@/components/gateway-login-form";
 import { pageMetadata } from "@/lib/seo";
 
 const seo = {
-  path: "/gateway/login",
+  path: "/gateway/masuk",
   title: "Masuk - Gateway",
   description:
     "Masuk ke Gateway Nutaraline untuk mengelola model AI, kuota tim, dan pemakaian.",

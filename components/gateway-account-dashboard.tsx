@@ -22,7 +22,7 @@ export default function GatewayAccountDashboard() {
   const [sortBy, setSortBy] = useState("spend");
 
   const toLogin = useCallback(() => {
-    router.replace("/gateway/login");
+    router.replace("/gateway/masuk");
   }, [router]);
 
   const session = useAccountSession(toLogin);
@@ -52,7 +52,7 @@ export default function GatewayAccountDashboard() {
     } catch {
       /* tetap arahkan ke login */
     }
-    router.push("/gateway/login");
+    router.push("/gateway/masuk");
     router.refresh();
   };
 

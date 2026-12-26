@@ -38,7 +38,7 @@ const TABS = [
     ),
   },
   {
-    label: "Isi Saldo",
+    label: "Topup",
     href: "/gateway/topup",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -54,7 +54,7 @@ const TABS = [
   },
   {
     label: "Masuk",
-    href: "/gateway/login",
+    href: "/gateway/masuk",
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path

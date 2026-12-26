@@ -78,7 +78,7 @@ const requiredRoutes = [
   "app/gateway/page.tsx",
   "app/gateway/models/page.tsx",
   "app/gateway/topup/page.tsx",
-  "app/gateway/login/page.tsx",
+  "app/gateway/masuk/page.tsx",
   "app/gateway/dokumen/[slug]/page.tsx",
   "app/gateway/tos/page.tsx",
   "app/gateway/dashboard/page.tsx",

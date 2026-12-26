@@ -110,7 +110,7 @@ export default function GatewayLoginForm() {
     <form
       className="form login-form"
       method="post"
-      action="/gateway/login"
+      action="/gateway/masuk"
       noValidate
       onSubmit={onSubmit}
     >

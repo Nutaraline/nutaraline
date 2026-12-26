@@ -25,6 +25,11 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      { source: "/gateway/login", destination: "/gateway/masuk", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

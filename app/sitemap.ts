@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/gateway", priority: 0.7, freq: "daily" as const },
     { path: "/gateway/models", priority: 0.7, freq: "weekly" as const },
     { path: "/gateway/topup", priority: 0.6, freq: "monthly" as const },
-    { path: "/gateway/login", priority: 0.4, freq: "monthly" as const },
+    { path: "/gateway/masuk", priority: 0.4, freq: "monthly" as const },
     { path: "/gateway/dokumen/01", priority: 0.7, freq: "weekly" as const },
     { path: "/gateway/tos", priority: 0.4, freq: "monthly" as const },
   ].map((r) => ({
