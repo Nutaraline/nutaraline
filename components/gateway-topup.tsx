@@ -81,7 +81,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
 
         {keyType === "lama" && (
           <div className="gw-topup-field">
-            <label htmlFor="gw-topup-key">API Key Tujuan</label>
+            <label htmlFor="gw-topup-key"><Icon d="M15 7a4 4 0 1 1-3.5 5.9L9 15.4V17H7v2H5v2H2v-3l7.1-7.1A4 4 0 0 1 15 7Z" />API Key Tujuan</label>
             <div className="gw-topup-amount-wrap gw-topup-key-wrap">
               <input
                 id="gw-topup-key"
@@ -210,7 +210,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
 
         {pkg === "saldo" && (
           <div className="gw-topup-field">
-            <label htmlFor="gw-topup-amount">Nominal Saldo · IDR</label>
+            <label htmlFor="gw-topup-amount"><Icon d="M3 7V5h16v3M3 8h18v12H3V8Zm18 4h-6v4h6" />Nominal Saldo · IDR</label>
             <div className="gw-topup-amount-wrap">
               <span className="gw-topup-currency" aria-hidden="true">
                 Rp
@@ -259,6 +259,7 @@ export default function GatewayTopup({ catalog = [] }: { catalog?: CatalogModel[
 
         <div className="gw-topup-referral">
           <label className="gw-topup-referral-label" htmlFor="gw-topup-referral">
+            <Icon d="M20 12v8H4v-8M2 7h20v5H2V7Zm10 0v13M12 7c0-2 1.5-4 3.5-4S18 5 18 7H12Zm0 0c0-2-1.5-4-3.5-4S6 5 6 7h6Z" />
             Punya Kode Referral? (Opsional)
           </label>
           <input

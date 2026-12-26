@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import TurnstileWidget from "@/components/turnstile";
+import { Icon } from "@/components/ui/icon";
 import { API_KEY_MAX, isValidLoginKey } from "@/lib/validation";
 
 type Config = { turnstile: { enabled: boolean; site_key: string } };
@@ -116,7 +117,7 @@ export default function GatewayLoginForm() {
     >
       <label className="field field--full">
         <span>
-          Masukan API Key <em className="req" aria-hidden="true">*</em>
+          <Icon d="M15 7a4 4 0 1 1-3.5 5.9L9 15.4V17H7v2H5v2H2v-3l7.1-7.1A4 4 0 0 1 15 7Z" />Masukkan API Key <em className="req" aria-hidden="true">*</em>
         </span>
         <div className="login-input-wrap">
           <input
@@ -219,8 +220,8 @@ export default function GatewayLoginForm() {
 
       <div className="login-submit-row">
         <button className="send" type="submit" disabled={submitting || !config}>
-          {submitting ? "Memeriksa…" : "Masuk"}{" "}
-          <span aria-hidden="true">→</span>
+          <Icon d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h11m-4-4 4 4-4 4" />
+          {submitting ? "Memeriksa…" : "Masuk"}
         </button>
         <button
           type="button"
@@ -228,6 +229,7 @@ export default function GatewayLoginForm() {
           onClick={clear}
           disabled={value.length === 0 || submitting}
         >
+          <Icon d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" />
           Bersihkan
         </button>
       </div>

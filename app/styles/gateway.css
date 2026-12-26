@@ -6389,3 +6389,51 @@ html {
 .gw-topup-key-wrap .eye-toggle {
   right: 6px;
 }
+
+
+/* ikon label topup, benefit & login */
+.gw-topup-referral-label,
+.gw-benefit-toggle span,
+.gw-benefit-sec h4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gw-topup-referral-label svg,
+.gw-benefit-toggle span svg,
+.gw-benefit-sec h4 svg,
+.login-form .field > span svg,
+.login-submit-row .send svg,
+.login-submit-row .clear-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}
+.login-submit-row .send svg {
+  color: currentColor;
+}
+.login-submit-row .clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.login-form .field > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+/* label field topup: ikon di kiri teks */
+.gw-topup-field label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gw-topup-field label svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+}

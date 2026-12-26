@@ -186,7 +186,7 @@ export default function RecentRequests({
   </div>
   <div className="gw-recent-foot">
     <span className="gw-ico-label">
-      <Icon d={REFRESH} />
+      <Icon className="gw-ico" d={REFRESH} />
       Diperbarui{" "}
       {nowSec
         ? new Date(nowSec * 1000).toLocaleTimeString("id-ID", {
@@ -195,7 +195,7 @@ export default function RecentRequests({
         : "—"}
     </span>
     <span className="gw-ico-label">
-      <Icon d={PULSE} />
+      <Icon className="gw-ico" d={PULSE} />
       Rata-rata 24 jam:{" "}
       {(avgLatencyMs / 1000).toLocaleString("id-ID", {
         minimumFractionDigits: 2,

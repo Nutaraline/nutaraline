@@ -108,7 +108,7 @@ export default function GatewayModelCatalog({
   catalog: CatalogModel[];
 }) {
   const [tab, setTab] = useState<TabKey>("text");
-  const [sort, setSort] = useState<SortKey>("users");
+  const [sort, setSort] = useState<SortKey>("name");
   const [sortOpen, setSortOpen] = useState(false);
   const sortRef = useRef<HTMLDivElement | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);

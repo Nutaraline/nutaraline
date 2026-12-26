@@ -521,21 +521,21 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
             <dl className="gw-model-stats">
               <div>
                 <dt className="gw-ico-label">
-                  <Ico d={ICON.tokens} />
+                  <Ico className="gw-ico" d={ICON.tokens} />
                   Token diproses
                 </dt>
                 <dd>{<Counter value={selected.tokens} />}</dd>
               </div>
               <div>
                 <dt className="gw-ico-label">
-                  <Ico d={ICON.pulse} />
+                  <Ico className="gw-ico" d={ICON.pulse} />
                   Request
                 </dt>
                 <dd>{<Counter value={selected.requests} />}</dd>
               </div>
               <div>
                 <dt className="gw-ico-label">
-                  <Ico d={ICON.pie} />
+                  <Ico className="gw-ico" d={ICON.pie} />
                   Porsi token
                 </dt>
                 <dd>{sharePct}%</dd>
@@ -989,7 +989,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
               <div className="gw-perf-summary">
                 <div className="gw-perf-latency">
                 <span className="gw-perf-cap gw-ico-label">
-                  <Ico d={ICON.clock} />
+                  <Ico className="gw-ico" d={ICON.clock} />
                   Rata-rata durasi respons
                 </span>
                 <div className="gw-perf-big">
@@ -1005,7 +1005,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
               <div className="gw-perf-stats">
                 <div>
                   <span className="gw-perf-cap gw-ico-label">
-                    <Ico d={ICON.check} />
+                    <Ico className="gw-ico" d={ICON.check} />
                     Request berhasil
                   </span>
                   <b>
@@ -1014,7 +1014,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
                 </div>
                 <div>
                   <span className="gw-perf-cap gw-ico-label">
-                    <Ico d={ICON.tokens} />
+                    <Ico className="gw-ico" d={ICON.tokens} />
                     Token diproses
                   </span>
                   <b>
@@ -1045,7 +1045,7 @@ export default function GatewayDashboard({ initial }: { initial: GatewayData }) 
 
               <div className="gw-perf-chart-head">
                 <span className="gw-ico-label">
-                  <Ico d={ICON.clock} />
+                  <Ico className="gw-ico" d={ICON.clock} />
                   Aktivitas per jam
                 </span>
                 <span className="gw-perf-peak">

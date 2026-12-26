@@ -3783,3 +3783,45 @@ summary {
 }
 
 
+
+
+/* ikon pada label dokumentasi & ketentuan layanan */
+.gw-docs .doc-ico,
+.gw-tos .doc-ico {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: #0057ff;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.gw-docs .docs-facts dt,
+.gw-tos .legal-facts dt,
+.gw-docs details summary,
+.gw-docs .dec-billing b,
+.gw-docs .docs-action-btn,
+.gw-tos .legal-summary strong,
+.gw-docs .dec-note b {
+  display: inline-flex;
+  align-items: center;
+}
+.gw-docs .dec-billing b svg,
+.gw-docs .docs-action-btn svg {
+  color: inherit;
+}
+
+
+/* accordion dokumentasi: toggle full width + ikon sejajar kiri */
+.gw-docs details > summary {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0;
+}
+.gw-docs details > summary::after {
+  margin-left: auto;
+}
+.gw-docs details > summary .doc-ico {
+  margin-right: 8px;
+}
