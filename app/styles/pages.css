@@ -1814,3 +1814,11 @@
     transform-origin: left center;
   }
 }
+
+
+/* tombol Masuk pada form login: tetap biru saat disabled */
+.login-submit-row .send:disabled {
+  background: #0057ff;
+  border-color: #0057ff;
+  color: #fff;
+}
