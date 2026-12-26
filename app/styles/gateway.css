@@ -7700,3 +7700,61 @@ html {
   vertical-align: -2px;
   color: #0057ff;
 }
+
+
+
+/* Tombol salin Konteks & Output maks pada katalog model (gaya seperti model ID) */
+.gw-mc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.gw-mc-meta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: #fff;
+  font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.gw-mc-meta-btn:hover {
+  border-color: #0057ff;
+  background: #f7faff;
+}
+.gw-mc-meta-btn:focus-visible {
+  outline: 2px solid #0057ff;
+  outline-offset: 2px;
+}
+.gw-mc-meta-btn b {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.gw-mc-meta-btn svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--ink-3);
+}
+.gw-mc-meta-btn:hover svg {
+  color: #0057ff;
+}
+
+
+
+/* Katalog model: jarak tombol model ID ke tombol Konteks lebih dekat (seperti tab Teks) */
+.gw-mc-model-main {
+  gap: 4px;
+}
+.gw-mc-badges:empty {
+  display: none;
+}

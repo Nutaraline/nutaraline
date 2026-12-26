@@ -115,10 +115,10 @@ export default function GatewayModelCatalog({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const copyId = async (id: string) => {
+  const copyId = async (value: string, key = value) => {
     try {
-      await navigator.clipboard.writeText(id);
-      setCopiedId(id);
+      await navigator.clipboard.writeText(value);
+      setCopiedId(key);
       if (copyTimer.current) clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopiedId(null), 1600);
     } catch {
@@ -372,11 +372,53 @@ export default function GatewayModelCatalog({
                         )}
                     </span>
                     <span className="gw-mc-meta">
-                      Konteks: <b>{fmt(m.contextWindow)}</b> token
+                      <button
+                        type="button"
+                        className="gw-mc-meta-btn"
+                        onClick={() =>
+                          copyId(String(m.contextWindow), `${m.id}::ctx`)
+                        }
+                        title="Salin ukuran konteks"
+                        aria-label={`Salin ukuran konteks ${m.contextWindow} token`}
+                      >
+                        <span>
+                          Konteks: <b>{fmt(m.contextWindow)}</b> token
+                        </span>
+                        {copiedId === `${m.id}::ctx` ? (
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                            <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                          </svg>
+                        )}
+                      </button>
                       {m.maxOutput > 0 && (
-                        <>
-                          {" "}· Output maks: <b>{fmt(m.maxOutput)}</b> token
-                        </>
+                        <button
+                          type="button"
+                          className="gw-mc-meta-btn"
+                          onClick={() =>
+                            copyId(String(m.maxOutput), `${m.id}::out`)
+                          }
+                          title="Salin output maksimum"
+                          aria-label={`Salin output maksimum ${m.maxOutput} token`}
+                        >
+                          <span>
+                            Output maks: <b>{fmt(m.maxOutput)}</b> token
+                          </span>
+                          {copiedId === `${m.id}::out` ? (
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                          ) : (
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                              <rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                              <path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                            </svg>
+                          )}
+                        </button>
                       )}
                     </span>
                   </div>
